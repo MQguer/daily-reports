@@ -1,0 +1,15 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% include reports.html %}
+  {% if newest %}{% assign target = newest.name | prepend: "./reports/" %}{% else %}{% assign target = "./examples/sample.html" %}{% endif %}
+  <meta http-equiv="refresh" content="0; url={{ target | escape }}">
+  <title>最新日报</title>
+</head>
+<body><a href="{{ target | escape }}">查看{% if newest %}最新日报{% else %}示例日报{% endif %} →</a></body>
+</html>

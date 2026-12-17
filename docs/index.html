@@ -1,0 +1,39 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>日报归档</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+{% include reports.html %}
+<main>
+  <header><b>DAILY REPORTS</b><small>共 {{ reports | size }} 期</small></header>
+  <h1>日报归档</h1>
+  {% if newest %}
+  <a class="hero" href="./reports/{{ newest.name | escape }}">
+    <small>最新一期</small>
+    <strong>{{ newest.basename | escape }}</strong>
+    <span>阅读日报 →</span>
+  </a>
+  <h2>全部日报</h2>
+  {% for report in reports %}
+  <a class="row" href="./reports/{{ report.name | escape }}">
+    <time>{{ report.basename | escape }}</time><span>阅读 →</span>
+  </a>
+  {% endfor %}
+  {% else %}
+  <a class="hero" href="./examples/sample.html">
+    <small>示例 · 暂无正式日报</small>
+    <strong>日报站点上线</strong>
+    <span>查看示例 →</span>
+  </a>
+  {% endif %}
+  <footer><span>DAILY REPORTS</span><a href="./latest.html">最新一期 ↗</a></footer>
+</main>
+</body>
+</html>

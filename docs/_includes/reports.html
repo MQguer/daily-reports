@@ -1,0 +1,2 @@
+{% assign reports = site.static_files | where_exp: "file", "file.path contains '/reports/'" | where: "extname", ".html" | sort: "name" | reverse %}
+{% assign newest = reports | first %}
