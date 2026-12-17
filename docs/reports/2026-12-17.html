@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 与技术日报 · 2026-12-17｜AI 写完代码，谁来验收？</title>
+<meta name="description" content="12 条技术新闻、3 篇文章、5 个开源项目与 Skill。用 120 组输入验证 AI 写的去重函数，找出隐藏在测试里的歧义。">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f6f7f2;--ink:#142f2f;--sub:#526864;--line:#cedbd4;--green:#006b59;--pale:#e4f1e9;--card:#fff;--dark:#103d39;--gold:#ffcb83;--orange:#9f4f18;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0d1d1e;--ink:#e3efea;--sub:#aec4bd;--line:#344c47;--green:#8ddfc3;--card:#142927;--pale:#203e38;--orange:#ffc381;--dark:#12433f}}
+html{scroll-padding-top:72px}
+body{margin:0;font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+a{color:var(--green);text-underline-offset:.26em;text-decoration-thickness:1px}
+a:hover{color:var(--orange)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #dd913f;outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:0}p+p{margin-top:12px}
+h1,h2,h3,h4{line-height:1.4;text-wrap:pretty}
+h1{font-size:clamp(34px,4.55vw,58px);line-height:1.22;letter-spacing:-.04em;margin:19px 0}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em}
+h3{font-size:20px;margin:10px 0}
+h4{font-size:18px;margin:22px 0 8px}
+b,strong{font-weight:680}
+small,.meta,.note{font-size:14px;color:var(--sub)}
+.mono,.idx,.kicker,.counts,.badge,.by{font:600 13px/1.5 var(--mono);letter-spacing:.04em}
+header,main,footer,.nav{width:min(1110px,91%);margin:auto}
+header,footer,.row,.section-title,.counts,.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:26px 0 20px}
+header a,.nav a,footer a,.source,.jump,.quick a{text-decoration:none}
+.brand{font-weight:750;font-size:18px;display:inline-flex;gap:11px;align-items:center;letter-spacing:.03em}
+.brand:before{content:"";width:25px;height:25px;border-radius:50%;background:linear-gradient(0deg,#efa657 46%,transparent 46% 54%,var(--green) 54%)}
+header a,footer a{font-size:14px}
+.hero{background:var(--dark);color:#f8fff9;padding:clamp(26px,4vw,54px);border-radius:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.kicker{color:var(--gold);letter-spacing:.12em}
+.hero p{font-size:16px;color:#dfefe8;max-width:30em}
+.jump{display:inline-block;margin-top:25px;padding:9px 19px;border-radius:30px;background:#d6f6e6;color:#113732;font-weight:650;font-size:15px}
+figure svg{display:block;width:100%;height:auto}
+.counts{margin:20px auto;flex-wrap:wrap;color:var(--sub);gap:6px 20px;letter-spacing:.02em}
+.counts strong{color:var(--ink)}
+nav{background:var(--paper);position:sticky;top:0;z-index:5;border-block:1px solid var(--line)}
+.nav{overflow-x:auto;scrollbar-width:thin;gap:22px;padding:13px 0}
+.nav a{font-size:14px;white-space:nowrap;color:var(--sub);font-weight:600}
+.nav a:hover,.nav a.active{color:var(--green);text-decoration:underline;text-decoration-thickness:2px}
+#bar{height:3px;position:absolute;top:-1px;background:var(--green);width:0}
+section{padding:44px 0 12px}
+.section-title{justify-content:start;margin-bottom:17px}
+.idx{font-size:16px;color:var(--green);border:1px solid var(--line);padding:4px 9px;border-radius:7px}
+.section-title small{margin-left:auto}
+.quick a{display:grid;grid-template-columns:36px 1fr 24px;align-items:baseline;color:var(--ink);gap:4px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.quick a:hover{color:var(--green)}
+.quick em{font:600 14px var(--mono);color:var(--green)}
+.quick b{color:var(--green);margin-right:9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid article,.sheet,.think{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.1vw,27px)}
+.grid article{display:flex;flex-direction:column;align-items:flex-start}
+article .row{width:100%;flex-wrap:wrap}
+.badge{color:var(--green);background:var(--pale);display:inline-block;border-radius:5px;padding:4px 9px}
+.by{color:var(--sub);font-weight:500;letter-spacing:0}
+.grid p,.tools p,.think p{font-size:15px}
+.value{color:var(--sub);margin:12px 0 0}
+.value b,.label{color:var(--green);margin-right:7px}
+.source{display:inline-block;font-size:14px;font-weight:600;margin-right:14px}
+.source:after{content:" ↗";font-family:system-ui}
+.links{margin-top:auto;padding-top:15px}
+details{min-width:0}
+summary{cursor:pointer;font-weight:650;color:var(--green);padding:10px 0}
+.fold{margin:16px 0 0}
+.fold>summary{padding:13px 18px;border-radius:10px;background:var(--pale)}
+.fold[open]>summary{margin-bottom:16px}
+.tools article{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:21px 0;border-top:1px solid var(--line)}
+.tools h3{font:700 23px/1.4 var(--mono);margin:9px 0 4px}
+.tools .value{margin-top:7px}
+article:target{outline:2px solid var(--green);outline-offset:3px}
+.sheet{padding:clamp(22px,4.6vw,54px)}
+.prose{max-width:766px;margin:auto;font-size:17px;line-height:1.95}
+.prose h3{font-size:clamp(25px,3.2vw,38px);margin-top:0}
+.prose h4{font-size:21px;margin-top:27px}
+.prose .lead{color:var(--green);font-size:19px;border-left:3px solid var(--green);padding:5px 0 5px 18px;margin:18px 0 23px}
+.prose .links{border-top:1px solid var(--line);margin-top:26px}
+.demo{margin:20px 0;padding:21px;background:var(--pale);border-radius:12px}
+.demo label{display:block;font-size:14px}
+input,button{font:inherit}
+input{width:100%;border:1px solid var(--line);color:var(--ink);background:var(--card);border-radius:7px;margin:8px 0;padding:8px 14px;font:700 20px monospace;letter-spacing:.14em}
+button{cursor:pointer;border:1px solid var(--line);color:var(--green);background:var(--card);border-radius:8px;padding:6px 13px;font-weight:650;font-size:14px}
+.demo button{margin:4px 6px 9px 0}
+#out{display:block;font:600 16px/1.8 var(--mono)}
+code{font-family:var(--mono);font-size:.9em}
+pre{font:14px/1.7 var(--mono);padding:20px;overflow:auto;background:#102d2d;color:#e3fff0;border-radius:10px;tab-size:4}
+pre code{font-size:inherit}
+.think+.think{margin-top:14px}
+.think summary{margin-top:8px}
+.think summary~p{padding:12px 16px;background:var(--pale);border-radius:8px}
+footer{border-top:1px solid var(--line);flex-wrap:wrap;margin:40px auto 0;padding:21px 0 50px}
+#toplink{position:fixed;bottom:18px;right:15px;border-radius:50%;background:var(--card);border:1px solid var(--line);width:40px;height:40px;text-align:center;font:24px/38px system-ui;text-decoration:none;z-index:4}
+@media(max-width:870px){.trio{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr;gap:12px}.hero p{font-size:15px}.section-title small{font-size:12px}}
+@media(max-width:700px){.grid,.tools article,.hero{grid-template-columns:1fr}.tools article{gap:10px}.hero figure{width:min(100%,405px);margin:4px auto 0}.hero{padding:25px 23px;gap:8px}.hero h1{font-size:36px;margin:13px 0}.hero .jump{margin-top:15px}.counts{font-size:12px;margin:14px auto;gap:7px}.section-title{gap:8px}.section-title small{display:none}.quick a{grid-template-columns:24px 1fr 12px;font-size:15px}.brand{font-size:16px}header{padding:18px 0}.prose{font-size:16px}.sheet{padding:20px}.nav{padding:11px 0}section{padding-top:30px}.demo{padding:15px}pre{font-size:13px;padding:14px}.meta{font-size:13px}}
+@media print{nav,#toplink,.jump,button{display:none}.hero{background:white;color:black}.hero p,.kicker{color:#333}.grid,.hero{display:block}.grid article{break-inside:avoid}.hero figure{display:none}details>*{display:block}pre{white-space:pre-wrap;color:black;background:white}}
+</style>
+</head>
+<body id="top">
+<header><div class="brand">AI 与技术日报</div><a href="../">← 日报归档</a></header>
+<div class="cover" style="width:min(1110px,91%);margin:auto">
+<div class="hero">
+<div><div class="kicker">VOL. 001　 /　 2026.12.17　 星期四</div>
+<h1>AI 写完代码，<br>谁来验收？</h1>
+<p>同一份需求，两种实现。它们都通过了测试，直到第三条消息出现。今天，从三个字母里找出评审该问的问题。</p>
+<a class="jump" href="#s5">阅读今日专题　↓</a></div>
+<figure><svg viewBox="0 0 440 269" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="输入 ABA 时，相邻去重保留 ABA，整批去重得到 AB">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#9fd4bf" opacity=".28"/></pattern></defs>
+<rect x="1" y="1" width="438" height="267" rx="14" fill="#0c3331" stroke="#46736a"/><rect x="1" y="1" width="438" height="267" fill="url(#dots)"/>
+<g fill="none" stroke="#85b8a4" stroke-width="1.6"><path d="M220 91V116H109V152m111-36H331V152"/><path d="m104 147 5 6 5-6m212 0 5 6 5-6"/></g><circle cx="220" cy="116" r="4" fill="#ffcf89"/>
+<g fill="#b5ded3" font-family="monospace" font-size="13" letter-spacing="2" text-anchor="middle"><text x="220" y="28">INPUT</text></g>
+<g transform="translate(166 42)"><rect x="-23" width="46" height="47" rx="9" fill="#b2efd5"/><text y="33" font-family="monospace" font-weight="700" font-size="27" fill="#123e37" text-anchor="middle">A</text></g><g transform="translate(220 42)"><rect x="-23" width="46" height="47" rx="9" fill="#f6f7ee"/><text y="33" font-family="monospace" font-weight="700" font-size="27" fill="#123e37" text-anchor="middle">B</text></g><g transform="translate(274 42)"><rect x="-23" width="46" height="47" rx="9" fill="#b2efd5"/><text y="33" font-family="monospace" font-weight="700" font-size="27" fill="#123e37" text-anchor="middle">A</text></g><g transform="translate(55 165)"><rect x="-23" width="46" height="47" rx="9" fill="#b2efd5"/><text y="33" font-family="monospace" font-weight="700" font-size="27" fill="#123e37" text-anchor="middle">A</text></g><g transform="translate(109 165)"><rect x="-23" width="46" height="47" rx="9" fill="#f6f7ee"/><text y="33" font-family="monospace" font-weight="700" font-size="27" fill="#123e37" text-anchor="middle">B</text></g><g transform="translate(163 165)"><rect x="-23" width="46" height="47" rx="9" fill="#ffbe76"/><text y="33" font-family="monospace" font-weight="700" font-size="27" fill="#123e37" text-anchor="middle">A</text></g><g transform="translate(304 165)"><rect x="-23" width="46" height="47" rx="9" fill="#b2efd5"/><text y="33" font-family="monospace" font-weight="700" font-size="27" fill="#123e37" text-anchor="middle">A</text></g><g transform="translate(358 165)"><rect x="-23" width="46" height="47" rx="9" fill="#f6f7ee"/><text y="33" font-family="monospace" font-weight="700" font-size="27" fill="#123e37" text-anchor="middle">B</text></g>
+<g font-size="16" text-anchor="middle"><text fill="#ffcd88" x="109" y="242">相邻去重</text><text fill="#b2efd5" x="331" y="242">整批去重</text></g></svg>
+</figure></div>
+<div class="counts"><span><strong>12</strong> 条动态　 <strong>03</strong> 篇文章　 <strong>05</strong> 个项目</span><span>约 18 分钟阅读 · 实验另计 15 分钟</span><span>北京时间 21:35 生成</span></div>
+</div>
+<nav aria-label="栏目导航"><div id="bar"></div><div class="nav"><a href="#s1">速览</a><a href="#s2">新闻</a><a href="#s3">文章</a><a href="#s4">开源与 Skill</a><a href="#s5">专题</a><a href="#s6">实验</a><a href="#s7">知识点</a><a href="#s8">趋势</a><a href="#s9">思考题</a><a href="#s10">社区</a></div></nav>
+<main id="content">
+<section id="s1" aria-labelledby="h1"><div class="section-title"><span class="idx">01</span><h2 id="h1">今日速览</h2><small>1 分钟读完</small></div><div class="quick">
+<a href="#live"><em>01</em><span><b>实时对话</b>Gemini Live Duplex 1 能边听边说。试用时，记得在半句话里改一次主意。</span><span>↘</span></a><a href="#mcp"><em>02</em><span><b>开发工具</b>MCP Apps 让 Copilot 对话里的图表可以交互，原始证据留在用户手边。</span><span>↘</span></a><a href="#token"><em>03</em><span><b>模型工程</b>Tokenizers 1.0 的性能数字很亮眼，升级前更该查那一小部分编码差异。</span><span>↘</span></a><a href="#s5"><em>04</em><span><b>代码评审</b>两个测试都通过，需求仍有两种解释。用一条最小反例把分歧提前。</span><span>↘</span></a><a href="#s6"><em>05</em><span><b>动手验证</b>一个错误实现通过了全部幂等性检查，却在 120 组输入中错了 48 组。</span><span>↘</span></a></div></section><section id="s2" aria-labelledby="h2"><div class="section-title"><span class="idx">02</span><h2 id="h2">近期动态新闻</h2><small>12 条 · 近 72 小时</small></div><p class="note" style="margin-bottom:18px">有精确时间的来源已换算为北京时间，其余保留发布方标注的日期。每条下方附编辑建议。</p><div class="grid"><article id="live"><div class="row"><span class="badge">语音模型</span><span class="by">12.17 · 04:00</span></div><h3>Gemini Live Duplex 1 能边听边说</h3><p>Google 同时发布 Live 1 和 Live Duplex 1。后者能在说话时继续听用户讲话，并处理镜头画面。</p><p class="value"><b>看点</b>做语音助手评测时，试着在回答中途改口。量一下它停止旧回答、采纳新条件各用多久。</p><div class="links"><a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">Google</a></div></article>
+<article id="xcode"><div class="row"><span class="badge">开发环境</span><span class="by">12.17 · 09:09</span></div><h3>Copilot 进入稳定版 Xcode</h3><p>Xcode 27.3 的内置编程助手可以直接配置 GitHub Copilot，支持探索代码库和跨文件修改。独立扩展仍然可用。</p><p class="value"><b>看点</b>已有扩展的 iOS 团队可以先拿同一项跨文件重构对照两种入口，检查上下文与评审体验。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/" target="_blank" rel="noopener noreferrer">GitHub</a></div></article>
+<article id="mcp"><div class="row"><span class="badge">Agent</span><span class="by">12.17 · 00:50</span></div><h3>Copilot 应用开始预览交互式 MCP Apps</h3><p>支持的 MCP 工具可在对话或侧栏返回可操作的图表、仪表盘和表单。普通文本工具仍可照常使用。</p><p class="value"><b>看点</b>排查延迟时，可以保留原始曲线供人缩放核对，减少仅凭模型摘要下判断的风险。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/" target="_blank" rel="noopener noreferrer">GitHub</a></div></article>
+<article id="token"><div class="row"><span class="badge">AI 基础设施</span><span class="by">12.16</span></div><h3>Hugging Face 发布 Tokenizers 1.0</h3><p>团队报告，相比 0.23 版，部分场景分词提速最高达 50 倍，测试中 99.99% 的编码结果保持相同的 token ID。</p><p class="value"><b>看点</b>升级前抽取自己的多语言输入和特殊字符逐条比对。即使总体一致率很高，少数差异也会影响缓存复用。</p><div class="links"><a class="source" href="https://huggingface.co/blog/tokenizers-v1-release" target="_blank" rel="noopener noreferrer">Hugging Face</a></div></article>
+<article id="hardware"><div class="row"><span class="badge">机器人</span><span class="by">12.16</span></div><h3>Anthropic 与 Arm 推进模型硬件标准</h3><p>Anthropic、Arm 和 HHMI Janelia 将研究预览中的 MHS 从单台设备扩展到联网设备群，支持发现和操作不同厂商的设备。</p><p class="value"><b>看点</b>统一接口让跨设备编排更容易。验收时还要逐台确认动作边界，尤其是设备组合后的冲突。</p><div class="links"><a class="source" href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener noreferrer">Anthropic</a></div></article>
+<article id="oidc"><div class="row"><span class="badge">云平台</span><span class="by">12.16 · 22:00</span></div><h3>Cloudflare 将身份交换移出 Worker 代码</h3><p>Workers 的 OIDC 绑定由平台代办身份交换与请求认证。应用代码无需直接处理原始身份令牌或短期访问令牌。</p><p class="value"><b>看点</b>减少凭据出现在日志和依赖里的机会。授权范围仍须单独审核，能发出什么请求与能否读取密钥是两件事。</p><div class="links"><a class="source" href="https://blog.cloudflare.com/oidc-workers-bindings/" target="_blank" rel="noopener noreferrer">Cloudflare</a></div></article>
+</div><details class="fold" id="more"><summary>再读 6 条动态 · 互联网观测、数据库、硬件与系统</summary><div class="grid"><article id="radar"><div class="row"><span class="badge">互联网观测</span><span class="by">12.16 · 22:01</span></div><h3>Cloudflare 年报中，机器人占 HTML 请求六成</h3><p>Cloudflare Radar 的 2026 年观测显示，其网络中 60% 的 HTML 内容请求来自机器人。统计对象是请求次数。</p><p class="value"><b>看点</b>评估网站获客效果时，把自动抓取、人类访问和有效转化分开看。这个比例不能直接外推到全网用户。</p><div class="links"><a class="source" href="https://blog.cloudflare.com/radar-2026-year-in-review/" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a></div></article>
+<article id="pg"><div class="row"><span class="badge">数据库</span><span class="by">12.16</span></div><h3>AlloyDB 开放 PostgreSQL 19 兼容性预览</h3><p>Google Cloud 的托管数据库已可创建兼容 PostgreSQL 19 的预览集群。</p><p class="value"><b>看点</b>有迁移计划的团队可以回放一组慢查询，比较扩展支持与执行计划，生产切换仍应考虑预览阶段的限制。</p><div class="links"><a class="source" href="https://docs.cloud.google.com/alloydb/docs/release-notes" target="_blank" rel="noopener noreferrer">Google Cloud</a></div></article>
+<article id="memory"><div class="row"><span class="badge">芯片</span><span class="by">12.16</span></div><h3>苹果与美光扩大低功耗内存合作</h3><p>双方计划在美国弗吉尼亚州为苹果蜂窝调制解调器生产 LPDDR5X 内存，预计 2028 年投产。</p><p class="value"><b>看点</b>这是一项面向未来产能的安排。观察供应链变化时，需把合作公告、投产和规模交付分开记录。</p><div class="links"><a class="source" href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/" target="_blank" rel="noopener noreferrer">Apple</a></div></article>
+<article id="kumo"><div class="row"><span class="badge">表格学习</span><span class="by">12.16 · 02:00</span></div><h3>NVIDIA Kumo-Labs 让列说明参与预测</h3><p>研究模型 TLP 把表格编码与列含义、任务描述结合。团队报告，合适的说明能减少部分任务所需的标注样本。</p><p class="value"><b>看点</b>做小样本预测时，值得单独测试数据字典的贡献。固定数据划分后，对照有无列描述的结果。</p><div class="links"><a class="source" href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model" target="_blank" rel="noopener noreferrer">NVIDIA · Hugging Face</a></div></article>
+<article id="ash"><div class="row"><span class="badge">端侧推理</span><span class="by">12.15 · 23:47</span></div><h3>8 GB Jetson 驱动真实机械臂</h3><p>Multiverse Computing 展示了在仿真中学习的 Ash-Droid，迁移到 SO-101 机械臂上完成放笔入杯、递送零食两个任务。</p><p class="value"><b>看点</b>演示验证了设备能跑通流程。判断能否部署，还要看换背景、换物体和多次重复后的成功率。</p><div class="links"><a class="source" href="https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm" target="_blank" rel="noopener noreferrer">Multiverse Computing</a></div></article>
+<article id="bsd"><div class="row"><span class="badge">操作系统</span><span class="by">12.15</span></div><h3>FreeBSD 15.2 正式发布</h3><p>15.2 推荐用软件包安装基础系统，并提供从 Linux 和 macOS 交叉构建基础系统软件包的实验性能力。</p><p class="value"><b>看点</b>维护系统镜像的团队可以在现有构建机上试做产物，再用目标机验证升级和回退。</p><div class="links"><a class="source" href="https://www.freebsd.org/releases/15.2R/announce/" target="_blank" rel="noopener noreferrer">FreeBSD</a></div></article>
+</div></details></section><section id="s3" aria-labelledby="h3"><div class="section-title"><span class="idx">03</span><h2 id="h3">优秀博客、帖子与文章</h2><small>3 篇 · 编辑选读</small></div><div class="grid trio"><article id="go"><span class="meta">Go 团队 · Go Blog</span><h3 lang="en">Go Contributions in the LLM Era</h3><p>Go 团队要求贡献者在请求评审前自行检查并理解提交内容。这一要求也覆盖文档和缺陷报告。</p><p class="value"><b>收获</b>值得借鉴的是评审分工。给评审者的第一段话可以直接写清变更的边界，以及自己验证过哪些失败情况。</p><div class="links"><a class="source" href="https://go.dev/blog/llm-era" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
+<article id="blog"><span class="meta">Rachel Thomas · fast.ai</span><h3 lang="en">AI Undermines Decades of Research on Effective Problem Solving</h3><p>作者回顾问题发现与求解的研究，质疑过早把模糊需求变成固定题目，会让人错过重新定义问题的机会。</p><p class="value"><b>收获</b>下次让模型写代码前，先请它列出三种互相冲突的需求解释，再由你挑一个真实案例排除歧义。</p><div class="links"><a class="source" href="https://www.fast.ai/posts/2026-12-09-problem-finding/" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
+<article id="sdk"><span class="meta">Joseph Liu · Joe’s Blog</span><h3 lang="en">The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</h3><p>作者追查一个 Go 程序为何超过 100 MB。在他的项目中，两套模型 SDK 合计贡献约 75 MB，而调用只涉及很少的功能。</p><p class="value"><b>收获</b>这给选型多了一个可测的维度。用相同构建参数比较引入前后的产物，再权衡体积与自行维护客户端的成本。</p><div class="links"><a class="source" href="https://jo3-l.dev/posts/chonky-sdk/" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
+</div></section><section id="s4" aria-labelledby="h4"><div class="section-title"><span class="idx">04</span><h2 id="h4">开源工具与 Skill</h2><small>4 个工具 · 1 个 Skill</small></div><p class="note">星数为检索时的仓库约数。日期取 2026 年最近可核实的版本发布日，Skill 取其说明文件的变更日。</p><div class="tools"><article id="hyp"><div><span class="badge">性质测试</span><h3>Hypothesis</h3><div class="meta">★ 9.4k · MPL-2.0 · 12.17</div></div><div><p>设定输入范围与规则，让工具寻找失败样本并尝试缩小反例。适合测试去重、序列化和解析器。</p><p class="value"><b>试一试</b>从今天的实验出发，把固定的三个字母换成任意短字符串，检查输出中每个值只出现一次。</p><div class="links"><a class="source" href="https://github.com/HypothesisWorks/hypothesis" target="_blank" rel="noopener noreferrer">GitHub 项目</a></div></div></article><article id="pytest"><div><span class="badge">回归测试</span><h3>pytest</h3><div class="meta">★ 14.9k · MIT · 10.27</div></div><div><p>把多组输入和期望输出变成参数化用例。对经常变化的业务规则，失败报告能定位到具体样例。</p><p class="value"><b>试一试</b>把今天找到的最短反例写进参数表，保留一条人能读懂的回归测试。</p><div class="links"><a class="source" href="https://github.com/pytest-dev/pytest" target="_blank" rel="noopener noreferrer">GitHub 项目</a></div></div></article><article id="uv"><div><span class="badge">Python 环境</span><h3>uv</h3><div class="meta">★ 93.4k · MIT / Apache-2.0 · 12.16</div></div><div><p>用一套命令管理 Python、项目依赖和脚本环境。适合把一次性实验交给另一台机器复现。</p><p class="value"><b>试一试</b>分享实验时附上 Python 版本和锁文件，让接手人能区分环境差异和代码错误。</p><div class="links"><a class="source" href="https://github.com/astral-sh/uv" target="_blank" rel="noopener noreferrer">GitHub 项目</a></div></div></article><article id="llm"><div><span class="badge">命令行模型工具</span><h3>LLM</h3><div class="meta">★ 13k · Apache-2.0 · 11.17</div></div><div><p>Simon Willison 的命令行工具将模型调用接入终端管道。可以用同一份公开输入比较模型对需求的理解。</p><p class="value"><b>试一试</b>让两个模型分别解释“保留第一次”，先把分歧变成例子，再决定哪种实现符合产品约定。</p><div class="links"><a class="source" href="https://github.com/simonw/llm" target="_blank" rel="noopener noreferrer">GitHub 项目</a></div></div></article><article id="skill"><div><span class="badge">Agent Skill</span><h3>skill-creator</h3><div class="meta">母仓库 ★ 209k · Apache-2.0 · 03.06</div></div><div><p>Anthropic 提供的技能编写与评估工作流，支持从示例任务开始，比较启用技能前后的结果。</p><p class="value"><b>试一试</b>把“检查 PR 是否提供反例”做成技能，同时准备应触发和不应触发的请求，观察误判。</p><div class="links"><a class="source" href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener noreferrer">GitHub 项目</a></div></div></article></div></section><section id="s5" aria-labelledby="h5"><div class="section-title"><span class="idx">05</span><h2 id="h5">今日主题探讨</h2><small>深读 · 工程实践</small></div><div class="sheet"><article class="prose"><h3>AI 写完代码，谁来验收？</h3><p class="lead">评审时，先要一组能区分两种合理解释的输入。它往往比又一页“测试已通过”的记录更有用。</p><h4>一次重试，暴露两种需求</h4><p>假设一个通知系统收到三次事件，顺序是 A、B、A。最后一次 A 是先前消息的重试。你请编程助手“给消息去重，保留原顺序”，它写了一个循环，当前 ID 与上一个 ID 不同就放行。它还给出示例 A、A、B，输出 A、B。代码短，示例对，连“再执行一遍，结果也不变”这条检查都能通过。上线后，第一位用户仍然收到了两封邮件。</p><p>这里有两份都说得通的需求。整理一段连续的设备告警时，相邻重复可以合并，中间恢复过再告警，就应该保留两次。处理同一批投递重试时，隔着一条新消息也要记得曾经投过什么。只给出 A、A、B，评审者和模型都分不清眼前是哪份需求。</p><h4>用最少的例子，分开最多的解释</h4><p>我建议把评审的第一步改成一个很小的动作。先请提交者写出两种合理解释，再给出一组能让两者产生不同结果的输入。对于去重，A、B、A 就够了。对于“保留原顺序”，再加 B、A、B，用它淘汰先排序再去重的实现。两个例子各自排除一种错误，读者能从例子直接看懂取舍。</p><p>这也是我读完 Go 团队贡献说明和 Rachel Thomas 文章后最想保留的习惯。贡献者承担解释责任，评审者追问问题是否定义清楚。如果实现和测试由同一段含糊的指令生成，它们很可能共享同一个误解。换一个模型复审能增加视角，但两个模型都没见过业务上的重试约定，投票也推不出正确答案。</p><h4>让测试和实现走不同的路</h4><p>正式实现可以用哈希表记住见过的 ID。小规模验收时，故意写一种直白却慢的判法。逐个位置向前看，只有前缀中找不到当前 ID，才留下它。前者关心高效运行，后者贴近文字定义。下方实验把两者放在 120 组输入上对照，同时检查幂等性。只合并相邻重复的实现通过了全部幂等性检查，却有 48 组输出不符合整批去重。</p><p>这 48 组说明样例有区分力，不能据此推算生产故障率。更现实的限制在批次之外。两次重试如果分属不同批次，进程里的集合会被清空。若目标是避免重复投递，还要规定 ID 的作用域、保存多久、并发到达由谁裁决，以及发送成功但确认失败时如何恢复。</p><h4>明天就能试的评审改动</h4><p>选一个经常返工的模块，连续两周在变更说明里保留三行。第一行写本次保证的行为，第二行写能推翻一个错误实现的最小输入，第三行写明确不覆盖的范围。只在涉及状态、顺序或重试的改动上试行。</p><p>记录评审者提出的首次有效异议，以及合并后因需求误解导致的返工。如果反例让分歧更早出现，就值得留下。若大家只是复制固定句式，就把模板缩成一个问题。“哪组输入能证明你和我说的是同一件事？”</p><div class="links"><a class="source" href="https://go.dev/blog/llm-era" target="_blank" rel="noopener noreferrer">Go 贡献规范</a><a class="source" href="https://www.fast.ai/posts/2026-12-09-problem-finding/" target="_blank" rel="noopener noreferrer">Rachel Thomas 的文章</a><a class="source" href="https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">性质测试入门</a></div></article></div></section>
+<section id="s6" aria-labelledby="h6"><div class="section-title"><span class="idx">06</span><h2 id="h6">今日动手实验</h2><small>15 分钟 · 仅需 Python 3.8+</small></div>
+<div class="sheet"><article class="prose">
+<h3>用 120 组输入检查去重函数</h3>
+<p>任务很短。给一批事件 ID 去重，保留每个 ID 第一次出现的顺序。先预测两种算法的输出，再试着找出最短的分歧。</p>
+<div class="demo">
+<label for="ids">现场对照 · 输入 A、B、C 的任意组合，最多 12 个字母</label>
+<input id="ids" autocomplete="off" spellcheck="false" maxlength="12" value="ABA">
+<div><button data-value="AAB">AAB</button><button data-value="ABA">ABA</button><button data-value="BAB">BAB</button><button data-value="ABCABC">ABCABC</button></div>
+<output id="out" for="ids" aria-live="polite">相邻去重 ABA ／ 整批去重 AB · 结果不同</output>
+</div>
+<h4>在本地复现</h4>
+<p>① 复制代码保存为 <code>check.py</code>。② 在文件所在目录运行 <code>python3 check.py</code>，无需安装依赖。③ 将长度上限从 4 改为 5，也就是把 <code>range(1, 5)</code> 改为 <code>range(1, 6)</code>，观察失败数和首个反例。</p>
+<div class="row" style="margin-top:16px"><span class="by">PYTHON · check.py</span><button id="copy">复制代码</button></div>
+<pre><code id="python">from itertools import product
+
+def nearby(xs):
+    return [x for i, x in enumerate(xs)
+            if i == 0 or x != xs[i - 1]]
+
+def stable(xs):
+    return list(dict.fromkeys(xs))
+
+def check(fn):
+    assert fn(list(&quot;AAB&quot;)) == list(&quot;AB&quot;)
+    seen = 0
+    first = None
+    failures = 0
+    for n in range(1, 5):
+        for seq in product(&quot;ABC&quot;, repeat=n):
+            xs = list(seq)
+            ys = fn(xs)
+            assert fn(ys) == ys
+            seen += 1
+            # 每个 ID 只保留它第一次出现的位置
+            expected = [x for i, x in enumerate(xs)
+                        if x not in xs[:i]]
+            if ys != expected:
+                failures += 1
+                if first is None:
+                    first = (&quot;&quot;.join(xs), &quot;&quot;.join(ys),
+                             &quot;&quot;.join(expected))
+    print(fn.__name__, seen, failures, first)
+
+check(nearby)
+check(stable)</code></pre>
+<h4>对照结果 · 已在 Python 3.14.6 运行</h4>
+<pre>nearby 120 48 ('ABA', 'ABA', 'AB')
+stable 120 0 None</pre>
+<p>四列依次是函数名、输入总数、不符合要求的组数、首个反例。括号里依次是输入、实际值、期望值。长度一到四共有 3 + 9 + 27 + 81 = 120 种组合。两种实现都通过了代码中的两类断言。</p>
+<div class="links"><a class="source" href="https://docs.python.org/3/library/itertools.html#itertools.product" target="_blank" rel="noopener noreferrer">itertools.product</a><a class="source" href="https://docs.python.org/3/library/stdtypes.html#dict.fromkeys" target="_blank" rel="noopener noreferrer">Python 字典</a></div></article></div></section>
+<section id="s7" aria-labelledby="h7"><div class="section-title"><span class="idx">07</span><h2 id="h7">今日技术知识点</h2><small>测试设计 · 幂等性</small></div>
+<div class="sheet"><article class="prose"><h3>幂等性为什么挡不住重复消息？</h3>
+<p>幂等性描述的是重复应用同一个操作，结果不再改变。用函数写就是 <code>f(f(x)) = f(x)</code>。它没有规定第一次得到的值应该是什么。</p>
+<h4>一个极端的反例</h4>
+<p>假设函数对所有输入都返回空列表。再执行一次依然是空列表，它满足幂等性，却丢光了所有消息。实验中的相邻去重也类似，ABA 第一次没有变化，第二次仍然没有变化。</p>
+<h4>再补三条能验收的要求</h4>
+<p>输出中每个 ID 只出现一次，输入和输出包含的 ID 集合相同，各 ID 在输出中的次序与首次出现次序相同。三条合起来，才能排除“原样返回”“清空列表”和“排序后去重”。</p>
+<p class="value"><b>常见误区</b>如果代码还会发送通知，需要另行检查外部副作用。函数返回相同的值，不代表邮件只发送了一次。</p>
+<div class="links"><a class="source" href="https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">Hypothesis 教程</a><a class="source" href="https://docs.python.org/3/library/stdtypes.html#dict.fromkeys" target="_blank" rel="noopener noreferrer">字典与插入顺序</a></div></article></div></section>
+<section id="s8" aria-labelledby="h8"><div class="section-title"><span class="idx">08</span><h2 id="h8">值得关注的趋势</h2><small>3 个观察方向</small></div><div class="grid trio"><article><h3>工具开始把可操作的证据带回对话</h3><p>MCP Apps 把交互图表放进会话，Xcode 也将助手带到现有编辑环境。</p><p class="value"><b>接着观察</b>当用户能直接查看原始曲线和差异，核对结论可能更快。观察同一排障任务从摘要到定位异常点需要切换几次界面。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/" target="_blank" rel="noopener noreferrer">GitHub</a><a class="source" href="https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/" target="_blank" rel="noopener noreferrer">GitHub</a></div></article><article><h3>端侧 AI 的瓶颈正从模型大小延伸到设备协作</h3><p>Ash 在小型开发板上跑通动作，MHS 把多台设备接到统一接口。</p><p class="value"><b>接着观察</b>两条路线结合后，单次成功的演示之外，跨设备异常恢复会更值得测。重点跟踪换机后的任务成功率、人工接管次数和恢复时间。</p><div class="links"><a class="source" href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener noreferrer">Anthropic</a><a class="source" href="https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm" target="_blank" rel="noopener noreferrer">Multiverse Computing</a></div></article><article><h3>越来越多的网页请求要单独解释来源</h3><p>在 Cloudflare 观察到的 HTML 流量里，自动请求已占多数。</p><p class="value"><b>接着观察</b>若站点继续只看浏览量，内容决策可能偏向抓取频繁的页面。按月并排观察自动请求占比、人类访问和实际完成阅读的比例。</p><div class="links"><a class="source" href="https://blog.cloudflare.com/radar-2026-year-in-review/" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a></div></article></div></section><section id="s9" aria-labelledby="h9"><div class="section-title"><span class="idx">09</span><h2 id="h9">今日思考题</h2><small>先想一想，再打开参考观点</small></div><article class="think"><h3>如果只能补一个测试，你会选 ABA 还是 BAB？</h3><p>目标是整批去重并保留首次出现顺序。试着让“只合并相邻”和“先排序再去重”同时暴露问题。</p><details><summary>展开参考观点</summary><p>选 BAB，期望 BA。相邻去重会留下 BAB，排序去重会输出 AB。ABA 也能区分相邻去重，但排序后恰好得到正确结果。</p><div class="links"><a class="source" href="https://docs.python.org/3/library/itertools.html#itertools.product" target="_blank" rel="noopener noreferrer">延伸阅读</a></div></details></article><article class="think"><h3>语音助手听到了“等一下”，就算正确中断了吗？</h3><p>用户在助手确认预约时改口。想一想，声音停止和预约请求停止分别发生在哪一层。</p><details><summary>展开参考观点</summary><p>分别检查播放是否中断、旧操作是否取消、界面是否反映实际状态。若请求已经提交，就需要明确告知结果并提供可执行的更改方式。</p><div class="links"><a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">延伸阅读</a></div></details></article></section><section id="s10" aria-labelledby="h10"><div class="section-title"><span class="idx">10</span><h2 id="h10">社区声音</h2><small>Hacker News · 讨论摘编</small></div><div class="grid"><article><span class="badge">Hacker News</span><h3>同事用 AI 快速搭的工具，你敢拿来做决策吗？</h3><p>有团队大量使用临时做出的 Jira 看板，因为重做便宜，每个小组都能按自己的方式看数据。</p><p>工具团队成员提醒，发布后答疑、修复和长期支持的成本仍在。另有人担心自制报表与原系统的统计口径不一致。</p><p class="value"><b>编辑观点</b>私人草稿可以快速迭代。一旦看板进入例会，就挑一周数据与源系统对账，并标出负责人和更新时间。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50908326" target="_blank" rel="noopener noreferrer">阅读原讨论</a></div></article><article><span class="badge">Hacker News</span><h3>AI 能帮人发现好问题，还是让人过早接受常见答案？</h3><p>部分读者认为，模型能低成本验证猜想，快速展示多种原型，让人更容易看出问题在哪里。</p><p>另一方担心，容易获得的常见解释会产生先入为主的影响，让人放弃更费力却可能更有价值的独立观察。</p><p class="value"><b>编辑观点</b>先独立写下一个反常现象，再请模型提出相反解释。最后看哪项证据真能区分两者，保留自己重新定义问题的机会。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50921804" target="_blank" rel="noopener noreferrer">阅读原讨论</a></div></article></div></section></main>
+<footer><a href="../">← 返回日报归档</a><span class="meta">创刊号 · 2026.12.17 · 基于公开资料整理</span><a href="#top">回到顶部 ↑</a></footer>
+<a id="toplink" hidden href="#top" aria-label="返回顶部">↑</a>
+<script>const one = s => document.querySelector(s)
+const buttons = document.querySelectorAll('.nav a')
+const sections = Array.from(document.querySelectorAll('section'))
+const more = one('#more')
+function reveal(){
+  const target = document.getElementById(location.hash.slice(1))
+  if(target && more.contains(target) && !more.open){
+    more.open = true
+    target.scrollIntoView()
+  }
+}
+function progress(){
+  const total = document.documentElement.scrollHeight-innerHeight
+  one('#bar').style.width = (total>0 ? Math.min(100,scrollY*100/total) : 0)+'%'
+  one('#toplink').hidden=scrollY<600
+  let sel=-1
+  sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=110)sel=i})
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)sel=9
+  buttons.forEach((b,i)=>b.classList.toggle('active',i===sel))
+}
+addEventListener('scroll',progress,{passive:true})
+addEventListener('resize',progress)
+addEventListener('hashchange',reveal)
+document.addEventListener('toggle',progress,true)
+reveal()
+progress()
+const ids=one('#ids')
+function compare(){
+  const x=Array.from(ids.value.toUpperCase().trim())
+  if(!x.length||x.some(c=>!['A','B','C'].includes(c))){
+    one('#out').textContent='请只输入 A、B、C，例如 ABA。'
+    return
+  }
+  const a=x.filter((c,i)=>i===0||c!==x[i-1]).join('')
+  const b=[...new Set(x)].join('')
+  one('#out').textContent='相邻去重 '+a+'  ／  整批去重 '+b+'  ·  '+(a===b?'结果相同':'结果不同')
+}
+ids.addEventListener('input',compare)
+document.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{ids.value=b.dataset.value;compare()})
+compare()
+one('#copy').onclick=async function(){
+  try{
+    await navigator.clipboard.writeText(one('#python').textContent)
+    this.textContent='已复制'
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents(one('#python'))
+    const sel=getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    this.textContent='已选中，请复制'
+  }
+  setTimeout(()=>this.textContent='复制代码',2500)
+}
+let wasOpen=false
+addEventListener('beforeprint',()=>{wasOpen=more.open;more.open=true})
+addEventListener('afterprint',()=>more.open=wasOpen)
+</script>
+</body>
+</html>

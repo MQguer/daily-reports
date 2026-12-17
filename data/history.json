@@ -1,0 +1,136 @@
+[
+  {
+    "date": "2026-12-17",
+    "title": "AI 与技术日报 · AI 写完代码，谁来验收？",
+    "news": [
+      {
+        "title": "Gemini Live Duplex 1 能边听边说",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      },
+      {
+        "title": "Copilot 进入稳定版 Xcode",
+        "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
+      },
+      {
+        "title": "Copilot 应用开始预览交互式 MCP Apps",
+        "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
+      },
+      {
+        "title": "Hugging Face 发布 Tokenizers 1.0",
+        "url": "https://huggingface.co/blog/tokenizers-v1-release"
+      },
+      {
+        "title": "Anthropic 与 Arm 推进模型硬件标准",
+        "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+      },
+      {
+        "title": "Cloudflare 将身份交换移出 Worker 代码",
+        "url": "https://blog.cloudflare.com/oidc-workers-bindings/"
+      },
+      {
+        "title": "Cloudflare 年报中，机器人占 HTML 请求六成",
+        "url": "https://blog.cloudflare.com/radar-2026-year-in-review/"
+      },
+      {
+        "title": "AlloyDB 开放 PostgreSQL 19 兼容性预览",
+        "url": "https://docs.cloud.google.com/alloydb/docs/release-notes"
+      },
+      {
+        "title": "苹果与美光扩大低功耗内存合作",
+        "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/"
+      },
+      {
+        "title": "NVIDIA Kumo-Labs 让列说明参与预测",
+        "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
+      },
+      {
+        "title": "8 GB Jetson 驱动真实机械臂",
+        "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+      },
+      {
+        "title": "FreeBSD 15.2 正式发布",
+        "url": "https://www.freebsd.org/releases/15.2R/announce/"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Go Contributions in the LLM Era",
+        "url": "https://go.dev/blog/llm-era"
+      },
+      {
+        "title": "AI Undermines Decades of Research on Effective Problem Solving",
+        "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/"
+      },
+      {
+        "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+        "url": "https://jo3-l.dev/posts/chonky-sdk/"
+      }
+    ],
+    "tools": [
+      {
+        "title": "Hypothesis",
+        "url": "https://github.com/HypothesisWorks/hypothesis",
+        "project": "Hypothesis"
+      },
+      {
+        "title": "pytest",
+        "url": "https://github.com/pytest-dev/pytest",
+        "project": "pytest"
+      },
+      {
+        "title": "uv",
+        "url": "https://github.com/astral-sh/uv",
+        "project": "uv"
+      },
+      {
+        "title": "LLM",
+        "url": "https://github.com/simonw/llm",
+        "project": "LLM"
+      },
+      {
+        "title": "skill-creator",
+        "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+        "project": "skill-creator"
+      }
+    ],
+    "topic": "AI 写完代码，谁来验收？",
+    "experiment": "用 120 组输入检查去重函数",
+    "knowledge": "幂等性为什么挡不住重复消息？",
+    "trends": [
+      {
+        "title": "工具开始把可操作的证据带回对话",
+        "sources": [
+          "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+          "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
+        ]
+      },
+      {
+        "title": "端侧 AI 的瓶颈正从模型大小延伸到设备协作",
+        "sources": [
+          "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+        ]
+      },
+      {
+        "title": "越来越多的网页请求要单独解释来源",
+        "sources": [
+          "https://blog.cloudflare.com/radar-2026-year-in-review/"
+        ]
+      }
+    ],
+    "questions": [
+      "如果只能补一个测试，你会选 ABA 还是 BAB？",
+      "语音助手听到了“等一下”，就算正确中断了吗？"
+    ],
+    "community": [
+      {
+        "title": "同事用 AI 快速搭的工具，你敢拿来做决策吗？",
+        "url": "https://news.ycombinator.com/item?id=50908326"
+      },
+      {
+        "title": "AI 能帮人发现好问题，还是让人过早接受常见答案？",
+        "url": "https://news.ycombinator.com/item?id=50921804"
+      }
+    ]
+  }
+]
