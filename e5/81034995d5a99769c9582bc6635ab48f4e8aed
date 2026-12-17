@@ -1,0 +1,32 @@
+README.md
+  s_157919d605e015::t_7a7116a5631f67 11
+  s_157919d605e015::t_c93408022336b3 13,18-23,27
+docs/cover.svg
+  s_157919d605e015::t_2fc0423487c7f4 1-48
+docs/examples/sample.html
+  s_157919d605e015::t_d0bcf9e5d4847d 7,11-12,27-28
+docs/index.html
+  s_157919d605e015::t_dfffbbca8b664d 7-11,13,15,17-32,34-42,45
+docs/reports/2026-12-17.html
+  s_157919d605e015::t_48817650efc1e5 8-111,113-123,125,127-130,132-152,154-160,162-204,208-209,211-218,220-268,271-277,297-304,361,369,378,381-389
+docs/style.css
+  s_157919d605e015::t_89c401197071fd 1-166
+docs/theme.js
+  s_157919d605e015::t_b9bb542711b626 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e581034995d5a99769c9582bc6635ab48f4e8aed",
+  "prompts": {},
+  "sessions": {
+    "s_157919d605e015": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283df-f19c-7800-8513-328cfbcdfdd8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "renguiqi.1 <renguiqi.1@jd.com>"
+    }
+  }
+}
