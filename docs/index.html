@@ -4,36 +4,44 @@ layout: null
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>日报归档</title>
-  <link rel="stylesheet" href="./style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日报归档 · AI 与技术日报</title>
+<script src="./theme.js"></script>
+<link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body id="top" class="archive">
 {% include reports.html %}
+<header><span class="brand"><svg viewBox="0 0 32 32" class="mark" aria-hidden="true"><path d="M1 22 16 14 31 22 16 30Z" fill="#A29BFF"/><path d="M1 16 16 8 31 16 16 24Z" fill="#7666FC" stroke="var(--bg)" stroke-width="1.2"/><path d="M1 10 16 2 31 10 16 18Z" fill="#5342EA" stroke="var(--bg)" stroke-width="1.2"/></svg>AI 与技术日报</span><div class="controls"><div role="group" aria-label="外观" class="modes"><button type="button" data-mode="light" aria-label="浅色模式" title="浅色模式"><svg viewBox="0 0 24 24" class="icon light" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button><button type="button" data-mode="dark" aria-label="深色模式" title="深色模式"><svg viewBox="0 0 24 24" class="icon dark" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg></button><button type="button" data-mode="system" aria-label="跟随系统" title="跟随系统"><svg viewBox="0 0 24 24" class="icon system" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button></div></div></header>
 <main>
-  <header><b>DAILY REPORTS</b><small>共 {{ reports | size }} 期</small></header>
-  <h1>日报归档</h1>
+  <div class="hero">
+    <div>
+      <div class="kicker"><strong>ARCHIVE</strong> 共 {{ reports | size }} 期</div>
+      <h1>日报归档</h1>
+      <p>从最新动态到动手实验，每天读懂一个技术话题。</p>
+      <div class="actions">
+        {% if newest %}
+        <a class="jump" href="./reports/{{ newest.name | escape }}">阅读最新一期 <svg viewBox="0 0 24 24" class="icon right" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <time class="facts">{{ newest.basename | escape }}</time>
+        {% else %}
+        <a class="jump" href="./examples/sample.html">查看示例 <svg viewBox="0 0 24 24" class="icon right" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        {% endif %}
+      </div>
+    </div>
+    <figure class="art"><img src="./cover.svg" width="508" height="348" alt=""></figure>
+  </div>
   {% if newest %}
-  <a class="hero" href="./reports/{{ newest.name | escape }}">
-    <small>最新一期</small>
-    <strong>{{ newest.basename | escape }}</strong>
-    <span>阅读日报 →</span>
-  </a>
-  <h2>全部日报</h2>
-  {% for report in reports %}
-  <a class="row" href="./reports/{{ report.name | escape }}">
-    <time>{{ report.basename | escape }}</time><span>阅读 →</span>
-  </a>
-  {% endfor %}
-  {% else %}
-  <a class="hero" href="./examples/sample.html">
-    <small>示例 · 暂无正式日报</small>
-    <strong>日报站点上线</strong>
-    <span>查看示例 →</span>
-  </a>
+  <section>
+    <div class="section-title"><h2>全部日报</h2><small>按日期倒序</small></div>
+    {% for report in reports %}
+    <a class="issue-link" href="./reports/{{ report.name | escape }}">
+      <time datetime="{{ report.basename | escape }}">{{ report.basename | escape }}</time>
+      <span>阅读 <svg viewBox="0 0 24 24" class="icon right" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+    </a>
+    {% endfor %}
+  </section>
   {% endif %}
-  <footer><span>DAILY REPORTS</span><a href="./latest.html">最新一期 ↗</a></footer>
 </main>
+<footer><span>AI 与技术日报</span><a href="./latest.html">最新一期 ↗</a></footer>
 </body>
 </html>
