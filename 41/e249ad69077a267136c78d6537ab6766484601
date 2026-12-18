@@ -1,0 +1,21 @@
+docs/reports/2026-12-18.html
+  s_157919d605e015::t_ba482365317fd2 231-235,390-391
+docs/style.css
+  s_157919d605e015::t_aacb023bc94e6c 193-197
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "41e249ad69077a267136c78d6537ab6766484601",
+  "prompts": {},
+  "sessions": {
+    "s_157919d605e015": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283df-f19c-7800-8513-328cfbcdfdd8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "renguiqi.1 <renguiqi.1@jd.com>"
+    }
+  }
+}
