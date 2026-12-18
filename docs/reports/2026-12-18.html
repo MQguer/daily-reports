@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 与技术日报 · 2026-12-18｜100 个工具，要全给 Agent 看吗？</title>
+<meta name="description" content="12 条新闻、3 篇文章和 6 个开源项目与 Skill。用 100 个模拟工具比较按需检索和全量加载，在线调节候选数量，查看漏选。">
+<script>
+(() => {
+  const key = 'daily-reports:theme'
+  const root = document.documentElement
+  const media = matchMedia('(prefers-color-scheme: dark)')
+  let preference = 'system'
+  const apply = value => {
+    preference = ['light','dark'].includes(value) ? value : 'system'
+    root.dataset.theme = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference
+    document.querySelectorAll('[data-mode]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.mode === preference)))
+  }
+  const load = () => {
+    try { apply(localStorage.getItem(key)) } catch { apply(preference) }
+  }
+  load()
+  media.addEventListener('change', () => apply(preference))
+  addEventListener('storage', e => { if (e.key === key || !e.key) load() })
+  addEventListener('pageshow', load)
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(preference)
+    document.querySelectorAll('[data-mode]').forEach(b => {
+      b.onclick = () => {
+        apply(b.dataset.mode)
+        try { localStorage.setItem(key, preference) } catch {}
+      }
+    })
+  })
+})()
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#fdfdff;--surface:#fff;--ink:#161827;--copy:#34374a;--sub:#62667c;
+  --line:#e5e6ef;--accent:#5745df;--soft:#efedff;--well:#f5f5fa;
+  --head:rgba(253,253,255,.95);--shadow:0 3px 10px #28245409;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --measure:min(1080px,89%);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10111a;--surface:#191b28;--ink:#f5f5fc;--copy:#d7d9e8;--sub:#aaaec7;
+  --line:#303345;--accent:#b0a6ff;--soft:#29264b;--well:#202233;
+  --head:rgba(16,17,26,.95);--shadow:0 4px 12px #0001;
+}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--copy);font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+::selection{background:#cfc8ff;color:#24165f}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2,h3,h4,strong,b{color:var(--ink);line-height:1.45;font-weight:670;text-wrap:pretty}
+p+p{margin-top:12px}
+a{color:var(--accent);text-decoration:none;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{background:var(--surface);border:1px solid var(--line);padding:6px 13px;border-radius:8px;font-size:14px;font-weight:560}
+button:hover{color:var(--accent);background:var(--soft)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,.meta,.note{color:var(--sub);font-size:14px}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+header,.cover,footer,.nav,main{width:var(--measure);margin-inline:auto}
+header,footer,.nav,.row,.section-title,.brand,.controls,.archive-link,.facts,.actions,.modes,.quick a,.kicker,.jump,.issue-link{display:flex;align-items:center;gap:12px}
+header,footer,.nav,.row,.issue-link{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand{font-weight:740;font-size:20px;color:var(--ink);gap:11px;letter-spacing:-.04em}
+.mark{width:33px;height:33px;flex:none}
+.brand:hover,.jump:hover,.quick a:hover,.nav a:hover,.issue-link:hover,.archive-link:hover{text-decoration:none}
+.controls{gap:26px}
+.archive-link{font-size:14px;font-weight:530;gap:7px;color:var(--copy)}
+.archive-link:hover{color:var(--accent)}
+.modes{gap:3px;padding:4px;background:var(--well);border-radius:12px}
+.modes button{display:grid;place-items:center;background:none;border:0;color:var(--sub);width:34px;height:30px;padding:0}
+.modes button:hover,.modes button[aria-pressed=true]{color:var(--accent);background:var(--surface);box-shadow:var(--shadow)}
+.modes .icon{width:17px;height:17px}
+.hero{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:2%;padding:47px 0 49px;position:relative}
+.kicker{font:550 14px/1.6 var(--mono);color:var(--sub);letter-spacing:.012em;gap:15px;flex-wrap:wrap}
+.kicker strong,.idx{font:650 14px/1.5 var(--mono);letter-spacing:.035em;color:var(--accent)}
+.kicker strong{display:inline-flex;align-items:center;gap:10px}
+.kicker strong:before{content:"";width:22px;height:2px;background:currentColor}
+.kicker time{padding-left:15px;border-left:1px solid var(--line)}
+.hero h1{font-size:clamp(42px,4.55vw,61px);line-height:1.2;margin:20px 0 18px;letter-spacing:-.055em;font-weight:760}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--sub);font-size:17px;max-width:29em;line-height:1.85;text-wrap:balance}
+.hero>*{min-width:0}
+.art{position:relative;isolation:isolate;pointer-events:none}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#7762ff20,transparent);z-index:-1}
+.art svg,.art img{width:100%;height:auto;display:block}
+.actions{margin-top:26px;gap:22px;flex-wrap:wrap}
+.jump{background:#5947e8;color:#fff;font-weight:600;font-size:15px;padding:10px 19px;gap:12px;border-radius:10px;box-shadow:0 3px 6px #4c36cf16}
+.jump:hover{background:#4632cb}
+.facts{gap:8px;color:var(--sub);font-size:14px}
+.facts .icon{width:16px;height:16px}
+nav{position:sticky;top:0;z-index:5;background:var(--head);backdrop-filter:blur(15px);border-block:1px solid var(--line)}
+.nav{position:relative;overflow-x:auto;scrollbar-width:none;gap:29px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;position:relative;color:var(--sub);font-weight:550;font-size:15px;padding:15px 0}
+.nav a:hover,.nav a.active{color:var(--accent)}
+.nav a.active:after{content:"";position:absolute;bottom:0;inset-inline:0;height:3px;background:currentColor;border-radius:5px}
+#bar{background:var(--accent);height:2px;position:absolute;top:0;width:0}
+section{padding:50px 0 8px}
+.section-title{margin-bottom:21px;gap:14px}
+.idx{background:var(--soft);border-radius:8px;min-width:34px;line-height:31px;text-align:center}
+h2{font-size:clamp(24px,2.25vw,30px);letter-spacing:-.035em}
+.section-title small{margin-left:auto}
+.quick{border-block:1px solid var(--line)}
+.quick a{padding:15px 4px;gap:18px;color:var(--copy)}
+.quick a+a{border-top:1px solid var(--line)}
+.quick .topic{display:flex;align-items:center;color:var(--accent);gap:12px;flex:none}
+.quick .topic b{color:var(--ink);font-size:15px;white-space:nowrap}
+.quick .topic .icon{width:19px;height:19px}
+.quick .ahead{margin-left:auto;color:var(--sub)}
+.quick a:hover,.quick a:hover .ahead,.quick a:hover b{color:var(--accent)}
+h3{font-size:21px;letter-spacing:-.018em;margin:12px 0 10px}
+h4{font-size:19px;margin:25px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid article,.think,.sheet{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(19px,2.1vw,28px);box-shadow:var(--shadow)}
+.grid article{display:flex;flex-direction:column;align-items:flex-start}
+.row{width:100%;flex-wrap:wrap}
+.badge{display:inline-block;font-size:13px;line-height:1.6;background:var(--soft);color:var(--accent);font-weight:600;border-radius:6px;padding:3px 9px}
+.by{font:13px/1.5 var(--mono);color:var(--sub)}
+.note{margin-bottom:16px}
+.value{color:var(--sub);margin:12px 0 0}
+.value b{color:var(--accent);margin-right:8px;font-size:.95em}
+.links{margin-top:auto;padding-top:17px}
+.source{display:inline-block;font-size:14px;font-weight:600;margin-right:16px}
+.source:after{content:" ↗"}
+article:target{outline:2px solid var(--accent);outline-offset:2px}
+summary{font-weight:590;color:var(--accent);font-size:15px;padding:12px 0}
+.fold{margin-top:18px}
+.fold>summary{border-radius:10px;text-align:center;background:var(--well)}
+.fold[open]>summary{margin-bottom:18px}
+.tools article{display:grid;grid-template-columns:1fr 2fr;gap:30px;padding:25px 0;border-top:1px solid var(--line)}
+.tools h3{font-size:24px;margin:8px 0 4px}
+.tools .value{margin-top:6px}
+.sheet{padding:clamp(22px,4vw,54px)}
+.prose{max-width:745px;margin:auto;font-size:17px;line-height:1.95}
+.prose h3{font-size:clamp(24px,3vw,34px);margin-top:0}
+.prose h4{font-size:21px;margin-top:32px}
+.prose .lead{font-size:18px;background:var(--soft);border-radius:10px;padding:15px 20px;margin:22px 0 26px;color:var(--ink)}
+.prose .links{border-top:1px solid var(--line);margin-top:28px}
+.demo{margin:20px 0;padding:20px;background:var(--well);border-radius:14px}
+.demo label{display:block;font-size:15px}
+input{width:100%;border:1px solid var(--line);color:var(--ink);background:var(--surface);border-radius:9px;margin:9px 0;padding:9px 14px;font:650 20px var(--mono);letter-spacing:.12em}
+.demo button{margin:4px 6px 9px 0}
+#out{display:block;color:var(--accent);font:600 16px/1.8 var(--mono)}
+.diagram{max-width:430px;margin:22px auto}
+.diagram svg{display:block;width:100%;height:auto}
+code{font: .92em var(--mono)}
+pre{font:14px/1.75 var(--mono);padding:22px;overflow:auto;background:#181929;color:#e7e9ff;border-radius:12px;tab-size:4}
+pre code{font:inherit}
+.think+.think{margin-top:16px}
+.think summary{margin-top:8px}
+.think summary~p{padding:14px 18px;background:var(--well);border-radius:9px}
+footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:22px 0 42px;font-size:14px;color:var(--sub)}
+#toplink{position:fixed;right:16px;bottom:20px;background:var(--surface);border:1px solid var(--line);color:var(--accent);border-radius:50%;text-align:center;width:42px;height:42px;font:22px/40px system-ui;text-decoration:none;box-shadow:var(--shadow);z-index:4}
+.archive .hero{border-bottom:1px solid var(--line)}
+.issue-link{padding:18px 4px;border-bottom:1px solid var(--line)}
+.issue-link time{font:600 17px var(--mono);color:var(--ink)}
+.issue-link:hover time{color:var(--accent)}
+.issue-link span{font-size:14px}
+@media(max-width:940px){
+  :root{--measure:91%}
+  .hero{grid-template-columns:1.28fr 1fr;padding:35px 0}
+  .trio{grid-template-columns:1fr}
+  .hero p{font-size:16px}.actions{gap:15px}.facts{font-size:13px}
+  .nav{gap:24px}.section-title small{font-size:13px}
+}
+@media(max-width:730px){
+  :root{--measure:90%}
+  header{height:66px}.brand{gap:7px;font-size:17px}.mark{width:26px;height:26px}
+  .controls{gap:12px}.archive-link .long{display:none}.archive-link{padding:6px 0}.modes{padding:3px;gap:1px}.modes button{width:32px;height:31px}
+  .hero{display:block;padding:31px 0 32px}.hero h1{font-size:clamp(32px,7.6vw,43px);margin:23px 0 19px;line-height:1.28;max-width:64%}
+  .art{position:absolute;top:65px;right:-4%;width:43%;max-width:210px}
+  .kicker,.kicker strong{font-size:12px;gap:8px}.kicker strong:before{width:16px}.kicker time{padding-left:10px}
+  .hero p{font-size:15.5px;max-width:none}.actions{gap:16px;margin-top:21px}.jump{font-size:14px;padding:9px 14px;gap:8px}
+  .facts{font-size:13px;gap:6px}.facts .extra{display:none}
+  .nav{width:100%;padding-inline:5%;gap:22px;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent)}.nav a{font-size:14px;padding:12px 0}
+  section{padding-top:32px}.section-title{margin-bottom:15px;gap:10px}.idx{font-size:13px;line-height:27px;min-width:30px}
+  h2{font-size:22px}h3{font-size:19px}.section-title small{display:none}
+  .quick a{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:15px;line-height:1.73;padding:14px 0}
+  .quick .topic{gap:8px}.quick .ahead{grid-column:2;grid-row:1}.quick .desc{grid-column:1/-1}
+  .grid,.tools article{grid-template-columns:1fr;gap:14px}.tools article{gap:10px}
+  .tools h3{font-size:21px}.sheet{padding:0;border:none;background:none;box-shadow:none}.prose{font-size:16px}.prose .lead{font-size:16px}
+  .demo{padding:14px}pre{font-size:13px;padding:15px}.meta,.note{font-size:13px}
+  .archive .hero h1{margin:29px 0 34px}.archive .art{top:49px}
+  footer{margin-top:34px}
+}
+@media(max-width:380px){.brand{font-size:15px}.controls{gap:8px}.mark{width:23px}.modes button{width:29px}.hero h1{font-size:29px}.facts{font-size:12px}}
+@media print{nav,#toplink,.jump,button,.controls,.art{display:none}.hero,.grid{display:block}.grid article{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:white}body{background:white;color:black}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  color-scheme:dark;
+  --bg:#10111a;--surface:#191b28;--ink:#f5f5fc;--copy:#d7d9e8;--sub:#aaaec7;
+  --line:#303345;--accent:#b0a6ff;--soft:#29264b;--well:#202233;
+  --head:rgba(16,17,26,.95);--shadow:0 4px 12px #0001;
+}}
+
+.hero .edition{font-size:13px;line-height:1.7;color:var(--sub);margin-top:14px;text-wrap:wrap}
+.demo .pick{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.demo select{font:600 16px var(--mono);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 12px}
+.demo input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.demo .check{display:flex;gap:7px;align-items:center}
+.meter{height:9px;margin:12px 0;background:var(--line);border-radius:8px}
+#fill{background:var(--accent);height:100%;border-radius:8px}
+#misses{font-size:14px;color:var(--sub)}
+#testgrid{border-collapse:collapse;font-size:15px;text-align:right;font-variant-numeric:tabular-nums;width:100%;margin:18px 0}
+#testgrid th,#testgrid td{padding:9px 7px;border-bottom:1px solid var(--line)}
+#testgrid th{color:var(--sub);font-weight:550}
+#testgrid td:first-child,#testgrid th:first-child{text-align:left}
+#testgrid .best{background:var(--soft);color:var(--accent);font-weight:620}
+#deep summary{margin-top:20px;background:var(--well);padding:12px 16px;border-radius:10px}
+.grid h3{line-height:1.45}.grid p{width:100%}
+#s4 .meta{font-variant-numeric:tabular-nums}
+#s4 .badge{font-size:13px}
+@media(max-width:730px){.hero h1{font-size:clamp(23px,6.55vw,40px);max-width:66%;letter-spacing:-.06em}.art{width:40%;top:64px}.hero .edition{font-size:12.5px}#testgrid{font-size:13px}#testgrid th,#testgrid td{padding:8px 3px}}
+@media print{.fold summary,#deep summary{display:none}.sheet{padding:0;border:0}.demo .pick{display:none}details{break-inside:auto}}
+.hero h1 em{font-size:.94em} @media(max-width:940px){.hero h1 em{font-size:.9em}} @media(max-width:730px){.hero h1 em{font-size:.93em}.hero h1{max-width:65%}.hero .edition span{white-space:nowrap}}
+</style>
+</head>
+<body id="top">
+<header><span class="brand"><svg viewBox="0 0 32 32" class="mark" aria-hidden="true"><path d="M1 22 16 14 31 22 16 30Z" fill="#A29BFF"/><path d="M1 16 16 8 31 16 16 24Z" fill="#7666FC" stroke="var(--bg)" stroke-width="1.2"/><path d="M1 10 16 2 31 10 16 18Z" fill="#5342EA" stroke="var(--bg)" stroke-width="1.2"/></svg>AI 与技术日报</span><div class="controls"><a class="archive-link" href="../" aria-label="日报归档"><svg viewBox="0 0 24 24" class="icon archive" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1.5"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg><span class="long">日报归档</span></a><div role="group" aria-label="外观" class="modes"><button type="button" data-mode="light" aria-label="浅色模式" title="浅色模式"><svg viewBox="0 0 24 24" class="icon light" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button><button type="button" data-mode="dark" aria-label="深色模式" title="深色模式"><svg viewBox="0 0 24 24" class="icon dark" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg></button><button type="button" data-mode="system" aria-label="跟随系统" title="跟随系统"><svg viewBox="0 0 24 24" class="icon system" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button></div></div></header>
+<div class="cover">
+<div class="hero">
+<div>
+  <div class="kicker"><strong>VOL. 002</strong><time datetime="2026-12-18">2026 年 12 月 18 日　星期五</time></div>
+  <h1>100 个工具，<br><em>要全给 Agent 看吗？</em></h1>
+  <p>助手找到了工单，却把摘要当成详情。翻开它收到的工具清单，才发现读取详情的接口根本没被选中。</p>
+  <div class="actions">
+    <a class="jump" href="#s5">阅读专题 <svg viewBox="0 0 24 24" class="icon down" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+    <span class="facts"><svg viewBox="0 0 24 24" class="icon clock" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>约 20 分钟阅读<span class="extra"> · 实验另计 20 分钟</span></span>
+  </div>
+  <p class="edition">12 条动态 · 3 篇文章 · 6 个项目　<span>北京 08:12 生成</span></p>
+</div>
+<figure class="art"><svg xmlns="http://www.w3.org/2000/svg" width="508" height="348" viewBox="0 0 508 348" fill="none" aria-hidden="true">
+<defs>
+  <linearGradient id="ink" x1="0" y1=".15" x2=".95" y2=".8"><stop stop-color="#B7BBFF"/><stop offset=".33" stop-color="#8784FF"/><stop offset=".66" stop-color="#665AF5"/><stop offset="1" stop-color="#4D3CEA"/></linearGradient>
+  <linearGradient id="side"><stop stop-color="#5047F5"/><stop offset=".46" stop-color="#4738DD"/><stop offset=".5" stop-color="#5943FE"/><stop offset=".55" stop-color="#2E1FBA"/><stop offset=".95" stop-color="#4033D0"/><stop offset="1" stop-color="#6958F9"/></linearGradient>
+  <linearGradient id="glass" x1=".1" y1=".2" x2=".88" y2=".7"><stop stop-color="#DDDFFF" stop-opacity=".72"/><stop offset=".57" stop-color="#BBB8FF" stop-opacity=".5"/><stop offset="1" stop-color="#DFE9FF" stop-opacity=".87"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#ABA8F6"/><stop offset=".46" stop-color="#D6D7FF"/><stop offset=".5" stop-color="#F8FBFF"/><stop offset=".56" stop-color="#ACA3FF"/><stop offset="1" stop-color="#9C9AF0"/></linearGradient>
+  <linearGradient id="shine" x2="1" y2=".15"><stop stop-color="white" stop-opacity=".9"/><stop offset=".43" stop-color="white" stop-opacity=".05"/><stop offset="1" stop-color="#DAD7FF" stop-opacity=".86"/></linearGradient>
+  <pattern id="micro" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9997E5"/></pattern>
+  <radialGradient id="fade"><stop offset=".2" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="soft"><rect width="508" height="348" fill="url(#fade)"/></mask>
+  <filter id="blur" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="13"/></filter>
+  <path id="plate" d="M-146 -10  -21 -78 Q0 -89 21 -78 L146 -10 Q166 1 146 12 L21 80 Q0 91 -21 80 L-146 12 Q-166 1 -146 -10Z"/>
+  <path id="rim" d="M-156 1Q-156 6 -146 12L-21 80Q0 91 21 80L146 12Q156 6 156 1V10Q156 16 146 21L21 89Q0 100 -21 89L-146 21Q-156 16 -156 10Z"/>
+  <g id="film">
+    <use href="#rim" fill="url(#edge)" stroke="#9893F0" stroke-width=".8"/>
+    <use href="#plate" fill="url(#glass)" stroke="#AAA9FF" stroke-width="1.2"/>
+    <use href="#plate" transform="scale(.985)" stroke="white" stroke-width="1.6" opacity=".86"/>
+    <path d="M-143 13 -22 79Q0 90 22 79L143 13" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <path id="lookup" d="M-66 -7 a45 28 0 1 0 90 0 a45 28 0 1 0 -90 0 M14 11 L62 39" stroke-width="15" stroke-linecap="round"/>
+</defs>
+<g mask="url(#soft)">
+  <rect width="508" height="348" fill="url(#micro)" opacity=".6"/>
+  <path d="M-4 82 488 350 M18 304 490 47 M12 209 407 -6 M49 348 496 105 M0 14 504 288 M0 151 365 350" stroke="#9992F8" stroke-width=".8" opacity=".74"/>
+</g>
+<g stroke="#8C83F7" stroke-width="1.4">
+  <path d="M63 106h10m-5-5v10M425 229h10m-5-5v10M389 49h8m-4-4v8M84 249h8m-4-4v8"/>
+  <circle cx="443" cy="138" r="3.5" fill="#B5B1FF"/><circle cx="54" cy="189" r="3" fill="#B5B1FF"/>
+</g>
+<g transform="translate(254 222)">
+  <use href="#plate" fill="#6258E8" opacity=".22" transform="translate(0 23) scale(.96)" filter="url(#blur)"/>
+  <use href="#film"/>
+  <use href="#plate" fill="#7265F6" filter="url(#blur)" transform="translate(0 -13) scale(.79)" opacity=".54"/>
+</g>
+<g transform="translate(254 161)">
+  <use href="#film"/>
+  <use href="#plate" fill="#5149F5" filter="url(#blur)" transform="translate(0 -8) scale(.77)" opacity=".58"/>
+</g>
+<g transform="translate(254 100)">
+  <use href="#rim" fill="url(#side)" transform="translate(0 -1) scale(1 1.09)"/>
+  <use href="#plate" transform="translate(0 6)" fill="url(#side)"/>
+  <use href="#plate" fill="url(#ink)" stroke="#8476F8"/>
+  <use href="#plate" transform="scale(.982)" stroke="url(#shine)" stroke-width="1.6"/>
+  <use href="#lookup" transform="translate(0 8)" stroke="#3729B9" opacity=".64"/>
+  <use href="#lookup" transform="translate(0 4)" stroke="#CECBFF"/>
+  <use href="#lookup" stroke="white"/>
+</g>
+</svg></figure>
+</div></div>
+<nav aria-label="栏目导航"><div id="bar"></div><div class="nav"><a href="#s1">速览</a><a href="#s2">新闻</a><a href="#s3">文章</a><a href="#s4">开源与 Skill</a><a href="#s5">专题</a><a href="#s6">实验</a><a href="#s7">知识点</a><a href="#s8">趋势</a><a href="#s9">思考题</a><a href="#s10">社区</a></div></nav>
+<main id="content">
+<section id="s1" aria-labelledby="h1"><div class="section-title"><span class="idx">01</span><h2 id="h1">今日速览</h2><small>12 条动态 · 3 篇文章 · 6 个项目</small></div><div class="quick"><a href="#mis"><span class="topic"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><b>模型预览</b></span><span class="desc">Mistral 5 的两款预览模型都开放了权重。估算显存时，先分清总参数与激活参数。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#gl"><span class="topic"><svg viewBox="0 0 24 24" class="icon terminal" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg><b>技能治理</b></span><span class="desc">GitLab 19.7 开始扫描 Skill 文件。看清扫描发生在哪一步，才能判断它能拦住什么。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#rune"><span class="topic"><svg viewBox="0 0 24 24" class="icon cpu" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9Z"/></svg><b>桌面开发</b></span><span class="desc">OpenCode 告别 Electron。比较新旧版本，别把首帧出现当作已经可以输入。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#mcp"><span class="topic"><svg viewBox="0 0 24 24" class="icon review" aria-hidden="true"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M7 11l5 5L22 5"/></svg><b>工具调用</b></span><span class="desc">GitHub MCP 新增代码质量问题列表，Agent 可以先找编号，再取详情。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#s6"><span class="topic"><svg viewBox="0 0 24 24" class="icon lab" aria-hidden="true"><path d="M8 3h8M10 3v7L4 19a1.4 1.4 0 0 0 1.3 2h13.4a1.4 1.4 0 0 0 1.3-2l-6-9V3M8 14h8"/></svg><b>动手验证</b></span><span class="desc">100 个模拟工具，候选数固定为 2。补上两组别名，找齐工具的任务从 4 道增至 6 道。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section>
+<section id="s2" aria-labelledby="h2"><div class="section-title"><span class="idx">02</span><h2 id="h2">近期动态新闻</h2><small>12 条 · 12 月 17 日</small></div><p class="note">按编辑判断排序。日期沿用原站标注，Go 标签的提交时间已换算为北京时间。“影响”为编辑解读。</p><div class="grid"><article id="mis"><div class="row"><span class="badge">开放权重</span><span class="by">12.17</span></div><h3>Mistral 5 Nano 与 Flash 开放预览</h3><p>两款混合专家模型的总参数量分别约为 952 亿和 4,221 亿，每个词元激活约 67 亿和 241 亿参数。权重采用 Mistral 专用许可。</p><p class="value"><b>影响</b>选部署机器要算全量权重和缓存占用。激活参数量有助于估计计算量，不能直接换算成所需显存。</p><div class="links"><a class="source" href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">发布说明</a><a class="source" href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" target="_blank" rel="noopener noreferrer">Nano 模型卡</a><a class="source" href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview" target="_blank" rel="noopener noreferrer">Flash 模型卡</a><a class="source" href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">许可</a></div></article>
+<article id="gl"><div class="row"><span class="badge">Skill 治理</span><span class="by">12.17</span></div><h3>GitLab 19.7 引入 Skill Analyzer</h3><p>在限量测试阶段，启用该功能的项目每次默认分支流水线成功后，系统会扫描技能文件，并在治理面板呈现风险。</p><p class="value"><b>影响</b>默认分支扫描有助于发现已经合入的问题。若要在合并前把关，仍要安排独立的评审步骤。</p><div class="links"><a class="source" href="https://docs.gitlab.com/releases/19/gitlab-19-7-released/" target="_blank" rel="noopener noreferrer">版本说明</a><a class="source" href="https://about.gitlab.com/blog/agent-skill-scanning/" target="_blank" rel="noopener noreferrer">功能详解</a></div></article>
+<article id="rune"><div class="row"><span class="badge">桌面与前端</span><span class="by">12.17</span></div><h3>OpenCode 2.6.0 将桌面端从 Electron 迁至 Rune</h3><p>新版用 Rust 和 Rune 构建桌面应用，启动时不再加载 Chromium，同时保留浏览器版本，并支持从 2.5.1 迁移。</p><p class="value"><b>影响</b>试用时分别记录首帧、可输入时间和打开大仓库后的内存。启动快了多少，不能代表编辑时也快同样的倍数。</p><div class="links"><a class="source" href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">OpenCode</a><a class="source" href="https://github.com/anomalyco/opencode/releases/tag/v2.6.0" target="_blank" rel="noopener noreferrer">GitHub 发布页</a></div></article>
+<article id="claude"><div class="row"><span class="badge">AI 研究</span><span class="by">12.17</span></div><h3>Anthropic 公开 Claude Conjectures 科学猜想目录</h3><p>研究团队与 Claude 从公开科学数据中筛出数百个候选猜想，发布证据目录，并宣布设立最高 1 亿美元的研究资助计划。</p><p class="value"><b>影响</b>这些条目仍待验证。衡量这类项目的产出，可以跟踪有多少猜想获得独立检验，哪些被否定，原因是什么。</p><div class="links"><a class="source" href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">Anthropic 公告</a></div></article>
+<article id="mcp"><div class="row"><span class="badge">MCP</span><span class="by">12.17</span></div><h3>GitHub MCP 可以直接列出代码质量问题</h3><p>新增 list_code_quality_findings，可按状态和时间顺序分页获取问题，再按编号查详情。仓库需启用 Code Quality，客户端需开启对应工具集，用户也要有查看权限。</p><p class="value"><b>影响</b>排查时可先读一页摘要，再取目标项的细节。若结果为空，先核对权限和筛选条件。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/" target="_blank" rel="noopener noreferrer">GitHub 更新</a><a class="source" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">服务仓库</a></div></article>
+<article id="oppi"><div class="row"><span class="badge">AI 编程</span><span class="by">12.17</span></div><h3>Hugging Face 的评测榜加入 Pi 插件 Oppi</h3><p>Oppi 修改了四个工具和系统提示，包括保留长输出的首尾、兼容参数别名。作者报告跨模型与推理档位的平均解决率从 50.4% 升到 53.6%。</p><p class="value"><b>影响</b>插件利用该榜单的失败轨迹做过优化，榜单明确提示这并非独立留出测试。团队可借鉴改法，再用未参与调优的任务验证。</p><div class="links"><a class="source" href="https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har" target="_blank" rel="noopener noreferrer">作者分析</a><a class="source" href="https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">榜单变更记录</a></div></article></div><details class="fold" id="more"><summary>再读 6 条 · 模型路由、云端开发、编程语言与协作</summary><div class="grid"><article id="ibm"><div class="row"><span class="badge">模型路由</span><span class="by">12.17</span></div><h3>IBM 发布 Granite Switch 4.1.2</h3><p>此次更新改进决策适配器，并把问题澄清、可回答性判断、引文生成等功能包装为 MCP 服务，供能调用工具的模型使用。</p><p class="value"><b>影响</b>小模型可以先判断是否缺少信息。比较分流方案时，要把误退回给用户的请求和额外等待一起计入。</p><div class="links"><a class="source" href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2" target="_blank" rel="noopener noreferrer">IBM Granite</a></div></article>
+<article id="dot"><div class="row"><span class="badge">云端开发</span><span class="by">12.17</span></div><h3>Copilot 云会话可读取个人 dotfiles</h3><p>把个人 Skill、自定义 Agent 和指令按目录放进 dotfiles 仓库的 .copilot 下，配置后可从网页、手机等入口带入云会话。</p><p class="value"><b>影响</b>同一个仓库在两位开发者手中可能出现不同的行为。复现问题时，除了项目提交号，也应记录个人配置版本。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/" target="_blank" rel="noopener noreferrer">GitHub 更新</a></div></article>
+<article id="go"><div class="row"><span class="badge">后端语言</span><span class="by">12.17 · 23:40</span></div><h3>Go 1.28 出现首个候选版本标签</h3><p>Go 仓库已打上 go1.28rc1 标签。草案列出一项实验能力，符合条件的包可在构建时不依赖 C 工具链，调用预编译的 C 库。</p><p class="value"><b>影响</b>使用 cgo 的团队可以先挑一个依赖做干净环境构建，对照部署产物及运行时链接。候选版仍可能变化。</p><div class="links"><a class="source" href="https://go.googlesource.com/go/%2B/refs/tags/go1.28rc1" target="_blank" rel="noopener noreferrer">标签记录</a><a class="source" href="https://go.dev/doc/go1.28" target="_blank" rel="noopener noreferrer">草案说明</a></div></article>
+<article id="batch"><div class="row"><span class="badge">Java</span><span class="by">12.17</span></div><h3>Spring Batch 同步更新 6.1 和 6.0 维护线</h3><p>6.1.1 与 6.0.7 已推送至 Maven Central，包含缺陷修复、功能改进及依赖和文档更新。</p><p class="value"><b>影响</b>先按现有维护线选补丁，再复跑一次中途失败后继续执行的批任务，核对读取位置和最终写入条数。</p><div class="links"><a class="source" href="https://spring.io/blog/2026/12/17/spring-batch-6" target="_blank" rel="noopener noreferrer">Spring 公告</a><a class="source" href="https://github.com/spring-projects/spring-batch/releases/tag/v6.1.1" target="_blank" rel="noopener noreferrer">6.1.1</a><a class="source" href="https://github.com/spring-projects/spring-batch/releases/tag/v6.0.7" target="_blank" rel="noopener noreferrer">6.0.7</a></div></article>
+<article id="mojo"><div class="row"><span class="badge">AI 基础设施</span><span class="by">12.17</span></div><h3>Mojo 1.3.0 增加枚举、联合类型和 guard</h3><p>enum 表达一组固定选项，union 的各分支可以携带不同数据。match 可解包分支，guard 允许条件失败时提前退出。</p><p class="value"><b>影响</b>设计计算内核的参数接口时，可以把不同布局需要的参数放进各自分支，减少一长串可空字段。</p><div class="links"><a class="source" href="https://mojolang.org/releases/v1.3.0/" target="_blank" rel="noopener noreferrer">Mojo 发布说明</a></div></article>
+<article id="pr"><div class="row"><span class="badge">研发协作</span><span class="by">12.17</span></div><h3>GitHub 支持在 PR 概览页重跑失败检查</h3><p>公开预览中的新版概览页允许有写入权限的用户重跑符合条件的 Actions 作业。具备权限的评审者还能在评审卡片上撤销评审并填写原因。</p><p class="value"><b>影响</b>重跑操作更近了。可在团队看板上单列首次失败、重跑成功的检查，识别反复波动的测试。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/" target="_blank" rel="noopener noreferrer">GitHub 更新</a></div></article></div></details></section>
+<section id="s3" aria-labelledby="h3"><div class="section-title"><span class="idx">03</span><h2 id="h3">优秀博客、帖子与文章</h2><small>3 篇 · 编辑选读</small></div><div class="grid trio"><article><span class="meta">Martin Lippert 发文，Patrick Baumgartner 分享实践 · Spring Blog</span><h3 lang="en">Spring Tools for coding agents: Ten things to ask your agent</h3><p>从 Bean 注入点到请求映射，作者用十个问题展示，怎样让编程助手查询 Spring Tools 根据源码与构建类路径建立的索引。</p><p class="value"><b>推荐理由</b>给助手一个接口路径，要求返回处理方法和版本，再核对运行配置。推荐给 Java 团队，文中的问法可以直接改成联调清单。</p><div class="links"><a class="source" href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
+<article><span class="meta">Rossen Stoyanchev · Spring Blog</span><h3 lang="en">The X-Forwarded-* vs Forwarded Header Conundrum</h3><p>作者解释代理和框架支持两套转发头时容易出现的差异，并拆解 Spring Boot 4.2 对处理层、头名称及路径前缀的设置。</p><p class="value"><b>推荐理由</b>画出网关到应用的每一跳，标出谁清除外部头、谁重新写入。推荐给负责迁移的同学，尤其适合排查重定向地址为何多了一段前缀。</p><div class="links"><a class="source" href="https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
+<article><span class="meta">Andrew Healey · 个人工程博客</span><h3 lang="en">Evolving a Coding Font for Astigmatism</h3><p>作者模拟自己看到的方向性模糊，给候选字形打分，逐步调整字体 Astigmo，让 0、O、o 这类字符更容易区分。</p><p class="value"><b>推荐理由</b>把“看着费劲”变成一张易混字符样表，再让目标用户盲选。推荐这篇，是因为作者把一个人的偏好写成了可以检验的设计假设。</p><div class="links"><a class="source" href="https://healeycodes.com/evolving-a-coding-font-for-astigmatism" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article></div></section>
+<section id="s4" aria-labelledby="h4"><div class="section-title"><span class="idx">04</span><h2 id="h4">开源工具与 Skill</h2><small>5 个工具 · 1 个 Skill</small></div><p class="note">星数为本期检索时 GitHub 显示的仓库约数。版本与月日取可核实的发布记录，find-skills 的星数和版本属于所在仓库及其 CLI。</p><div class="tools"><article><div><span class="badge">协议调试</span><h3>MCP Inspector</h3><div class="meta">★ 11.5k · MIT 与 Apache-2.0 过渡中<br>2.19.0 · 12.11</div></div><div><p>用网页、终端或命令行检查 MCP 服务。适合确认服务向客户端实际返回了哪些工具定义。</p><p class="value"><b>试一试</b>先查看工具清单，再到应用里看筛过的候选集，能把服务漏报和客户端漏选分开。</p><div class="links"><a class="source" href="https://github.com/modelcontextprotocol/inspector" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a class="source" href="https://github.com/modelcontextprotocol/inspector/releases" target="_blank" rel="noopener noreferrer">发布记录</a></div></div></article>
+<article><div><span class="badge">Java 后端</span><h3>MCP Java SDK</h3><div class="meta">★ 3.8k · MIT<br>2.2.1 · 12.10</div></div><div><p>提供同步与异步客户端和服务端接口，由 MCP 社区与 Spring AI 协作维护。</p><p class="value"><b>试一试</b>给已有 Spring 服务包装一个只读查询，比较接口原有的必填项与导出的参数定义。</p><div class="links"><a class="source" href="https://github.com/modelcontextprotocol/java-sdk" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a class="source" href="https://github.com/modelcontextprotocol/java-sdk/releases" target="_blank" rel="noopener noreferrer">发布记录</a></div></div></article>
+<article><div><span class="badge">Python 原型</span><h3>FastMCP</h3><div class="meta">★ 29.0k · Apache-2.0<br>4.2.10 · 12.15</div></div><div><p>用 Python 函数声明工具，也能编写客户端。适合快速搭建数据固定、响应可控的演示服务。</p><p class="value"><b>试一试</b>用同一份样例写两个描述相近的查询接口，观察改名能否减少混淆。</p><div class="links"><a class="source" href="https://github.com/PrefectHQ/fastmcp" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a class="source" href="https://github.com/PrefectHQ/fastmcp/releases" target="_blank" rel="noopener noreferrer">发布记录</a></div></div></article>
+<article><div><span class="badge">前端检索</span><h3>MiniSearch</h3><div class="meta">★ 6.2k · MIT</div></div><div><p>浏览器和 Node.js 都能运行的内存全文检索库，支持前缀、模糊匹配与字段加权。</p><p class="value"><b>试一试</b>给工具名更高权重，再试试拼错一个字母的请求。小目录可直接在浏览器中做对照。</p><div class="links"><a class="source" href="https://github.com/lucaong/minisearch" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></div></div></article>
+<article><div><span class="badge">检索基线</span><h3>rank_bm25</h3><div class="meta">★ 1.4k · Apache-2.0</div></div><div><p>用 Python 对已分词文档做 BM25 排序，适合从几百条工具说明中挑候选。</p><p class="value"><b>试一试</b>先把下划线拆开，再比较原始名称和业务别名的排名。库不代做文本预处理，方便看出分词本身的影响。</p><div class="links"><a class="source" href="https://github.com/dorianbrown/rank_bm25" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></div></div></article>
+<article><div><span class="badge">Agent Skill</span><h3>find-skills</h3><div class="meta">★ 44.1k · MIT<br>CLI 1.11.0 · 12.14</div></div><div><p>Vercel Labs 的技能发现指南，适合用户明确要查找或安装某种能力的场景，普通用法问题可直接解答。</p><p class="value"><b>试一试</b>先看它怎样定义触发条件。引入外部技能前，分别检查说明、脚本和权限需求。</p><div class="links"><a class="source" href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a class="source" href="https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a><a class="source" href="https://github.com/vercel-labs/skills/releases" target="_blank" rel="noopener noreferrer">发布记录</a></div></div></article></div></section>
+<section id="s5" aria-labelledby="h5"><div class="section-title"><span class="idx">05</span><h2 id="h5">今日主题探讨</h2><small>深读 · Agent 架构</small></div><div class="sheet"><article class="prose"><h3>100 个工具，要全给 Agent 看吗？</h3><p class="lead">工具多了，先决定哪几份说明值得占用模型的注意力。我的建议是把稳定的常用工具放在手边，长尾工具按需取回，并给检索失败留一条能看见的退路。</p>
+<h4>从一张工单开始</h4>
+<p>昨天我们追问，AI 交出的实现怎样才算通过验收。今天把时间往前拨一步。用户要“列出昨天的退款工单，找出最老的一张并查看详情”。平台已经接了订单、工单和财务系统。助手查到列表，顺手把列表里的摘要当成详情交了差。如果只看最后一句话，很容易怪模型粗心。翻开当轮请求却发现，它压根没见过读取详情的工具。</p>
+<p>这个例子里有三份清单。服务端有一份登记表，当前身份有一份可用目录，模型在这一轮又只看到了部分定义。MCP 的 tools/list 用来发现可用工具，支持分页，结果可以随请求携带的授权而不同。客户端还要决定把哪些定义交给模型。GitHub 新增的代码质量列表则在更下一层，列的是待查的问题。混淆这两种列表，排查就会走错方向。</p><details open id="deep"><summary>展开或收起后文 · 工具筛选、业务别名与盲测</summary><h4>每次都发，还是先搜再发</h4>
+<p>如果每天只查两三个稳定接口，直接给全量定义很划算。没有二次检索的等待，参数约束也始终可见。按固定顺序提供相同的前缀，还有机会复用模型服务的提示缓存。工具数变多以后，定义中反复出现的标识、分页和筛选字段会挤占空间。此时值得算一笔账，等待工具查找的时间，能否被省下的输入处理时间抵消。</p>
+<p>第二种办法是先搜目录。客户端可以在模型之外给名称、用途和常见叫法建索引，只把排名靠前的完整定义送入上下文。Agent Skills 也采用分层加载，先看名称和描述，选中后再读操作说明。两者解决的问题相似，但 Skill 可以描述一整套工作流程，单个工具的定义主要回答这次调用要传什么。</p>
+<h4>同义词能救一题，也会害另一题</h4>
+<p>下面的实验给了一个诱人的结果。把 download 映射到 export、close 映射到 archive，每次只取两个工具，六道题就全部找齐。全量定义占 12,451 字节，按需取回平均只占 246 字节。这里算的是一段 JSON 的体积，没算检索器、模型对话和返回结果。尤其值得警惕的是 close。在工单系统里，关闭可能要通知客户，归档却只是把历史记录收起来。把两者在所有系统里画等号，后果比漏选严重。</p>
+<p>所以我会把别名限定在具体业务域里，只让它影响候选排序。凡是会改变状态的动作，仍由执行端核对权限、参数和用户意图。如果候选中只有列表、没有详情，先按遗漏的动作补搜一次。仍找不到时，明确说明只拿到了摘要，别把缺失的数据补写出来。</p>
+<h4>下一次迭代怎么定</h4>
+<p>把高频只读接口常驻，给长尾接口留一个检索入口。抽一批经脱敏、已获准用于评测的真实请求，按时间切开，前一段用来调词表，后一段留作盲测。每题记录需要哪些工具、候选里出现了哪些、最终实际调了哪些。先看找齐率，再看端到端成功率、最慢那批请求的耗时和单次成功成本。</p>
+<p>如果找齐率上升而结果没变，就去查参数绑定或工具返回值。若只是偶发的多步骤任务漏掉第二步，给这类任务补一次检索，通常比让每个请求都背上整份目录更值得先试。</p><div class="links"><a class="source" href="https://modelcontextprotocol.io/specification/latest/server/tools" target="_blank" rel="noopener noreferrer">MCP 工具规范</a><a class="source" href="https://www.anthropic.com/engineering/advanced-tool-use" target="_blank" rel="noopener noreferrer">Anthropic 工具搜索</a><a class="source" href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills 分层加载</a><a class="source" href="https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/" target="_blank" rel="noopener noreferrer">GitHub 案例</a></div></details></article></div></section>
+<section id="s6" aria-labelledby="h6"><div class="section-title"><span class="idx">06</span><h2 id="h6">今日动手实验</h2><small>20 分钟 · 无外部依赖</small></div><div class="sheet"><article class="prose"><h3>从 100 个工具中挑出任务需要的那几个</h3><p>用六个带标准答案的查询，比较全量提供工具和只给前 K 个候选的差别。无需模型、账号或网络。页面下方给出同一份 JavaScript，可在 Node.js 18 及以上版本运行。</p>
+<h4>第 1 步 · 预测两个漏选，约 5 分钟</h4>
+<p>20 个业务域各有 5 个动作，按 list、read、create、export、archive 排列。业务域相同得 2 分，动作词相同再得 1 分。同分保持原顺序。猜猜搜索 <code>order download</code> 时，前两名有没有 <code>order_export</code>？</p>
+<div class="demo">
+<div class="pick"><label for="limit">候选数 K</label><select id="limit"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>10</option><option>100</option></select><label class="check"><input type="checkbox" id="alias">启用两组别名</label></div>
+<output id="out" for="limit alias" aria-live="polite">找齐 4/6 · 平均召回率 66.7% · 平均 245 字节</output>
+<div class="meter" aria-hidden="true"><div id="fill" style="width:66.7%"></div></div><div id="misses">未找齐的查询为 order download、invoice close</div>
+</div>
+<h4>第 2 步 · 观察差别，约 5 分钟</h4>
+<p>先关闭别名，依次选 K=2、4、5。没有动作词命中时，同域工具按原顺序排队，export 到第 4 名才出现，archive 排第 5。再选 K=2 并启用别名。此时 download 按 export 查，close 按 archive 查。两条规则只适用于本例的业务约定。</p>
+<h4>第 3 步 · 独立复跑，约 10 分钟</h4>
+<p>将代码保存成 <code>catalog.js</code>，运行 <code>node catalog.js</code>。程序输出八行 JSON。核对下表后，把第 4 个查询里的 download 改成 save 再跑一次。保留别名且 K=2 时，找齐数应从 6 降到 5，漏选列表应只有 order save。</p>
+<div class="row" style="margin-top:18px"><span class="by">JAVASCRIPT · catalog.js</span><button id="copy" type="button">复制代码</button></div>
+<pre><code id="jslab">const domains = [&#39;order&#39;,&#39;invoice&#39;,&#39;ticket&#39;,
+  ...Array.from({length:17}, (_,i) =&gt; &#39;other&#39;+i)]
+const verbs = [&#39;list&#39;,&#39;read&#39;,&#39;create&#39;,&#39;export&#39;,&#39;archive&#39;]
+const tools = domains.flatMap(d =&gt; verbs.map(v =&gt; ({
+  name: d + &#39;_&#39; + v, description: v + &#39; &#39; + d,
+  inputSchema: {type:&#39;object&#39;, properties:{id:{type:&#39;string&#39;}}}
+})))
+// 查询与应召回的动作。每行只涉及一个业务域。
+const tests = [
+  [&#39;order list&#39;,          [&#39;list&#39;]],
+  [&#39;invoice export&#39;,      [&#39;export&#39;]],
+  [&#39;ticket list read&#39;,    [&#39;list&#39;,&#39;read&#39;]],
+  [&#39;order download&#39;,      [&#39;export&#39;]],
+  [&#39;invoice close&#39;,       [&#39;archive&#39;]],
+  [&#39;ticket read archive&#39;, [&#39;read&#39;,&#39;archive&#39;]]
+]
+const bytes = x =&gt; new TextEncoder().encode(JSON.stringify(x)).length
+function run(k, aliases) {
+  const dict = aliases ? {download:&#39;export&#39;, close:&#39;archive&#39;} : {}
+  let found = 0, full = 0, sum = 0, size = 0
+  const misses = []
+  for (const [q, need] of tests) {
+    const [d,...terms] = q.split(&#39; &#39;).map(t =&gt; dict[t] ?? t)
+    const score = t =&gt; {
+      const [domain,v] = t.name.split(&#39;_&#39;)
+      return 2 * (d === domain) + Number(terms.includes(v))
+    }
+    const top = [...tools].sort((a,b) =&gt; score(b)-score(a)).slice(0,k)
+    const names = top.map(t =&gt; t.name)
+    const hits = need.filter(v =&gt; names.includes(d+&#39;_&#39;+v)).length
+    found += Number(hits &gt; 0)
+    full += Number(hits === need.length)
+    sum += hits / need.length
+    size += bytes(top)
+    if (hits &lt; need.length) misses.push(q)
+  }
+  const n = tests.length
+  return {k,aliases,found,full,recallPct:+(100*sum/n).toFixed(1),
+    avgBytes:Math.round(size/n),misses}
+}
+for (const k of [1,2,5,100]) {
+  for (const a of [false,true]) console.log(JSON.stringify(run(k,a)))
+}</code></pre>
+<h4>对照结果 · 云端实测</h4>
+<p>Node.js 24.24.0，六道模拟题。表中列出五组配置。每题至少找到一个必需工具算“命中”，所有必需工具都在候选里才算“找齐”。</p>
+<table id="testgrid"><thead><tr><th>K / 别名</th><th>命中</th><th>找齐</th><th>平均召回率</th><th>平均字节</th></tr></thead>
+<tbody><tr><td>1 / 关</td><td>4/6</td><td>2/6</td><td>50%</td><td>123</td></tr>
+<tr><td>1 / 开</td><td>6/6</td><td>4/6</td><td>83.3%</td><td>124</td></tr>
+<tr><td>2 / 关</td><td>4/6</td><td>4/6</td><td>66.7%</td><td>245</td></tr>
+<tr class="best"><td>2 / 开</td><td>6/6</td><td>6/6</td><td>100%</td><td>246</td></tr>
+<tr><td>100 / 关</td><td>6/6</td><td>6/6</td><td>100%</td><td>12,451</td></tr></tbody></table>
+<p class="value"><b>测量边界</b>字节数只统计候选数组序列化后的 UTF-8 大小，四舍五入到整数。查询由人预先标注，排序完全确定，没有调用真实工具或模型。这组数据不能推算实际的词元费用和任务成功率。</p><div class="links"><a class="source" href="https://developer.mozilla.org/zh-CN/docs/Web/API/TextEncoder/encode" target="_blank" rel="noopener noreferrer">UTF-8 编码</a><a class="source" href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" target="_blank" rel="noopener noreferrer">稳定排序</a><a class="source" href="https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html" target="_blank" rel="noopener noreferrer">Recall@K</a></div></article></div></section>
+<section id="s7" aria-labelledby="h7"><div class="section-title"><span class="idx">07</span><h2 id="h7">今日技术知识点</h2><small>信息检索 · 召回率</small></div><div class="sheet"><article class="prose"><h3>Recall@K 能告诉你漏掉了什么吗？</h3><p>假设一句话需要两个工具，排在前两位的结果是“列工单”和“导出工单”。列表接口找到了，详情接口没找到。只问“有没有命中”，答案是有。要知道还差多少，就需要看召回率。</p>
+<p class="lead">Recall@K = 排名前 K 的候选中命中的必需工具数 ÷ 这道题全部必需工具数。先按工具标识去重，再计算交集。</p>
+<h4>同一个排名，三个结论</h4>
+<p>以实验中的 ticket list read 为例，未启用别名时，取第一名只有 ticket_list。命中至少一个工具的指标为 1，Recall@1 为 1/2，全部找齐的指标为 0。扩大到前两名，ticket_read 也进来，三项都变为 1。</p>
+<p>现在再把候选数扩到 5。必需的两个工具仍在，召回率还是 100%，精确率却降到 2/5。给模型更多候选带来的选择难度，单看召回率察觉不到。</p>
+<h4>先定分母，再画曲线</h4>
+<p>实验对每道题单独计算召回率，再求算术平均，所以单工具和多工具任务各占一票。把所有命中数和必需数分别相加再相除，会让多工具任务占更大权重。以禁用别名的 K=2 为例，前者是 4/6，后者是 6/8。两种口径都可以用，报告中要写清。</p>
+<p class="value"><b>常见误区</b>没有任何必需工具的闲聊题，分母是零。可单独统计误触发率。若两个接口能等价完成同一步，应把它们标成可替代的一组，否则检索器会被迫找回冗余接口。</p><div class="links"><a class="source" href="https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html" target="_blank" rel="noopener noreferrer">TorchMetrics 召回率</a><a class="source" href="https://github.com/dorianbrown/rank_bm25" target="_blank" rel="noopener noreferrer">BM25 实现</a></div></article></div></section>
+<section id="s8" aria-labelledby="h8"><div class="section-title"><span class="idx">08</span><h2 id="h8">值得关注的趋势</h2><small>3 个观察方向 · 编辑预测</small></div><div class="grid trio"><article><h3>个人配置开始跨会话流动</h3><p>Copilot 可带入个人 dotfiles，GitLab 开始扫描仓库中的 Skill。项目版本相同，实际生效的说明仍可能不同。</p><p class="value"><b>观察指标</b>预计团队排障会多查一层个人配置。记录关闭个人配置后可复现的问题比例，以及技能版本可追溯的会话占比。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/" target="_blank" rel="noopener noreferrer">Copilot</a><a class="source" href="https://about.gitlab.com/blog/agent-skill-scanning/" target="_blank" rel="noopener noreferrer">GitLab</a></div></article>
+<article><h3>工具调用开始分工</h3><p>IBM 把判断与澄清做成可调用服务。火山方舟 12 月 17 日更新的文档也提示，DeepSeek-V4.1-Flash 即使收到关闭并行调用的参数，仍可能一次返回多个调用。</p><p class="value"><b>观察指标</b>编排层需要识别先后依赖。观察并行返回中必须串行执行的比例，同时测量整轮等待时间和返工次数。</p><div class="links"><a class="source" href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2" target="_blank" rel="noopener noreferrer">IBM</a><a class="source" href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/deepseek-v4-1-flash" target="_blank" rel="noopener noreferrer">火山方舟中文文档</a></div></article>
+<article><h3>评测结果越来越依赖运行环境</h3><p>Oppi 调整了输出截断和参数兼容方式，Spring Tools 把框架索引提供给编程助手。即使模型没变，它能拿到的证据也会变。</p><p class="value"><b>观察指标</b>预计更有用的对照会固定模型、替换工具环境。跟踪相同任务的无效调用数、首次定位耗时和独立测试集解决率。</p><div class="links"><a class="source" href="https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">榜单记录</a><a class="source" href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener noreferrer">Spring Tools</a></div></article></div></section>
+<section id="s9" aria-labelledby="h9"><div class="section-title"><span class="idx">09</span><h2 id="h9">今日思考题</h2><small>2 道 · 先想一想</small></div><article class="think"><h3>一个任务在第几步才应该看见写入工具？</h3><p>客服助手先查账单，再根据用户选择取消订阅。想一想，如果把取消工具放到第二轮，遇到追问或改口，系统需要保存什么状态？</p><details><summary>展开参考观点</summary><p>前一步只提供查询，确认用户意图后再提供操作入口。执行端检查账户、订阅项与当前状态是否仍和确认时一致。仅把工具藏起来不足以保证权限正确。</p><div class="links"><a class="source" href="https://modelcontextprotocol.io/specification/latest/server/tools" target="_blank" rel="noopener noreferrer">MCP 工具规范</a></div></details></article>
+<article class="think"><h3>检索从两项扩到五项，值得吗？</h3><p>实验中不加别名也能靠增加候选找齐所有工具。换到由几百个团队维护的目录，怎样判断省下维护词表的时间是否划算？</p><details><summary>展开参考观点</summary><p>把任务按单步、多步和有歧义三类拆开，比较两种配置的完成率、延迟与误操作。若更宽的候选集只帮助多步任务，就只对那类任务扩大范围。</p><div class="links"><a class="source" href="https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html" target="_blank" rel="noopener noreferrer">召回率定义</a><a class="source" href="https://www.anthropic.com/engineering/advanced-tool-use" target="_blank" rel="noopener noreferrer">按需加载实例</a></div></details></article></section>
+<section id="s10" aria-labelledby="h10"><div class="section-title"><span class="idx">10</span><h2 id="h10">社区声音</h2><small>Hacker News · 2 场讨论</small></div><div class="grid"><article><span class="badge">Hacker News · 12.17</span><h3>Mistral 5 能自己部署，就一定更省钱吗？</h3><p>Nano 的开放权重引出部署成本之争。SwellJoe 看重在自有设备上运行量化模型的可能，认为频繁使用的场景更有吸引力。</p><p>coredog64 提醒，部分企业还需考虑商业许可，相关门槛涉及营收。kergonath 则指出，触发许可条件本身说明不了实际报价。双方估算的成本范围不同。</p><p class="value"><b>编辑判断</b>把硬件折旧、运维、预期利用率和适用的许可条件放在一张表里，按每次成功任务比较。未取得报价的部分保留为未知。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50940325" target="_blank" rel="noopener noreferrer">Hacker News 原讨论</a><a class="source" href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">许可原文</a></div></article>
+<article><span class="badge">Hacker News · 12.17</span><h3>不用 Electron，究竟省下了什么？</h3><p>OpenCode 改用 Rune 后，讨论延伸到其他桌面框架。natnatenathan 和 yboris 分享了迁到 Tauri 后更新更轻、安装包缩小的体验。</p><p>vlovich123 提醒，依赖系统 WebView 的应用也要支付渲染内存开销。另有开发者担心编译耗时。这里讨论的是多条迁移路线，不能把 Tauri 的体验直接套在 Rune 上。</p><p class="value"><b>编辑判断</b>在同一机器上开同一个项目，分别记录下载体积、冷启动到可编辑、稳态内存和增量构建时长。先确认团队想改善哪一项。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50936753" target="_blank" rel="noopener noreferrer">Hacker News 原讨论</a><a class="source" href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">版本说明</a></div></article></div></section>
+</main>
+<footer><a href="../">← 日报归档</a><a rel="prev" href="2026-12-17.html">上一期 · AI 写完代码，谁来验收？</a><span class="meta">第 002 期 · 2026.12.18 08:12 北京时间</span><a href="#top">回到顶部 ↑</a></footer>
+<a id="toplink" hidden href="#top" aria-label="返回顶部">↑</a>
+<script>const one = s => document.querySelector(s)
+const buttons = document.querySelectorAll('.nav a')
+const sections = Array.from(document.querySelectorAll('section'))
+const more = one('#more')
+function reveal(){
+  const target = document.getElementById(location.hash.slice(1))
+  if(target && more && more.contains(target) && !more.open){
+    more.open = true
+    target.scrollIntoView()
+  }
+}
+function progress(){
+  const total = document.documentElement.scrollHeight-innerHeight
+  one('#bar').style.width = (total>0 ? Math.min(100,scrollY*100/total) : 0)+'%'
+  one('#toplink').hidden=scrollY<600
+  let sel=0
+  sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=110)sel=i})
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)sel=9
+  buttons.forEach((b,i)=>{
+    if(i===sel && !b.classList.contains('active')){
+      const strip=b.parentElement
+      strip.scrollLeft=b.offsetLeft-(strip.clientWidth-b.offsetWidth)/2
+    }
+    b.classList.toggle('active',i===sel)
+    if(i===sel)b.setAttribute('aria-current','location')
+    else b.removeAttribute('aria-current')
+  })
+}
+addEventListener('scroll',progress,{passive:true})
+addEventListener('resize',progress)
+addEventListener('hashchange',reveal)
+document.addEventListener('toggle',progress,true)
+reveal()
+progress()
+const domains = ['order','invoice','ticket',
+  ...Array.from({length:17}, (_,i) => 'other'+i)]
+const verbs = ['list','read','create','export','archive']
+const tools = domains.flatMap(d => verbs.map(v => ({
+  name: d + '_' + v, description: v + ' ' + d,
+  inputSchema: {type:'object', properties:{id:{type:'string'}}}
+})))
+// 查询与应召回的动作。每行只涉及一个业务域。
+const tests = [
+  ['order list',          ['list']],
+  ['invoice export',      ['export']],
+  ['ticket list read',    ['list','read']],
+  ['order download',      ['export']],
+  ['invoice close',       ['archive']],
+  ['ticket read archive', ['read','archive']]
+]
+const bytes = x => new TextEncoder().encode(JSON.stringify(x)).length
+function run(k, aliases) {
+  const dict = aliases ? {download:'export', close:'archive'} : {}
+  let found = 0, full = 0, sum = 0, size = 0
+  const misses = []
+  for (const [q, need] of tests) {
+    const [d,...terms] = q.split(' ').map(t => dict[t] ?? t)
+    const score = t => {
+      const [domain,v] = t.name.split('_')
+      return 2 * (d === domain) + Number(terms.includes(v))
+    }
+    const top = [...tools].sort((a,b) => score(b)-score(a)).slice(0,k)
+    const names = top.map(t => t.name)
+    const hits = need.filter(v => names.includes(d+'_'+v)).length
+    found += Number(hits > 0)
+    full += Number(hits === need.length)
+    sum += hits / need.length
+    size += bytes(top)
+    if (hits < need.length) misses.push(q)
+  }
+  const n = tests.length
+  return {k,aliases,found,full,recallPct:+(100*sum/n).toFixed(1),
+    avgBytes:Math.round(size/n),misses}
+}
+function refresh(){
+  const result = run(Number(one('#limit').value),one('#alias').checked)
+  one('#out').textContent='找齐 '+result.full+'/6 · 平均召回率 '+result.recallPct+'% · 平均 '+result.avgBytes.toLocaleString('en-US')+' 字节'
+  one('#fill').style.width=result.recallPct+'%'
+  one('#misses').textContent=result.misses.length?'未找齐的查询为 '+result.misses.join('、'):'六道题都已找齐所需工具。'
+}
+one('#limit').addEventListener('change',refresh)
+one('#alias').addEventListener('change',refresh)
+refresh()
+one('#copy').onclick=async function(){
+  try{
+    await navigator.clipboard.writeText(one('#jslab').textContent)
+    this.textContent='已复制'
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents(one('#jslab'))
+    const sel=getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    this.textContent='已选中，请复制'
+  }
+  setTimeout(()=>this.textContent='复制代码',2500)
+}
+let printClosed=[]
+addEventListener('beforeprint',()=>{
+  printClosed=Array.from(document.querySelectorAll('details:not([open])'))
+  printClosed.forEach(d=>d.open=true)
+})
+addEventListener('afterprint',()=>printClosed.forEach(d=>d.open=false))
+</script>
+</body>
+</html>
