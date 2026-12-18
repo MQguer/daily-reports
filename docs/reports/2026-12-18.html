@@ -150,7 +150,6 @@ summary{font-weight:590;color:var(--accent);font-size:15px;padding:12px 0}
 code{font: .92em var(--mono)}
 pre{font:14px/1.75 var(--mono);padding:22px;overflow:auto;background:#181929;color:#e7e9ff;border-radius:12px;tab-size:4}
 pre code{font:inherit}
-.think+.think{margin-top:16px}
 .think summary{margin-top:8px}
 .think summary~p{padding:14px 18px;background:var(--well);border-radius:9px}
 footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:22px 0 42px;font-size:14px;color:var(--sub)}
@@ -229,7 +228,11 @@ footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:2
 #s8 .think .by{font:13px/1.6 system-ui,sans-serif}
 #s8 h3{margin-top:9px}
 #s8 .think p{max-width:51em}
-#s8 .think .links{margin-top:auto}
+@media(min-width:731px){
+  @supports(grid-template-rows:subgrid){
+    .grid>.think:has(>.views){display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+  }
+}
 .cover .hero{padding:36px 0 30px}
 .cover .hero h1{font-size:clamp(40px,4.05vw,54px)}
 @media(max-width:940px){.bulletin{gap:12px}.reel a{gap:9px;font-size:14px}.cover .hero{padding:32px 0 28px}.cover .hero h1{font-size:38px}}
@@ -384,8 +387,8 @@ footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:2
 <article><h3>AI 助手会越来越像各自的使用者</h3><p>GitHub 允许个人习惯跟着用户进入云端，GitLab 则开始检查团队共享的操作说明。以后同事使用同一款助手，结果也可能因为设置不同而有差异。</p><p class="value"><b>接着看</b>当个人偏好和团队规则冲突时，产品会不会直接告诉用户它听了哪一条？</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/" target="_blank" rel="noopener noreferrer">GitHub</a><a class="source" href="https://about.gitlab.com/blog/agent-skill-scanning/" target="_blank" rel="noopener noreferrer">GitLab</a></div></article>
 </div></section>
 <section id="s8" aria-labelledby="h8"><div class="section-title"><span class="idx">08</span><h2 id="h8">社区声音</h2><small>Hacker News · 2 场讨论</small></div><div class="grid">
-<article class="think"><span class="by">Hacker News · 12.17 · 超 100 条评论</span><h3>刷视频停不下来，平台应该改哪些设计？</h3><p>TikTok 的罚款引发了一场关于用户选择的讨论。</p><p>有读者认为，好内容本来就会让人想接着看。如果监管者关心无限下滑或连续使用时长，就该把需要改变的行为说具体。</p><p>另一方反问，当产品让人很难停下来时，光凭“用户愿意看”就能证明设计无害吗？他们更看重平台能否预见并减少伤害。</p><p class="value"><b>编辑看法</b>我会看用户想停时，产品是否真的让他停得下来。比如用户自己设了 20 分钟的提醒，时间一到，视频还会不会接着播放？</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50934184" target="_blank" rel="noopener noreferrer">阅读原讨论</a></div></article>
-<article class="think"><span class="by">Hacker News · 12.17 · 超 500 条评论</span><h3>软件号称快了 100 倍，你能感觉到吗？</h3><p>OpenCode 用“最高快 100 倍”介绍桌面版的改动，开发者们开始追问它测的是哪一步。</p><p>有人去翻公开测试记录，发现其中一组 Windows 数据显示，从启动到可以输入的时间从 597 毫秒缩短到 40 毫秒，约快 15 倍。他想知道 100 倍对应哪项测试。</p><p>另一位长期用户更在意旧版占用内存的问题。对他来说，团队终于着手改善卡顿，比哪个数字能放进标题更重要。</p><p class="value"><b>编辑看法</b>这两种关心都值得保留。经常开关软件的人可以看多久能输入，整天开着大项目的人更值得看几小时后是否还流畅。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50936753" target="_blank" rel="noopener noreferrer">阅读原讨论</a></div></article>
+<article class="think"><span class="by">Hacker News · 12.17 · 超 100 条评论</span><h3>刷视频停不下来，平台应该改哪些设计？</h3><div class="views"><p>TikTok 的罚款引发了一场关于用户选择的讨论。</p><p>有读者认为，好内容本来就会让人想接着看。如果监管者关心无限下滑或连续使用时长，就该把需要改变的行为说具体。</p><p>另一方反问，当产品让人很难停下来时，光凭“用户愿意看”就能证明设计无害吗？他们更看重平台能否预见并减少伤害。</p></div><p class="value"><b>编辑看法</b>我会看用户想停时，产品是否真的让他停得下来。比如用户自己设了 20 分钟的提醒，时间一到，视频还会不会接着播放？</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50934184" target="_blank" rel="noopener noreferrer">阅读原讨论</a></div></article>
+<article class="think"><span class="by">Hacker News · 12.17 · 超 500 条评论</span><h3>软件号称快了 100 倍，你能感觉到吗？</h3><div class="views"><p>OpenCode 用“最高快 100 倍”介绍桌面版的改动，开发者们开始追问它测的是哪一步。</p><p>有人去翻公开测试记录，发现其中一组 Windows 数据显示，从启动到可以输入的时间从 597 毫秒缩短到 40 毫秒，约快 15 倍。他想知道 100 倍对应哪项测试。</p><p>另一位长期用户更在意旧版占用内存的问题。对他来说，团队终于着手改善卡顿，比哪个数字能放进标题更重要。</p></div><p class="value"><b>编辑看法</b>这两种关心都值得保留。经常开关软件的人可以看多久能输入，整天开着大项目的人更值得看几小时后是否还流畅。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50936753" target="_blank" rel="noopener noreferrer">阅读原讨论</a></div></article>
 </div></section></main>
 <footer><a href="../">← 日报归档</a><a rel="prev" href="2026-12-17.html">上一期 · AI 写完代码，谁来验收？</a><span>第 002 期 · 2026.12.18 北京时间 08:12 生成 · 15:41 修订</span><a href="#top">回到顶部 ↑</a></footer>
 <a id="toplink" hidden href="#top" aria-label="返回顶部">↑</a>

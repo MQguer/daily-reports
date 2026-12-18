@@ -112,7 +112,6 @@ summary{font-weight:590;color:var(--accent);font-size:15px;padding:12px 0}
 code{font: .92em var(--mono)}
 pre{font:14px/1.75 var(--mono);padding:22px;overflow:auto;background:#181929;color:#e7e9ff;border-radius:12px;tab-size:4}
 pre code{font:inherit}
-.think+.think{margin-top:16px}
 .think summary{margin-top:8px}
 .think summary~p{padding:14px 18px;background:var(--well);border-radius:9px}
 footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:22px 0 42px;font-size:14px;color:var(--sub)}
@@ -191,7 +190,11 @@ footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:2
 #s8 .think .by{font:13px/1.6 system-ui,sans-serif}
 #s8 h3{margin-top:9px}
 #s8 .think p{max-width:51em}
-#s8 .think .links{margin-top:auto}
+@media(min-width:731px){
+  @supports(grid-template-rows:subgrid){
+    .grid>.think:has(>.views){display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+  }
+}
 .cover .hero{padding:36px 0 30px}
 .cover .hero h1{font-size:clamp(40px,4.05vw,54px)}
 @media(max-width:940px){.bulletin{gap:12px}.reel a{gap:9px;font-size:14px}.cover .hero{padding:32px 0 28px}.cover .hero h1{font-size:38px}}
