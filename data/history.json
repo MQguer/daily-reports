@@ -1,96 +1,110 @@
 [
   {
     "date": "2026-12-18",
-    "title": "AI 与技术日报 · 100 个工具，要全给 Agent 看吗？",
-    "news": [
+    "title": "AI 与技术日报 · AI 查到订单，就能替你退款吗？",
+    "models": [
       {
-        "title": "Mistral 5 Nano 与 Flash 开放预览",
+        "title": "Mistral 5 Nano 和 Flash 开放下载试用",
         "url": "https://mistral.ai/news/mistral-5/"
       },
       {
-        "title": "GitLab 19.7 引入 Skill Analyzer",
-        "url": "https://docs.gitlab.com/releases/19/gitlab-19-7-released/"
-      },
-      {
-        "title": "OpenCode 2.6.0 将桌面端从 Electron 迁至 Rune",
-        "url": "https://opencode.ai/changelog/v2.6.0"
-      },
-      {
-        "title": "Anthropic 公开 Claude Conjectures 科学猜想目录",
-        "url": "https://www.anthropic.com/conjectures"
-      },
-      {
-        "title": "GitHub MCP 可以直接列出代码质量问题",
-        "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/"
-      },
-      {
-        "title": "Hugging Face 的评测榜加入 Pi 插件 Oppi",
-        "url": "https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har"
-      },
-      {
-        "title": "IBM 发布 Granite Switch 4.1.2",
+        "title": "IBM Granite Switch 4.1.2 可追问缺少的信息",
         "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
       },
       {
-        "title": "Copilot 云会话可读取个人 dotfiles",
+        "title": "Gemini Titanium 向获准的安全团队开放",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      }
+    ],
+    "news": [
+      {
+        "title": "快手因“幽灵外卖”被罚没 4.17 亿元",
+        "url": "https://www.samr.gov.cn/xw/mtjj/art/2026/art_8cd191108a94428587c728eb4a78eab4.html"
+      },
+      {
+        "title": "欧盟因短视频沉迷风险处罚 TikTok",
+        "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2854"
+      },
+      {
+        "title": "2027 年元旦当天的火车票今天开售",
+        "url": "https://www.news.cn/fortune/20261217/b3a7fd64c5fa48e299ebf42a28f7286f/c.html"
+      },
+      {
+        "title": "截图写着捐款 100 万元，实际只有一角钱",
+        "url": "https://m.thepaper.cn/newsDetail_forward_34724486"
+      },
+      {
+        "title": "付款还是借款？8 家平台的收银页面被点名",
+        "url": "https://www.thepaper.cn/newsDetail_forward_34722388"
+      },
+      {
+        "title": "OpenCode 换了桌面版，打开后能更快开始写代码吗？",
+        "url": "https://opencode.ai/changelog/v2.6.0"
+      },
+      {
+        "title": "上海计划让更多人先租用智能养老设备",
+        "url": "https://sww.sh.gov.cn/zwgkgfqtzcwj/20261217/87bd1e921e224c639f039798561f9627.html"
+      },
+      {
+        "title": "几百条 AI 参与提出的科学猜想，开放给研究者检验",
+        "url": "https://www.anthropic.com/conjectures"
+      },
+      {
+        "title": "谷歌把学习资料做成多人讲解的音频",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+      },
+      {
+        "title": "GitLab 开始检查写给 AI 助手的操作说明",
+        "url": "https://docs.gitlab.com/releases/19/gitlab-19-7-released/"
+      },
+      {
+        "title": "GitHub 让 AI 助手先找出问题，再逐条查原因",
+        "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/"
+      },
+      {
+        "title": "换到手机上，Copilot 也能沿用你的工作习惯",
         "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/"
-      },
-      {
-        "title": "Go 1.28 出现首个候选版本标签",
-        "url": "https://go.googlesource.com/go/%2B/refs/tags/go1.28rc1"
-      },
-      {
-        "title": "Spring Batch 同步更新 6.1 和 6.0 维护线",
-        "url": "https://spring.io/blog/2026/12/17/spring-batch-6"
-      },
-      {
-        "title": "Mojo 1.3.0 增加枚举、联合类型和 guard",
-        "url": "https://mojolang.org/releases/v1.3.0/"
-      },
-      {
-        "title": "GitHub 支持在 PR 概览页重跑失败检查",
-        "url": "https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/"
       }
     ],
     "articles": [
       {
-        "title": "Spring Tools for coding agents: Ten things to ask your agent",
-        "url": "https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents"
+        "title": "书读完就忘，怎样做一张真正有用的复习卡？",
+        "url": "https://augmentingcognition.com/ltm.html"
       },
       {
-        "title": "The X-Forwarded-* vs Forwarded Header Conundrum",
-        "url": "https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults"
-      },
-      {
-        "title": "Evolving a Coding Font for Astigmatism",
+        "title": "总把字母 O 和数字 0 看混，他给自己做了一套字体",
         "url": "https://healeycodes.com/evolving-a-coding-font-for-astigmatism"
+      },
+      {
+        "title": "点下一个按钮，后台哪段代码会运行？",
+        "url": "https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents"
       }
     ],
     "tools": [
       {
-        "title": "MCP Inspector",
-        "url": "https://github.com/modelcontextprotocol/inspector",
-        "project": "MCP Inspector"
+        "title": "LocalSend",
+        "url": "https://github.com/localsend/localsend",
+        "project": "LocalSend"
       },
       {
-        "title": "MCP Java SDK",
-        "url": "https://github.com/modelcontextprotocol/java-sdk",
-        "project": "MCP Java SDK"
+        "title": "PowerToys",
+        "url": "https://github.com/microsoft/PowerToys",
+        "project": "PowerToys"
       },
       {
-        "title": "FastMCP",
-        "url": "https://github.com/PrefectHQ/fastmcp",
-        "project": "FastMCP"
+        "title": "Anki",
+        "url": "https://github.com/ankitects/anki",
+        "project": "Anki"
       },
       {
-        "title": "MiniSearch",
-        "url": "https://github.com/lucaong/minisearch",
-        "project": "MiniSearch"
+        "title": "ActivityWatch",
+        "url": "https://github.com/ActivityWatch/activitywatch",
+        "project": "ActivityWatch"
       },
       {
-        "title": "rank_bm25",
-        "url": "https://github.com/dorianbrown/rank_bm25",
-        "project": "rank_bm25"
+        "title": "ripgrep",
+        "url": "https://github.com/BurntSushi/ripgrep",
+        "project": "ripgrep"
       },
       {
         "title": "find-skills",
@@ -98,43 +112,34 @@
         "project": "find-skills"
       }
     ],
-    "topic": "100 个工具，要全给 Agent 看吗？",
-    "experiment": "从 100 个工具中挑出任务需要的那几个",
-    "knowledge": "Recall@K 能告诉你漏掉了什么吗？",
+    "topic": "AI 查到订单，就能替你退款吗？",
+    "knowledge": "搜索找回了多少有用的结果？",
     "trends": [
       {
-        "title": "个人配置开始跨会话流动",
+        "title": "付款页面会更清楚地标出“借款”吗？",
+        "sources": [
+          "https://www.thepaper.cn/newsDetail_forward_34722388"
+        ]
+      },
+      {
+        "title": "AI 助手会越来越像各自的使用者",
         "sources": [
           "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
           "https://about.gitlab.com/blog/agent-skill-scanning/"
         ]
-      },
-      {
-        "title": "工具调用开始分工",
-        "sources": [
-          "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
-          "https://console.volcengine.com/ark/region%3Acn-beijing/docs/deepseek-v4-1-flash"
-        ]
-      },
-      {
-        "title": "评测结果越来越依赖运行环境",
-        "sources": [
-          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
-          "https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents"
-        ]
       }
     ],
     "questions": [
-      "一个任务在第几步才应该看见写入工具？",
-      "检索从两项扩到五项，值得吗？"
+      "如果查到两笔相同金额的订单，助手该先做什么？",
+      "如果你改口说“另一件也退了吧”，还要再确认一次吗？"
     ],
     "community": [
       {
-        "title": "Mistral 5 能自己部署，就一定更省钱吗？",
-        "url": "https://news.ycombinator.com/item?id=50940325"
+        "title": "刷视频停不下来，平台应该改哪些设计？",
+        "url": "https://news.ycombinator.com/item?id=50934184"
       },
       {
-        "title": "不用 Electron，究竟省下了什么？",
+        "title": "软件号称快了 100 倍，你能感觉到吗？",
         "url": "https://news.ycombinator.com/item?id=50936753"
       }
     ]

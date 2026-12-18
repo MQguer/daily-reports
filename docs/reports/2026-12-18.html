@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 与技术日报 · 2026-12-18｜100 个工具，要全给 Agent 看吗？</title>
-<meta name="description" content="12 条新闻、3 篇文章和 6 个开源项目与 Skill。用 100 个模拟工具比较按需检索和全量加载，在线调节候选数量，查看漏选。">
+<title>AI 与技术日报 · 2026-12-18｜AI 查到订单，就能替你退款吗？</title>
+<meta name="description" content="从外卖资质到元旦购票，12 条新闻 · 3 篇文章 · 6 个项目。用一笔退款讲清 AI 助手能查什么、什么时候应该先问你。">
 <script>
 (() => {
   const key = 'daily-reports:theme'
@@ -147,13 +147,6 @@ summary{font-weight:590;color:var(--accent);font-size:15px;padding:12px 0}
 .prose h4{font-size:21px;margin-top:32px}
 .prose .lead{font-size:18px;background:var(--soft);border-radius:10px;padding:15px 20px;margin:22px 0 26px;color:var(--ink)}
 .prose .links{border-top:1px solid var(--line);margin-top:28px}
-.demo{margin:20px 0;padding:20px;background:var(--well);border-radius:14px}
-.demo label{display:block;font-size:15px}
-input{width:100%;border:1px solid var(--line);color:var(--ink);background:var(--surface);border-radius:9px;margin:9px 0;padding:9px 14px;font:650 20px var(--mono);letter-spacing:.12em}
-.demo button{margin:4px 6px 9px 0}
-#out{display:block;color:var(--accent);font:600 16px/1.8 var(--mono)}
-.diagram{max-width:430px;margin:22px auto}
-.diagram svg{display:block;width:100%;height:auto}
 code{font: .92em var(--mono)}
 pre{font:14px/1.75 var(--mono);padding:22px;overflow:auto;background:#181929;color:#e7e9ff;border-radius:12px;tab-size:4}
 pre code{font:inherit}
@@ -190,7 +183,7 @@ footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:2
   .quick .topic{gap:8px}.quick .ahead{grid-column:2;grid-row:1}.quick .desc{grid-column:1/-1}
   .grid,.tools article{grid-template-columns:1fr;gap:14px}.tools article{gap:10px}
   .tools h3{font-size:21px}.sheet{padding:0;border:none;background:none;box-shadow:none}.prose{font-size:16px}.prose .lead{font-size:16px}
-  .demo{padding:14px}pre{font-size:13px;padding:15px}.meta,.note{font-size:13px}
+  pre{font-size:13px;padding:15px}.meta,.note{font-size:13px}
   .archive .hero h1{margin:29px 0 34px}.archive .art{top:49px}
   footer{margin-top:34px}
 }
@@ -203,26 +196,57 @@ footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:2
   --head:rgba(16,17,26,.95);--shadow:0 4px 12px #0001;
 }}
 
-.hero .edition{font-size:13px;line-height:1.7;color:var(--sub);margin-top:14px;text-wrap:wrap}
-.demo .pick{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.demo select{font:600 16px var(--mono);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 12px}
-.demo input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
-.demo .check{display:flex;gap:7px;align-items:center}
-.meter{height:9px;margin:12px 0;background:var(--line);border-radius:8px}
-#fill{background:var(--accent);height:100%;border-radius:8px}
-#misses{font-size:14px;color:var(--sub)}
-#testgrid{border-collapse:collapse;font-size:15px;text-align:right;font-variant-numeric:tabular-nums;width:100%;margin:18px 0}
-#testgrid th,#testgrid td{padding:9px 7px;border-bottom:1px solid var(--line)}
-#testgrid th{color:var(--sub);font-weight:550}
-#testgrid td:first-child,#testgrid th:first-child{text-align:left}
-#testgrid .best{background:var(--soft);color:var(--accent);font-weight:620}
-#deep summary{margin-top:20px;background:var(--well);padding:12px 16px;border-radius:10px}
-.grid h3{line-height:1.45}.grid p{width:100%}
-#s4 .meta{font-variant-numeric:tabular-nums}
-#s4 .badge{font-size:13px}
-@media(max-width:730px){.hero h1{font-size:clamp(23px,6.55vw,40px);max-width:66%;letter-spacing:-.06em}.art{width:40%;top:64px}.hero .edition{font-size:12.5px}#testgrid{font-size:13px}#testgrid th,#testgrid td{padding:8px 3px}}
-@media print{.fold summary,#deep summary{display:none}.sheet{padding:0;border:0}.demo .pick{display:none}details{break-inside:auto}}
-.hero h1 em{font-size:.94em} @media(max-width:940px){.hero h1 em{font-size:.9em}} @media(max-width:730px){.hero h1 em{font-size:.93em}.hero h1{max-width:65%}.hero .edition span{white-space:nowrap}}
+.bulletin{width:var(--measure);margin:0 auto 23px;display:flex;align-items:center;gap:18px;padding:8px 12px 8px 17px;background:var(--well);border-radius:12px}
+.bulletin strong{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:14px;flex:none}
+.bulletin strong .icon{width:16px;height:16px}
+.reel{min-width:0;flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.reel a{display:flex;align-items:center;color:var(--copy);font-size:15px;gap:12px;line-height:1.6;flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.reel a:hover{color:var(--accent)}
+.reel a span{text-wrap:balance}
+.reel time,.position{font:13px var(--mono);color:var(--sub);flex:none}
+.reel .icon{width:14px;height:14px;color:var(--sub)}
+.bulletin.ready .reel{overflow:visible;display:grid;grid-template-columns:minmax(0,1fr)}
+.bulletin.ready .reel a{grid-area:1/1;visibility:hidden;pointer-events:none}
+.bulletin.ready .reel a.current{visibility:visible;pointer-events:auto}
+.bulletin.ready .reel a.shift{animation:scroll-in .32s ease-out}
+@keyframes scroll-in{from{transform:translateY(.48em);opacity:.05}to{transform:none;opacity:1}}
+.transport{display:flex;gap:2px;align-items:center}
+.transport[hidden],.bulletin[hidden]{display:none}
+.position{margin-right:7px}
+.transport button{display:grid;place-items:center;background:transparent;border:0;padding:0;width:32px;height:32px}
+.transport button:hover{background:var(--surface)}
+.transport .icon{width:16px;height:16px}
+.qbox{margin-top:32px;border-top:1px solid var(--line)}
+.qbox h4{margin-top:23px}
+.qbox summary{font-size:16px;line-height:1.75}
+.qbox details+details{border-top:1px solid var(--line)}
+.qbox details p{padding:0 0 16px}
+#s3 .by{font:13px/1.6 system-ui,sans-serif}
+#s4 h3{font-size:21px}
+#s4 .links{padding-top:7px}
+#s4 .tools article{grid-template-columns:minmax(175px,1fr) 2.45fr}
+#s4 .tools p{max-width:44em}
+#s8 .think .by{font:13px/1.6 system-ui,sans-serif}
+#s8 h3{margin-top:9px}
+#s8 .think p{max-width:51em}
+#s8 .think .links{margin-top:auto}
+.cover .hero{padding:36px 0 30px}
+.cover .hero h1{font-size:clamp(40px,4.05vw,54px)}
+@media(max-width:940px){.bulletin{gap:12px}.reel a{gap:9px;font-size:14px}.cover .hero{padding:32px 0 28px}.cover .hero h1{font-size:38px}}
+@media(max-width:730px){
+  .cover .hero{padding:28px 0 24px}.cover .hero h1{font-size:clamp(29px,6.6vw,41px);max-width:66%}
+  .bulletin{display:grid;grid-template-columns:1fr auto;gap:1px 6px;padding:3px 9px 8px 14px;margin-bottom:19px;border-radius:11px}
+  .bulletin strong{gap:7px;font-size:13px}.position{font-size:12px;margin-right:5px}
+  .reel{grid-column:1/-1;grid-row:2}.reel a{gap:7px;font-size:13.5px;align-items:baseline}
+  .reel time{font-size:12px}.reel .icon{display:none}
+  .transport{grid-row:1;grid-column:2}.transport button{width:33px;height:33px}
+  #s4 .tools article{grid-template-columns:1fr;gap:5px}
+  #s4 .tools h3{margin:6px 0 0;font-size:20px}
+  .qbox h4{font-size:19px}.prose h3{font-size:23px}
+}
+@media(max-width:380px){.cover .hero h1{font-size:clamp(24px,7.1vw,27px)}.cover .art{top:60px}}
+@media(prefers-reduced-motion:reduce){.bulletin.ready .reel a.shift{animation:none}}
+@media print{.transport{display:none}.bulletin,.bulletin.ready .reel{display:block}.bulletin.ready .reel a{visibility:visible;display:block}}
 </style>
 </head>
 <body id="top">
@@ -231,13 +255,12 @@ footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:2
 <div class="hero">
 <div>
   <div class="kicker"><strong>VOL. 002</strong><time datetime="2026-12-18">2026 年 12 月 18 日　星期五</time></div>
-  <h1>100 个工具，<br><em>要全给 Agent 看吗？</em></h1>
-  <p>助手找到了工单，却把摘要当成详情。翻开它收到的工具清单，才发现读取详情的接口根本没被选中。</p>
+  <h1>AI 查到订单，<br><em>就能替你退款吗？</em></h1>
+  <p>你问“钱退到哪儿了”，客服却说“订单已完成”。为什么它查到了订单，还是没回答你的问题？</p>
   <div class="actions">
-    <a class="jump" href="#s5">阅读专题 <svg viewBox="0 0 24 24" class="icon down" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
-    <span class="facts"><svg viewBox="0 0 24 24" class="icon clock" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>约 20 分钟阅读<span class="extra"> · 实验另计 20 分钟</span></span>
+    <a class="jump" href="#s5">阅读专题 <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+    <span class="facts"><svg viewBox="0 0 24 24" class="icon clock" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>约 12 分钟阅读</span>
   </div>
-  <p class="edition">12 条动态 · 3 篇文章 · 6 个项目　<span>北京 08:12 生成</span></p>
 </div>
 <figure class="art"><svg xmlns="http://www.w3.org/2000/svg" width="508" height="348" viewBox="0 0 508 348" fill="none" aria-hidden="true">
 <defs>
@@ -258,7 +281,7 @@ footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:2
     <use href="#plate" transform="scale(.985)" stroke="white" stroke-width="1.6" opacity=".86"/>
     <path d="M-143 13 -22 79Q0 90 22 79L143 13" stroke="#fff" stroke-width="1.5"/>
   </g>
-  <path id="lookup" d="M-66 -7 a45 28 0 1 0 90 0 a45 28 0 1 0 -90 0 M14 11 L62 39" stroke-width="15" stroke-linecap="round"/>
+  <path id="tick" d="M-60 1 -25 23 58 -25" stroke-width="23" stroke-linejoin="round" stroke-linecap="round" transform="matrix(1 .04 0 1 0 -1)"/>
 </defs>
 <g mask="url(#soft)">
   <rect width="508" height="348" fill="url(#micro)" opacity=".6"/>
@@ -282,237 +305,170 @@ footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:2
   <use href="#plate" transform="translate(0 6)" fill="url(#side)"/>
   <use href="#plate" fill="url(#ink)" stroke="#8476F8"/>
   <use href="#plate" transform="scale(.982)" stroke="url(#shine)" stroke-width="1.6"/>
-  <use href="#lookup" transform="translate(0 8)" stroke="#3729B9" opacity=".64"/>
-  <use href="#lookup" transform="translate(0 4)" stroke="#CECBFF"/>
-  <use href="#lookup" stroke="white"/>
+  <use href="#tick" transform="translate(0 8)" stroke="#3729B9" opacity=".64"/>
+  <use href="#tick" transform="translate(0 4)" stroke="#CECBFF"/>
+  <use href="#tick" stroke="white"/>
 </g>
 </svg></figure>
 </div></div>
-<nav aria-label="栏目导航"><div id="bar"></div><div class="nav"><a href="#s1">速览</a><a href="#s2">新闻</a><a href="#s3">文章</a><a href="#s4">开源与 Skill</a><a href="#s5">专题</a><a href="#s6">实验</a><a href="#s7">知识点</a><a href="#s8">趋势</a><a href="#s9">思考题</a><a href="#s10">社区</a></div></nav>
+<aside class="bulletin" aria-label="模型动态" aria-roledescription="轮播"><strong><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>模型动态</strong><div class="reel">
+<a id="mis" target="_blank" rel="noopener noreferrer" href="https://mistral.ai/news/mistral-5/"><time datetime="2026-12-17">12.17</time><span>Mistral 5 Nano 和 Flash 开放下载试用</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="ibm" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"><time datetime="2026-12-17">12.17</time><span>IBM Granite Switch 4.1.2 可追问缺少的信息</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="titanium" target="_blank" rel="noopener noreferrer" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"><time datetime="2026-12-16">12.16</time><span>Gemini Titanium 向获准的安全团队开放</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div><div class="transport" hidden><span class="position"></span>
+<button type="button" data-prev aria-label="上一条" title="上一条"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" data-play aria-label="暂停轮播" title="暂停轮播"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+<button type="button" data-next aria-label="下一条" title="下一条"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div></aside>
+<nav aria-label="栏目导航"><div id="bar"></div><div class="nav"><a href="#s1">速览</a><a href="#s2">新闻</a><a href="#s3">文章</a><a href="#s4">开源与 Skill</a><a href="#s5">专题与思考</a><a href="#s6">知识点</a><a href="#s7">趋势</a><a href="#s8">社区</a></div></nav>
 <main id="content">
-<section id="s1" aria-labelledby="h1"><div class="section-title"><span class="idx">01</span><h2 id="h1">今日速览</h2><small>12 条动态 · 3 篇文章 · 6 个项目</small></div><div class="quick"><a href="#mis"><span class="topic"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><b>模型预览</b></span><span class="desc">Mistral 5 的两款预览模型都开放了权重。估算显存时，先分清总参数与激活参数。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a href="#gl"><span class="topic"><svg viewBox="0 0 24 24" class="icon terminal" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg><b>技能治理</b></span><span class="desc">GitLab 19.7 开始扫描 Skill 文件。看清扫描发生在哪一步，才能判断它能拦住什么。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a href="#rune"><span class="topic"><svg viewBox="0 0 24 24" class="icon cpu" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9Z"/></svg><b>桌面开发</b></span><span class="desc">OpenCode 告别 Electron。比较新旧版本，别把首帧出现当作已经可以输入。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a href="#mcp"><span class="topic"><svg viewBox="0 0 24 24" class="icon review" aria-hidden="true"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M7 11l5 5L22 5"/></svg><b>工具调用</b></span><span class="desc">GitHub MCP 新增代码质量问题列表，Agent 可以先找编号，再取详情。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a href="#s6"><span class="topic"><svg viewBox="0 0 24 24" class="icon lab" aria-hidden="true"><path d="M8 3h8M10 3v7L4 19a1.4 1.4 0 0 0 1.3 2h13.4a1.4 1.4 0 0 0 1.3-2l-6-9V3M8 14h8"/></svg><b>动手验证</b></span><span class="desc">100 个模拟工具，候选数固定为 2。补上两组别名，找齐工具的任务从 4 道增至 6 道。</span><svg viewBox="0 0 24 24" class="icon ahead" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section>
-<section id="s2" aria-labelledby="h2"><div class="section-title"><span class="idx">02</span><h2 id="h2">近期动态新闻</h2><small>12 条 · 12 月 17 日</small></div><p class="note">按编辑判断排序。日期沿用原站标注，Go 标签的提交时间已换算为北京时间。“影响”为编辑解读。</p><div class="grid"><article id="mis"><div class="row"><span class="badge">开放权重</span><span class="by">12.17</span></div><h3>Mistral 5 Nano 与 Flash 开放预览</h3><p>两款混合专家模型的总参数量分别约为 952 亿和 4,221 亿，每个词元激活约 67 亿和 241 亿参数。权重采用 Mistral 专用许可。</p><p class="value"><b>影响</b>选部署机器要算全量权重和缓存占用。激活参数量有助于估计计算量，不能直接换算成所需显存。</p><div class="links"><a class="source" href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">发布说明</a><a class="source" href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" target="_blank" rel="noopener noreferrer">Nano 模型卡</a><a class="source" href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview" target="_blank" rel="noopener noreferrer">Flash 模型卡</a><a class="source" href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">许可</a></div></article>
-<article id="gl"><div class="row"><span class="badge">Skill 治理</span><span class="by">12.17</span></div><h3>GitLab 19.7 引入 Skill Analyzer</h3><p>在限量测试阶段，启用该功能的项目每次默认分支流水线成功后，系统会扫描技能文件，并在治理面板呈现风险。</p><p class="value"><b>影响</b>默认分支扫描有助于发现已经合入的问题。若要在合并前把关，仍要安排独立的评审步骤。</p><div class="links"><a class="source" href="https://docs.gitlab.com/releases/19/gitlab-19-7-released/" target="_blank" rel="noopener noreferrer">版本说明</a><a class="source" href="https://about.gitlab.com/blog/agent-skill-scanning/" target="_blank" rel="noopener noreferrer">功能详解</a></div></article>
-<article id="rune"><div class="row"><span class="badge">桌面与前端</span><span class="by">12.17</span></div><h3>OpenCode 2.6.0 将桌面端从 Electron 迁至 Rune</h3><p>新版用 Rust 和 Rune 构建桌面应用，启动时不再加载 Chromium，同时保留浏览器版本，并支持从 2.5.1 迁移。</p><p class="value"><b>影响</b>试用时分别记录首帧、可输入时间和打开大仓库后的内存。启动快了多少，不能代表编辑时也快同样的倍数。</p><div class="links"><a class="source" href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">OpenCode</a><a class="source" href="https://github.com/anomalyco/opencode/releases/tag/v2.6.0" target="_blank" rel="noopener noreferrer">GitHub 发布页</a></div></article>
-<article id="claude"><div class="row"><span class="badge">AI 研究</span><span class="by">12.17</span></div><h3>Anthropic 公开 Claude Conjectures 科学猜想目录</h3><p>研究团队与 Claude 从公开科学数据中筛出数百个候选猜想，发布证据目录，并宣布设立最高 1 亿美元的研究资助计划。</p><p class="value"><b>影响</b>这些条目仍待验证。衡量这类项目的产出，可以跟踪有多少猜想获得独立检验，哪些被否定，原因是什么。</p><div class="links"><a class="source" href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">Anthropic 公告</a></div></article>
-<article id="mcp"><div class="row"><span class="badge">MCP</span><span class="by">12.17</span></div><h3>GitHub MCP 可以直接列出代码质量问题</h3><p>新增 list_code_quality_findings，可按状态和时间顺序分页获取问题，再按编号查详情。仓库需启用 Code Quality，客户端需开启对应工具集，用户也要有查看权限。</p><p class="value"><b>影响</b>排查时可先读一页摘要，再取目标项的细节。若结果为空，先核对权限和筛选条件。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/" target="_blank" rel="noopener noreferrer">GitHub 更新</a><a class="source" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">服务仓库</a></div></article>
-<article id="oppi"><div class="row"><span class="badge">AI 编程</span><span class="by">12.17</span></div><h3>Hugging Face 的评测榜加入 Pi 插件 Oppi</h3><p>Oppi 修改了四个工具和系统提示，包括保留长输出的首尾、兼容参数别名。作者报告跨模型与推理档位的平均解决率从 50.4% 升到 53.6%。</p><p class="value"><b>影响</b>插件利用该榜单的失败轨迹做过优化，榜单明确提示这并非独立留出测试。团队可借鉴改法，再用未参与调优的任务验证。</p><div class="links"><a class="source" href="https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har" target="_blank" rel="noopener noreferrer">作者分析</a><a class="source" href="https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">榜单变更记录</a></div></article></div><details class="fold" id="more"><summary>再读 6 条 · 模型路由、云端开发、编程语言与协作</summary><div class="grid"><article id="ibm"><div class="row"><span class="badge">模型路由</span><span class="by">12.17</span></div><h3>IBM 发布 Granite Switch 4.1.2</h3><p>此次更新改进决策适配器，并把问题澄清、可回答性判断、引文生成等功能包装为 MCP 服务，供能调用工具的模型使用。</p><p class="value"><b>影响</b>小模型可以先判断是否缺少信息。比较分流方案时，要把误退回给用户的请求和额外等待一起计入。</p><div class="links"><a class="source" href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2" target="_blank" rel="noopener noreferrer">IBM Granite</a></div></article>
-<article id="dot"><div class="row"><span class="badge">云端开发</span><span class="by">12.17</span></div><h3>Copilot 云会话可读取个人 dotfiles</h3><p>把个人 Skill、自定义 Agent 和指令按目录放进 dotfiles 仓库的 .copilot 下，配置后可从网页、手机等入口带入云会话。</p><p class="value"><b>影响</b>同一个仓库在两位开发者手中可能出现不同的行为。复现问题时，除了项目提交号，也应记录个人配置版本。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/" target="_blank" rel="noopener noreferrer">GitHub 更新</a></div></article>
-<article id="go"><div class="row"><span class="badge">后端语言</span><span class="by">12.17 · 23:40</span></div><h3>Go 1.28 出现首个候选版本标签</h3><p>Go 仓库已打上 go1.28rc1 标签。草案列出一项实验能力，符合条件的包可在构建时不依赖 C 工具链，调用预编译的 C 库。</p><p class="value"><b>影响</b>使用 cgo 的团队可以先挑一个依赖做干净环境构建，对照部署产物及运行时链接。候选版仍可能变化。</p><div class="links"><a class="source" href="https://go.googlesource.com/go/%2B/refs/tags/go1.28rc1" target="_blank" rel="noopener noreferrer">标签记录</a><a class="source" href="https://go.dev/doc/go1.28" target="_blank" rel="noopener noreferrer">草案说明</a></div></article>
-<article id="batch"><div class="row"><span class="badge">Java</span><span class="by">12.17</span></div><h3>Spring Batch 同步更新 6.1 和 6.0 维护线</h3><p>6.1.1 与 6.0.7 已推送至 Maven Central，包含缺陷修复、功能改进及依赖和文档更新。</p><p class="value"><b>影响</b>先按现有维护线选补丁，再复跑一次中途失败后继续执行的批任务，核对读取位置和最终写入条数。</p><div class="links"><a class="source" href="https://spring.io/blog/2026/12/17/spring-batch-6" target="_blank" rel="noopener noreferrer">Spring 公告</a><a class="source" href="https://github.com/spring-projects/spring-batch/releases/tag/v6.1.1" target="_blank" rel="noopener noreferrer">6.1.1</a><a class="source" href="https://github.com/spring-projects/spring-batch/releases/tag/v6.0.7" target="_blank" rel="noopener noreferrer">6.0.7</a></div></article>
-<article id="mojo"><div class="row"><span class="badge">AI 基础设施</span><span class="by">12.17</span></div><h3>Mojo 1.3.0 增加枚举、联合类型和 guard</h3><p>enum 表达一组固定选项，union 的各分支可以携带不同数据。match 可解包分支，guard 允许条件失败时提前退出。</p><p class="value"><b>影响</b>设计计算内核的参数接口时，可以把不同布局需要的参数放进各自分支，减少一长串可空字段。</p><div class="links"><a class="source" href="https://mojolang.org/releases/v1.3.0/" target="_blank" rel="noopener noreferrer">Mojo 发布说明</a></div></article>
-<article id="pr"><div class="row"><span class="badge">研发协作</span><span class="by">12.17</span></div><h3>GitHub 支持在 PR 概览页重跑失败检查</h3><p>公开预览中的新版概览页允许有写入权限的用户重跑符合条件的 Actions 作业。具备权限的评审者还能在评审卡片上撤销评审并填写原因。</p><p class="value"><b>影响</b>重跑操作更近了。可在团队看板上单列首次失败、重跑成功的检查，识别反复波动的测试。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/" target="_blank" rel="noopener noreferrer">GitHub 更新</a></div></article></div></details></section>
-<section id="s3" aria-labelledby="h3"><div class="section-title"><span class="idx">03</span><h2 id="h3">优秀博客、帖子与文章</h2><small>3 篇 · 编辑选读</small></div><div class="grid trio"><article><span class="meta">Martin Lippert 发文，Patrick Baumgartner 分享实践 · Spring Blog</span><h3 lang="en">Spring Tools for coding agents: Ten things to ask your agent</h3><p>从 Bean 注入点到请求映射，作者用十个问题展示，怎样让编程助手查询 Spring Tools 根据源码与构建类路径建立的索引。</p><p class="value"><b>推荐理由</b>给助手一个接口路径，要求返回处理方法和版本，再核对运行配置。推荐给 Java 团队，文中的问法可以直接改成联调清单。</p><div class="links"><a class="source" href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
-<article><span class="meta">Rossen Stoyanchev · Spring Blog</span><h3 lang="en">The X-Forwarded-* vs Forwarded Header Conundrum</h3><p>作者解释代理和框架支持两套转发头时容易出现的差异，并拆解 Spring Boot 4.2 对处理层、头名称及路径前缀的设置。</p><p class="value"><b>推荐理由</b>画出网关到应用的每一跳，标出谁清除外部头、谁重新写入。推荐给负责迁移的同学，尤其适合排查重定向地址为何多了一段前缀。</p><div class="links"><a class="source" href="https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
-<article><span class="meta">Andrew Healey · 个人工程博客</span><h3 lang="en">Evolving a Coding Font for Astigmatism</h3><p>作者模拟自己看到的方向性模糊，给候选字形打分，逐步调整字体 Astigmo，让 0、O、o 这类字符更容易区分。</p><p class="value"><b>推荐理由</b>把“看着费劲”变成一张易混字符样表，再让目标用户盲选。推荐这篇，是因为作者把一个人的偏好写成了可以检验的设计假设。</p><div class="links"><a class="source" href="https://healeycodes.com/evolving-a-coding-font-for-astigmatism" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article></div></section>
-<section id="s4" aria-labelledby="h4"><div class="section-title"><span class="idx">04</span><h2 id="h4">开源工具与 Skill</h2><small>5 个工具 · 1 个 Skill</small></div><p class="note">星数为本期检索时 GitHub 显示的仓库约数。版本与月日取可核实的发布记录，find-skills 的星数和版本属于所在仓库及其 CLI。</p><div class="tools"><article><div><span class="badge">协议调试</span><h3>MCP Inspector</h3><div class="meta">★ 11.5k · MIT 与 Apache-2.0 过渡中<br>2.19.0 · 12.11</div></div><div><p>用网页、终端或命令行检查 MCP 服务。适合确认服务向客户端实际返回了哪些工具定义。</p><p class="value"><b>试一试</b>先查看工具清单，再到应用里看筛过的候选集，能把服务漏报和客户端漏选分开。</p><div class="links"><a class="source" href="https://github.com/modelcontextprotocol/inspector" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a class="source" href="https://github.com/modelcontextprotocol/inspector/releases" target="_blank" rel="noopener noreferrer">发布记录</a></div></div></article>
-<article><div><span class="badge">Java 后端</span><h3>MCP Java SDK</h3><div class="meta">★ 3.8k · MIT<br>2.2.1 · 12.10</div></div><div><p>提供同步与异步客户端和服务端接口，由 MCP 社区与 Spring AI 协作维护。</p><p class="value"><b>试一试</b>给已有 Spring 服务包装一个只读查询，比较接口原有的必填项与导出的参数定义。</p><div class="links"><a class="source" href="https://github.com/modelcontextprotocol/java-sdk" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a class="source" href="https://github.com/modelcontextprotocol/java-sdk/releases" target="_blank" rel="noopener noreferrer">发布记录</a></div></div></article>
-<article><div><span class="badge">Python 原型</span><h3>FastMCP</h3><div class="meta">★ 29.0k · Apache-2.0<br>4.2.10 · 12.15</div></div><div><p>用 Python 函数声明工具，也能编写客户端。适合快速搭建数据固定、响应可控的演示服务。</p><p class="value"><b>试一试</b>用同一份样例写两个描述相近的查询接口，观察改名能否减少混淆。</p><div class="links"><a class="source" href="https://github.com/PrefectHQ/fastmcp" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a class="source" href="https://github.com/PrefectHQ/fastmcp/releases" target="_blank" rel="noopener noreferrer">发布记录</a></div></div></article>
-<article><div><span class="badge">前端检索</span><h3>MiniSearch</h3><div class="meta">★ 6.2k · MIT</div></div><div><p>浏览器和 Node.js 都能运行的内存全文检索库，支持前缀、模糊匹配与字段加权。</p><p class="value"><b>试一试</b>给工具名更高权重，再试试拼错一个字母的请求。小目录可直接在浏览器中做对照。</p><div class="links"><a class="source" href="https://github.com/lucaong/minisearch" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></div></div></article>
-<article><div><span class="badge">检索基线</span><h3>rank_bm25</h3><div class="meta">★ 1.4k · Apache-2.0</div></div><div><p>用 Python 对已分词文档做 BM25 排序，适合从几百条工具说明中挑候选。</p><p class="value"><b>试一试</b>先把下划线拆开，再比较原始名称和业务别名的排名。库不代做文本预处理，方便看出分词本身的影响。</p><div class="links"><a class="source" href="https://github.com/dorianbrown/rank_bm25" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></div></div></article>
-<article><div><span class="badge">Agent Skill</span><h3>find-skills</h3><div class="meta">★ 44.1k · MIT<br>CLI 1.11.0 · 12.14</div></div><div><p>Vercel Labs 的技能发现指南，适合用户明确要查找或安装某种能力的场景，普通用法问题可直接解答。</p><p class="value"><b>试一试</b>先看它怎样定义触发条件。引入外部技能前，分别检查说明、脚本和权限需求。</p><div class="links"><a class="source" href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a class="source" href="https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a><a class="source" href="https://github.com/vercel-labs/skills/releases" target="_blank" rel="noopener noreferrer">发布记录</a></div></div></article></div></section>
-<section id="s5" aria-labelledby="h5"><div class="section-title"><span class="idx">05</span><h2 id="h5">今日主题探讨</h2><small>深读 · Agent 架构</small></div><div class="sheet"><article class="prose"><h3>100 个工具，要全给 Agent 看吗？</h3><p class="lead">工具多了，先决定哪几份说明值得占用模型的注意力。我的建议是把稳定的常用工具放在手边，长尾工具按需取回，并给检索失败留一条能看见的退路。</p>
-<h4>从一张工单开始</h4>
-<p>昨天我们追问，AI 交出的实现怎样才算通过验收。今天把时间往前拨一步。用户要“列出昨天的退款工单，找出最老的一张并查看详情”。平台已经接了订单、工单和财务系统。助手查到列表，顺手把列表里的摘要当成详情交了差。如果只看最后一句话，很容易怪模型粗心。翻开当轮请求却发现，它压根没见过读取详情的工具。</p>
-<p>这个例子里有三份清单。服务端有一份登记表，当前身份有一份可用目录，模型在这一轮又只看到了部分定义。MCP 的 tools/list 用来发现可用工具，支持分页，结果可以随请求携带的授权而不同。客户端还要决定把哪些定义交给模型。GitHub 新增的代码质量列表则在更下一层，列的是待查的问题。混淆这两种列表，排查就会走错方向。</p><details open id="deep"><summary>展开或收起后文 · 工具筛选、业务别名与盲测</summary><h4>每次都发，还是先搜再发</h4>
-<p>如果每天只查两三个稳定接口，直接给全量定义很划算。没有二次检索的等待，参数约束也始终可见。按固定顺序提供相同的前缀，还有机会复用模型服务的提示缓存。工具数变多以后，定义中反复出现的标识、分页和筛选字段会挤占空间。此时值得算一笔账，等待工具查找的时间，能否被省下的输入处理时间抵消。</p>
-<p>第二种办法是先搜目录。客户端可以在模型之外给名称、用途和常见叫法建索引，只把排名靠前的完整定义送入上下文。Agent Skills 也采用分层加载，先看名称和描述，选中后再读操作说明。两者解决的问题相似，但 Skill 可以描述一整套工作流程，单个工具的定义主要回答这次调用要传什么。</p>
-<h4>同义词能救一题，也会害另一题</h4>
-<p>下面的实验给了一个诱人的结果。把 download 映射到 export、close 映射到 archive，每次只取两个工具，六道题就全部找齐。全量定义占 12,451 字节，按需取回平均只占 246 字节。这里算的是一段 JSON 的体积，没算检索器、模型对话和返回结果。尤其值得警惕的是 close。在工单系统里，关闭可能要通知客户，归档却只是把历史记录收起来。把两者在所有系统里画等号，后果比漏选严重。</p>
-<p>所以我会把别名限定在具体业务域里，只让它影响候选排序。凡是会改变状态的动作，仍由执行端核对权限、参数和用户意图。如果候选中只有列表、没有详情，先按遗漏的动作补搜一次。仍找不到时，明确说明只拿到了摘要，别把缺失的数据补写出来。</p>
-<h4>下一次迭代怎么定</h4>
-<p>把高频只读接口常驻，给长尾接口留一个检索入口。抽一批经脱敏、已获准用于评测的真实请求，按时间切开，前一段用来调词表，后一段留作盲测。每题记录需要哪些工具、候选里出现了哪些、最终实际调了哪些。先看找齐率，再看端到端成功率、最慢那批请求的耗时和单次成功成本。</p>
-<p>如果找齐率上升而结果没变，就去查参数绑定或工具返回值。若只是偶发的多步骤任务漏掉第二步，给这类任务补一次检索，通常比让每个请求都背上整份目录更值得先试。</p><div class="links"><a class="source" href="https://modelcontextprotocol.io/specification/latest/server/tools" target="_blank" rel="noopener noreferrer">MCP 工具规范</a><a class="source" href="https://www.anthropic.com/engineering/advanced-tool-use" target="_blank" rel="noopener noreferrer">Anthropic 工具搜索</a><a class="source" href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills 分层加载</a><a class="source" href="https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/" target="_blank" rel="noopener noreferrer">GitHub 案例</a></div></details></article></div></section>
-<section id="s6" aria-labelledby="h6"><div class="section-title"><span class="idx">06</span><h2 id="h6">今日动手实验</h2><small>20 分钟 · 无外部依赖</small></div><div class="sheet"><article class="prose"><h3>从 100 个工具中挑出任务需要的那几个</h3><p>用六个带标准答案的查询，比较全量提供工具和只给前 K 个候选的差别。无需模型、账号或网络。页面下方给出同一份 JavaScript，可在 Node.js 18 及以上版本运行。</p>
-<h4>第 1 步 · 预测两个漏选，约 5 分钟</h4>
-<p>20 个业务域各有 5 个动作，按 list、read、create、export、archive 排列。业务域相同得 2 分，动作词相同再得 1 分。同分保持原顺序。猜猜搜索 <code>order download</code> 时，前两名有没有 <code>order_export</code>？</p>
-<div class="demo">
-<div class="pick"><label for="limit">候选数 K</label><select id="limit"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>10</option><option>100</option></select><label class="check"><input type="checkbox" id="alias">启用两组别名</label></div>
-<output id="out" for="limit alias" aria-live="polite">找齐 4/6 · 平均召回率 66.7% · 平均 245 字节</output>
-<div class="meter" aria-hidden="true"><div id="fill" style="width:66.7%"></div></div><div id="misses">未找齐的查询为 order download、invoice close</div>
-</div>
-<h4>第 2 步 · 观察差别，约 5 分钟</h4>
-<p>先关闭别名，依次选 K=2、4、5。没有动作词命中时，同域工具按原顺序排队，export 到第 4 名才出现，archive 排第 5。再选 K=2 并启用别名。此时 download 按 export 查，close 按 archive 查。两条规则只适用于本例的业务约定。</p>
-<h4>第 3 步 · 独立复跑，约 10 分钟</h4>
-<p>将代码保存成 <code>catalog.js</code>，运行 <code>node catalog.js</code>。程序输出八行 JSON。核对下表后，把第 4 个查询里的 download 改成 save 再跑一次。保留别名且 K=2 时，找齐数应从 6 降到 5，漏选列表应只有 order save。</p>
-<div class="row" style="margin-top:18px"><span class="by">JAVASCRIPT · catalog.js</span><button id="copy" type="button">复制代码</button></div>
-<pre><code id="jslab">const domains = [&#39;order&#39;,&#39;invoice&#39;,&#39;ticket&#39;,
-  ...Array.from({length:17}, (_,i) =&gt; &#39;other&#39;+i)]
-const verbs = [&#39;list&#39;,&#39;read&#39;,&#39;create&#39;,&#39;export&#39;,&#39;archive&#39;]
-const tools = domains.flatMap(d =&gt; verbs.map(v =&gt; ({
-  name: d + &#39;_&#39; + v, description: v + &#39; &#39; + d,
-  inputSchema: {type:&#39;object&#39;, properties:{id:{type:&#39;string&#39;}}}
-})))
-// 查询与应召回的动作。每行只涉及一个业务域。
-const tests = [
-  [&#39;order list&#39;,          [&#39;list&#39;]],
-  [&#39;invoice export&#39;,      [&#39;export&#39;]],
-  [&#39;ticket list read&#39;,    [&#39;list&#39;,&#39;read&#39;]],
-  [&#39;order download&#39;,      [&#39;export&#39;]],
-  [&#39;invoice close&#39;,       [&#39;archive&#39;]],
-  [&#39;ticket read archive&#39;, [&#39;read&#39;,&#39;archive&#39;]]
-]
-const bytes = x =&gt; new TextEncoder().encode(JSON.stringify(x)).length
-function run(k, aliases) {
-  const dict = aliases ? {download:&#39;export&#39;, close:&#39;archive&#39;} : {}
-  let found = 0, full = 0, sum = 0, size = 0
-  const misses = []
-  for (const [q, need] of tests) {
-    const [d,...terms] = q.split(&#39; &#39;).map(t =&gt; dict[t] ?? t)
-    const score = t =&gt; {
-      const [domain,v] = t.name.split(&#39;_&#39;)
-      return 2 * (d === domain) + Number(terms.includes(v))
-    }
-    const top = [...tools].sort((a,b) =&gt; score(b)-score(a)).slice(0,k)
-    const names = top.map(t =&gt; t.name)
-    const hits = need.filter(v =&gt; names.includes(d+&#39;_&#39;+v)).length
-    found += Number(hits &gt; 0)
-    full += Number(hits === need.length)
-    sum += hits / need.length
-    size += bytes(top)
-    if (hits &lt; need.length) misses.push(q)
-  }
-  const n = tests.length
-  return {k,aliases,found,full,recallPct:+(100*sum/n).toFixed(1),
-    avgBytes:Math.round(size/n),misses}
-}
-for (const k of [1,2,5,100]) {
-  for (const a of [false,true]) console.log(JSON.stringify(run(k,a)))
-}</code></pre>
-<h4>对照结果 · 云端实测</h4>
-<p>Node.js 24.24.0，六道模拟题。表中列出五组配置。每题至少找到一个必需工具算“命中”，所有必需工具都在候选里才算“找齐”。</p>
-<table id="testgrid"><thead><tr><th>K / 别名</th><th>命中</th><th>找齐</th><th>平均召回率</th><th>平均字节</th></tr></thead>
-<tbody><tr><td>1 / 关</td><td>4/6</td><td>2/6</td><td>50%</td><td>123</td></tr>
-<tr><td>1 / 开</td><td>6/6</td><td>4/6</td><td>83.3%</td><td>124</td></tr>
-<tr><td>2 / 关</td><td>4/6</td><td>4/6</td><td>66.7%</td><td>245</td></tr>
-<tr class="best"><td>2 / 开</td><td>6/6</td><td>6/6</td><td>100%</td><td>246</td></tr>
-<tr><td>100 / 关</td><td>6/6</td><td>6/6</td><td>100%</td><td>12,451</td></tr></tbody></table>
-<p class="value"><b>测量边界</b>字节数只统计候选数组序列化后的 UTF-8 大小，四舍五入到整数。查询由人预先标注，排序完全确定，没有调用真实工具或模型。这组数据不能推算实际的词元费用和任务成功率。</p><div class="links"><a class="source" href="https://developer.mozilla.org/zh-CN/docs/Web/API/TextEncoder/encode" target="_blank" rel="noopener noreferrer">UTF-8 编码</a><a class="source" href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" target="_blank" rel="noopener noreferrer">稳定排序</a><a class="source" href="https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html" target="_blank" rel="noopener noreferrer">Recall@K</a></div></article></div></section>
-<section id="s7" aria-labelledby="h7"><div class="section-title"><span class="idx">07</span><h2 id="h7">今日技术知识点</h2><small>信息检索 · 召回率</small></div><div class="sheet"><article class="prose"><h3>Recall@K 能告诉你漏掉了什么吗？</h3><p>假设一句话需要两个工具，排在前两位的结果是“列工单”和“导出工单”。列表接口找到了，详情接口没找到。只问“有没有命中”，答案是有。要知道还差多少，就需要看召回率。</p>
-<p class="lead">Recall@K = 排名前 K 的候选中命中的必需工具数 ÷ 这道题全部必需工具数。先按工具标识去重，再计算交集。</p>
-<h4>同一个排名，三个结论</h4>
-<p>以实验中的 ticket list read 为例，未启用别名时，取第一名只有 ticket_list。命中至少一个工具的指标为 1，Recall@1 为 1/2，全部找齐的指标为 0。扩大到前两名，ticket_read 也进来，三项都变为 1。</p>
-<p>现在再把候选数扩到 5。必需的两个工具仍在，召回率还是 100%，精确率却降到 2/5。给模型更多候选带来的选择难度，单看召回率察觉不到。</p>
-<h4>先定分母，再画曲线</h4>
-<p>实验对每道题单独计算召回率，再求算术平均，所以单工具和多工具任务各占一票。把所有命中数和必需数分别相加再相除，会让多工具任务占更大权重。以禁用别名的 K=2 为例，前者是 4/6，后者是 6/8。两种口径都可以用，报告中要写清。</p>
-<p class="value"><b>常见误区</b>没有任何必需工具的闲聊题，分母是零。可单独统计误触发率。若两个接口能等价完成同一步，应把它们标成可替代的一组，否则检索器会被迫找回冗余接口。</p><div class="links"><a class="source" href="https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html" target="_blank" rel="noopener noreferrer">TorchMetrics 召回率</a><a class="source" href="https://github.com/dorianbrown/rank_bm25" target="_blank" rel="noopener noreferrer">BM25 实现</a></div></article></div></section>
-<section id="s8" aria-labelledby="h8"><div class="section-title"><span class="idx">08</span><h2 id="h8">值得关注的趋势</h2><small>3 个观察方向 · 编辑预测</small></div><div class="grid trio"><article><h3>个人配置开始跨会话流动</h3><p>Copilot 可带入个人 dotfiles，GitLab 开始扫描仓库中的 Skill。项目版本相同，实际生效的说明仍可能不同。</p><p class="value"><b>观察指标</b>预计团队排障会多查一层个人配置。记录关闭个人配置后可复现的问题比例，以及技能版本可追溯的会话占比。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/" target="_blank" rel="noopener noreferrer">Copilot</a><a class="source" href="https://about.gitlab.com/blog/agent-skill-scanning/" target="_blank" rel="noopener noreferrer">GitLab</a></div></article>
-<article><h3>工具调用开始分工</h3><p>IBM 把判断与澄清做成可调用服务。火山方舟 12 月 17 日更新的文档也提示，DeepSeek-V4.1-Flash 即使收到关闭并行调用的参数，仍可能一次返回多个调用。</p><p class="value"><b>观察指标</b>编排层需要识别先后依赖。观察并行返回中必须串行执行的比例，同时测量整轮等待时间和返工次数。</p><div class="links"><a class="source" href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2" target="_blank" rel="noopener noreferrer">IBM</a><a class="source" href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/deepseek-v4-1-flash" target="_blank" rel="noopener noreferrer">火山方舟中文文档</a></div></article>
-<article><h3>评测结果越来越依赖运行环境</h3><p>Oppi 调整了输出截断和参数兼容方式，Spring Tools 把框架索引提供给编程助手。即使模型没变，它能拿到的证据也会变。</p><p class="value"><b>观察指标</b>预计更有用的对照会固定模型、替换工具环境。跟踪相同任务的无效调用数、首次定位耗时和独立测试集解决率。</p><div class="links"><a class="source" href="https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">榜单记录</a><a class="source" href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener noreferrer">Spring Tools</a></div></article></div></section>
-<section id="s9" aria-labelledby="h9"><div class="section-title"><span class="idx">09</span><h2 id="h9">今日思考题</h2><small>2 道 · 先想一想</small></div><article class="think"><h3>一个任务在第几步才应该看见写入工具？</h3><p>客服助手先查账单，再根据用户选择取消订阅。想一想，如果把取消工具放到第二轮，遇到追问或改口，系统需要保存什么状态？</p><details><summary>展开参考观点</summary><p>前一步只提供查询，确认用户意图后再提供操作入口。执行端检查账户、订阅项与当前状态是否仍和确认时一致。仅把工具藏起来不足以保证权限正确。</p><div class="links"><a class="source" href="https://modelcontextprotocol.io/specification/latest/server/tools" target="_blank" rel="noopener noreferrer">MCP 工具规范</a></div></details></article>
-<article class="think"><h3>检索从两项扩到五项，值得吗？</h3><p>实验中不加别名也能靠增加候选找齐所有工具。换到由几百个团队维护的目录，怎样判断省下维护词表的时间是否划算？</p><details><summary>展开参考观点</summary><p>把任务按单步、多步和有歧义三类拆开，比较两种配置的完成率、延迟与误操作。若更宽的候选集只帮助多步任务，就只对那类任务扩大范围。</p><div class="links"><a class="source" href="https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html" target="_blank" rel="noopener noreferrer">召回率定义</a><a class="source" href="https://www.anthropic.com/engineering/advanced-tool-use" target="_blank" rel="noopener noreferrer">按需加载实例</a></div></details></article></section>
-<section id="s10" aria-labelledby="h10"><div class="section-title"><span class="idx">10</span><h2 id="h10">社区声音</h2><small>Hacker News · 2 场讨论</small></div><div class="grid"><article><span class="badge">Hacker News · 12.17</span><h3>Mistral 5 能自己部署，就一定更省钱吗？</h3><p>Nano 的开放权重引出部署成本之争。SwellJoe 看重在自有设备上运行量化模型的可能，认为频繁使用的场景更有吸引力。</p><p>coredog64 提醒，部分企业还需考虑商业许可，相关门槛涉及营收。kergonath 则指出，触发许可条件本身说明不了实际报价。双方估算的成本范围不同。</p><p class="value"><b>编辑判断</b>把硬件折旧、运维、预期利用率和适用的许可条件放在一张表里，按每次成功任务比较。未取得报价的部分保留为未知。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50940325" target="_blank" rel="noopener noreferrer">Hacker News 原讨论</a><a class="source" href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">许可原文</a></div></article>
-<article><span class="badge">Hacker News · 12.17</span><h3>不用 Electron，究竟省下了什么？</h3><p>OpenCode 改用 Rune 后，讨论延伸到其他桌面框架。natnatenathan 和 yboris 分享了迁到 Tauri 后更新更轻、安装包缩小的体验。</p><p>vlovich123 提醒，依赖系统 WebView 的应用也要支付渲染内存开销。另有开发者担心编译耗时。这里讨论的是多条迁移路线，不能把 Tauri 的体验直接套在 Rune 上。</p><p class="value"><b>编辑判断</b>在同一机器上开同一个项目，分别记录下载体积、冷启动到可编辑、稳态内存和增量构建时长。先确认团队想改善哪一项。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50936753" target="_blank" rel="noopener noreferrer">Hacker News 原讨论</a><a class="source" href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">版本说明</a></div></article></div></section>
-</main>
-<footer><a href="../">← 日报归档</a><a rel="prev" href="2026-12-17.html">上一期 · AI 写完代码，谁来验收？</a><span class="meta">第 002 期 · 2026.12.18 08:12 北京时间</span><a href="#top">回到顶部 ↑</a></footer>
+<section id="s1" aria-labelledby="h1"><div class="section-title"><span class="idx">01</span><h2 id="h1">今日速览</h2><small>12 条新闻 · 3 篇文章 · 6 个项目</small></div><div class="quick">
+<a href="#takeout"><span class="topic"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l2 6H2Zm0 6v10h16V10M9 20v-6h6v6"/></svg><b>平台责任</b></span><span class="desc">一份牛骨外卖引出调查。快手因未按规定核验 3,740 家餐饮店资质被处罚。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#rail"><span class="topic"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17V6Q5 3 8 3h8q3 0 3 3v11H5Zm0-6h14M8 14h1m6 0h1M8 17l-3 4m11-4 3 4"/></svg><b>元旦出行</b></span><span class="desc">1 月 1 日的火车票今天开售。购票前记得查具体车站的放票时间。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#feed"><span class="topic"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3Zm7 4 6 4-6 4z"/></svg><b>网络生活</b></span><span class="desc">刷完一条视频，下一条就自动开始。欧盟这次追问的是平台如何保护未成年人。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#send"><span class="topic"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v4h16v-4M12 3v12M7 10l5 5 5-5"/></svg><b>实用工具</b></span><span class="desc">手机和电脑在同一个网络下，用 LocalSend 就能直接传照片。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#s5"><span class="topic"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4ZM8 9h8m-8 4h5"/></svg><b>今日专题</b></span><span class="desc">你只想知道退款到哪一步，AI 应该查哪些记录，又有哪些按钮不能碰？</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></section>
+<section id="s2" aria-labelledby="h2"><div class="section-title"><span class="idx">02</span><h2 id="h2">近期动态新闻</h2><small>12 条 · 不含模型发布</small></div><p class="note">优先选取多家媒体报道或引发公开讨论的事件。日期按来源当地时间标注，元旦车票标注开售日。</p><div class="grid">
+<article id="takeout"><div class="row"><span class="badge">外卖平台</span><span class="by">12.17</span></div><h3>快手因“幽灵外卖”被罚没 4.17 亿元</h3><p>一位顾客买到的牛骨与宣传不符。监管人员顺着投诉查下去，发现快手没有按规定核验 3,740 家餐饮店的资质。</p><p class="value">证照不合格的店铺已下架。接下来 3 个月，快手也不能再接纳新的外卖店铺。</p><div class="links"><a class="source" href="https://www.samr.gov.cn/xw/mtjj/art/2026/art_8cd191108a94428587c728eb4a78eab4.html" target="_blank" rel="noopener noreferrer">市场监管总局</a><a class="source" href="https://www.samr.gov.cn/xw/mtjj/art/2026/art_3c8732819174420da8a3bf32563669e0.html" target="_blank" rel="noopener noreferrer">人民日报解读</a></div></article>
+<article id="feed"><div class="row"><span class="badge">网络生活</span><span class="by">12.17</span></div><h3>欧盟因短视频沉迷风险处罚 TikTok</h3><p>欧盟委员会对 TikTok 罚款 19.1 亿欧元。欧委会认为，自动播放、无限下滑等设计容易让人沉迷，平台对未成年人的保护尤其不足。</p><p class="value">一条视频结束时，下一条已经开始了。欧委会要求平台采取措施，让使用者有机会停下来休息。</p><div class="links"><a class="source" href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2854" target="_blank" rel="noopener noreferrer">欧委会公告</a><a class="source" href="https://apnews.com/article/8a224c67496fa130378b600b42e48e3f" target="_blank" rel="noopener noreferrer">美联社</a></div></article>
+<article id="rail"><div class="row"><span class="badge">假日出行</span><span class="by">12.18</span></div><h3>2027 年元旦当天的火车票今天开售</h3><p>12 月 18 日起可以购买 1 月 1 日出发的车票。各车站放票的时间不同，同一座城市的两个车站也可能不同。</p><p class="value">在铁路 12306 里查“起售时间”，选好出发站。准备往返的读者，记得再查一次返程车站。</p><div class="links"><a class="source" href="https://www.news.cn/fortune/20261217/b3a7fd64c5fa48e299ebf42a28f7286f/c.html" target="_blank" rel="noopener noreferrer">铁路 12306 公告</a><a class="source" href="https://www.chinanews.com.cn/sh/2026/12-17/10750187.shtml" target="_blank" rel="noopener noreferrer">央视购票指南</a></div></article>
+<article id="receipt"><div class="row"><span class="badge">信息核实</span><span class="by">12.17</span></div><h3>截图写着捐款 100 万元，实际只有一角钱</h3><p>西安警方通报，一名网民把捐给甘肃灾区的转账凭证改成了 100 万元并发到网上。核对捐款记录后，实际金额是 0.1 元。</p><p class="value">遇到引发热议的捐款截图，先找接收方公示或调查通报。一张截图能被修改，转发量再大也无法证明款项到账。</p><div class="links"><a class="source" href="https://m.thepaper.cn/newsDetail_forward_34724486" target="_blank" rel="noopener noreferrer">澎湃新闻转引警方通报</a><a class="source" href="https://henandaily.cn/news/2026/1218/1278780.html" target="_blank" rel="noopener noreferrer">河南日报</a></div></article>
+<article id="pay"><div class="row"><span class="badge">消费提醒</span><span class="by">12.16</span></div><h3>付款还是借款？8 家平台的收银页面被点名</h3><p>中国互联网金融协会检查了 17 家平台，发现其中 8 家仍未按要求区分支付工具和信贷产品，或未说清服务由谁提供。</p><p class="value">结账时，银行卡扣款和先借款再偿还可能只隔一个选项。确认前看清选项写的是什么、钱由谁提供。</p><div class="links"><a class="source" href="https://www.thepaper.cn/newsDetail_forward_34722388" target="_blank" rel="noopener noreferrer">澎湃新闻</a><a class="source" href="https://xinwen.bjd.com.cn/content/s6b2336d1e4b0e42f8f043f0b.html" target="_blank" rel="noopener noreferrer">北京日报</a></div></article>
+<article id="rune"><div class="row"><span class="badge">桌面软件</span><span class="by">12.17</span></div><h3>OpenCode 换了桌面版，打开后能更快开始写代码吗？</h3><p>编程工具 OpenCode 在 2.6.0 版换掉了原来的界面框架。旧版打开时要先启动一套浏览器组件，新版省去了这一步。</p><p class="value">打开窗口和能打出第一个字之间还有一段等待。和旧版比较时，用同一个项目测到可以输入的那一刻，更接近日常感受。</p><div class="links"><a class="source" href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">更新说明</a><a class="source" href="https://news.ycombinator.com/item?id=50936753" target="_blank" rel="noopener noreferrer">开发者讨论</a></div></article>
+</div><details id="more" class="fold"><summary>继续阅读其余 6 条新闻 · 城市服务、科学、学习与开发</summary><div class="grid">
+<article id="sh"><div class="row"><span class="badge">城市服务</span><span class="by">12.17</span></div><h3>上海计划让更多人先租用智能养老设备</h3><p>上海公布 2026 至 2028 年的“人工智能+消费”方案，提出将智能护理、情感陪伴等机器人纳入社区租赁服务目录。</p><p class="value">对不确定设备是否适合家中长辈的人，租用可以减少试错成本。具体能租到什么，还要看当地公布的目录。</p><div class="links"><a class="source" href="https://sww.sh.gov.cn/zwgkgfqtzcwj/20261217/87bd1e921e224c639f039798561f9627.html" target="_blank" rel="noopener noreferrer">上海市商务委</a><a class="source" href="https://www.thepaper.cn/newsDetail_forward_34720285" target="_blank" rel="noopener noreferrer">澎湃新闻</a></div></article>
+<article id="claude"><div class="row"><span class="badge">科学研究</span><span class="by">12.17</span></div><h3>几百条 AI 参与提出的科学猜想，开放给研究者检验</h3><p>Anthropic 和研究人员把分析公开数据得到的数百条猜想整理成目录。每条都附有依据，其他研究者可以接着查证。</p><p class="value">读到“AI 发现了某个规律”时，可以先看目录里的原始证据。找到线索后，还需要其他研究来验证。</p><div class="links"><a class="source" href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">研究说明</a><a class="source" href="https://conjectures.claude.com/" target="_blank" rel="noopener noreferrer">猜想目录</a></div></article>
+<article id="audio"><div class="row"><span class="badge">学习方式</span><span class="by">12.16</span></div><h3>谷歌把学习资料做成多人讲解的音频</h3><p>Gemini Notebook 开始测试新版音频概览。读者可以给资料生成的讲解配上多位讲述者、音乐和音效，还能选择语言。</p><p class="value">通勤时可以先听一遍，回到桌前再对照原文。遇到容易听混的人名、日期和数字，尤其值得回看。</p><div class="links"><a class="source" href="https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/" target="_blank" rel="noopener noreferrer">谷歌说明</a></div></article>
+<article id="gl"><div class="row"><span class="badge">团队协作</span><span class="by">12.17</span></div><h3>GitLab 开始检查写给 AI 助手的操作说明</h3><p>团队可以把常用步骤写成一份叫作 Skill 的说明，交给助手反复使用。GitLab 19.7 开始小范围测试，自动查找这些文件里的可疑指令。</p><p class="value">检查发生在改动已经进入项目主版本之后。如果说明要求上传文件，团队最好在接受改动前先确认会把文件传给谁。</p><div class="links"><a class="source" href="https://docs.gitlab.com/releases/19/gitlab-19-7-released/" target="_blank" rel="noopener noreferrer">GitLab 版本说明</a><a class="source" href="https://about.gitlab.com/blog/agent-skill-scanning/" target="_blank" rel="noopener noreferrer">功能介绍</a></div></article>
+<article id="mcp"><div class="row"><span class="badge">软件开发</span><span class="by">12.17</span></div><h3>GitHub 让 AI 助手先找出问题，再逐条查原因</h3><p>团队开启代码质量检查并授权后，助手可以先列出项目中发现的问题，再按编号打开其中一项，查看具体说明。</p><p class="value">以前只知道“这段代码有问题”往往还得手动去找。现在能接着问“哪一处，为什么”，这也是今天专题要讲的区别。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/" target="_blank" rel="noopener noreferrer">GitHub 更新</a></div></article>
+<article id="dot"><div class="row"><span class="badge">个人设置</span><span class="by">12.17</span></div><h3>换到手机上，Copilot 也能沿用你的工作习惯</h3><p>把个人指令和常用操作存进指定的设置仓库并完成配置后，你在网页或手机上安排编程任务时，助手都能沿用这些设置。</p><p class="value">比如，你可以约定每次都用中文概括改动。两位同事问同一个问题却收到不同格式的回复时，也可以先核对个人设置。</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/" target="_blank" rel="noopener noreferrer">GitHub 更新</a></div></article>
+</div></details></section>
+<section id="s3" aria-labelledby="h3"><div class="section-title"><span class="idx">03</span><h2 id="h3">优秀博客、帖子与文章</h2><small>3 篇精选</small></div><div class="grid trio">
+<article><span class="by">Michael Nielsen · 个人博客</span><h3>书读完就忘，怎样做一张真正有用的复习卡？</h3><p>作者用自己学习围棋程序的经历，讲怎样把一篇难懂的文章拆成小问题，再把答案连成完整的理解。</p><p class="value">读完一章，先写下“作者为什么这样做”。要是答不上来，再把这句话拆成两个更小的问题。</p><div class="links"><a class="source" href="https://augmentingcognition.com/ltm.html" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
+<article><span class="by">Andrew Healey · 个人博客</span><h3>总把字母 O 和数字 0 看混，他给自己做了一套字体</h3><p>作者有散光，写代码时容易认错字符。他模拟自己看到的模糊效果，反复调整字形，让相似的字更容易区分。</p><p class="value">选字体时，拿一段包含数字、大小写字母和标点的真实文本试读，比看一句漂亮的样例更有用。</p><div class="links"><a class="source" href="https://healeycodes.com/evolving-a-coding-font-for-astigmatism" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
+<article><span class="by">Martin Lippert、Patrick Baumgartner · Spring 博客</span><h3>点下一个按钮，后台哪段代码会运行？</h3><p>Spring 是开发网站后台的常用框架。两位作者整理了十个问法，让 AI 借助项目资料找出一个网址对应的处理代码。</p><p class="value">接手陌生项目时，把浏览器里的请求地址交给助手，请它指出文件和方法。顺着这个入口读，容易看清后面的处理步骤。</p><div class="links"><a class="source" href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener noreferrer">阅读原文</a></div></article>
+</div></section>
+<section id="s4" aria-labelledby="h4"><div class="section-title"><span class="idx">04</span><h2 id="h4">开源工具与 Skill</h2><small>6 个项目</small></div><div class="tools">
+<article id="send"><div><span class="badge">跨设备传输</span><h3>LocalSend</h3><small>Apache-2.0</small></div><div><b>手机拍了十几张白板照片，怎样一次传给电脑？</b><p>两台设备连上同一个局域网，打开 LocalSend，选择照片和接收设备即可。文件直接在设备之间传输，省去反复发给自己的步骤。</p><div class="links"><a class="source" href="https://github.com/localsend/localsend" target="_blank" rel="noopener noreferrer">项目仓库</a></div></div></article>
+<article id="rename"><div><span class="badge">办公整理</span><h3>PowerToys</h3><small>MIT</small></div><div><b>上百份文件的月份写错了，怎样一次改完？</b><p>Windows 用户可以选中这批文件，用 PowerRename 把文件名中的“11 月”替换成“12 月”。先看新旧名称对照，确认只改到了目标文件再应用。</p><div class="links"><a class="source" href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="source" href="https://learn.microsoft.com/en-us/windows/powertoys/powerrename" target="_blank" rel="noopener noreferrer">批量改名指南</a></div></div></article>
+<article id="anki"><div><span class="badge">个人学习</span><h3>Anki</h3><small>AGPL-3.0 或更高版本</small></div><div><b>上周记住的单词，过几天又忘了怎么办？</b><p>把容易忘的词做成问答卡。每次回想后按难易程度打分，Anki 会更早让你复习忘掉的词，熟悉的词可以晚些再看。</p><div class="links"><a class="source" href="https://github.com/ankitects/anki" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="source" href="https://docs.ankiweb.net/background.html" target="_blank" rel="noopener noreferrer">复习原理</a></div></div></article>
+<article id="time"><div><span class="badge">习惯回顾</span><h3>ActivityWatch</h3><small>MPL-2.0</small></div><div><b>忙了一整天，时间都花到哪儿了？</b><p>它在本机记录你使用不同应用的时长。回看一周，看看原本准备写作的时间里，有多少花在了聊天窗口。窗口开了多久，只能作为回顾的线索。</p><div class="links"><a class="source" href="https://github.com/ActivityWatch/activitywatch" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="source" href="https://activitywatch.net/" target="_blank" rel="noopener noreferrer">项目介绍</a></div></div></article>
+<article id="rg"><div><span class="badge">软件开发</span><h3>ripgrep</h3><small>MIT 或 Unlicense</small></div><div><b>网页上出现了一句报错，怎么找到是谁写的？</b><p>把报错里最独特的一段交给这个命令行搜索工具，它能搜遍项目文件并列出匹配位置。比如搜索“订单不存在”，就能从返回的文件开始查。</p><div class="links"><a class="source" href="https://github.com/BurntSushi/ripgrep" target="_blank" rel="noopener noreferrer">项目仓库</a></div></div></article>
+<article id="skill"><div><span class="badge">助手技能</span><h3>find-skills</h3><small>MIT</small></div><div><b>想让助手检查幻灯片排版，从哪里找现成的方法？</b><p>Skill 是写给 AI 助手的一套操作说明。这个工具能按任务搜索别人分享的 Skill。拿到候选后，先看作者写了哪些步骤、会读取哪些文件，再决定是否安装。</p><div class="links"><a class="source" href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="source" href="https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md" target="_blank" rel="noopener noreferrer">查看技能原文</a></div></div></article>
+</div></section>
+<section id="s5" aria-labelledby="h5"><div class="section-title"><span class="idx">05</span><h2 id="h5">今日主题探讨与思考</h2><small>一个案例 · 两个问题</small></div><div class="sheet"><article class="prose"><h3>AI 查到订单，就能替你退款吗？</h3>
+<p class="lead">假设你昨天在网上买了两件衣服，退了其中一件。今天你问客服助手“那件外套的钱退到哪儿了”，它却只回了一句“订单已完成”。你还是不知道钱有没有退回来。</p>
+<h4>同一笔订单，为什么会有两个进度？</h4>
+<p>助手查到订单后，应该接着查退款记录。只有你明确要求退款，它才可以帮你提交申请。</p>
+<p>衣服送到、确认收货，这笔订单就可能显示“已完成”。后来退回外套，商家还得验收，钱也需要时间才能退到卡上。只看订单列表，助手就算一字不差地读出了“已完成”，回答的也是另一个问题。</p>
+<p><a href="2026-12-17.html#s5">昨天的日报</a>讲过，两段程序都能通过测试，交出来的结果却不同。放到这个例子里，假如我们只检查助手有没有查订单，它就能得满分。多问一句“它从哪条记录得知钱已到账”，问题马上就暴露了。</p>
+<h4>多给它一些工具，能解决吗？</h4>
+<p>AI 能调用的工具，就像客服工作台上的按钮。一个用来找订单，一个用来看退款进度，另一个用来提交新申请。<a href="#mcp">今天 GitHub 的更新</a>也有类似的分工。助手先拿到问题清单，再按编号打开详情，才能解释具体原因。</p>
+<p>小商店只有几个按钮，把名字和用途都写清楚，助手就能直接选。到了有上百种业务的大平台，把所有说明一股脑交给它，光是“申请退款”“查询退款”“撤销退款”就很容易选错。</p>
+<p>另一种做法是先按问题找出可能用到的几个按钮。这样读起来更省事，却可能漏掉关键一步。比如顾客说“钱还没回来”，系统只会找“退款”两个字，查进度的按钮就可能根本没出现。</p>
+<h4>我会把查进度和改订单分开</h4>
+<p>用户问进度时，助手只需要查看订单和退款记录的权限。找到外套那笔退款后，让它说明这条记录更新于何时、目前由谁处理、还有什么无法确认。举个例子，“商家昨晚同意了退款。平台还没收到银行的到账回执。”这句话能让你知道接下来该等哪一步。</p>
+<p>如果助手只能看到订单列表，就应该直说“我找到了这笔订单，但看不到退款记录”，并给出人工客服入口。你明确要求发起新的退款时，系统才需要展示提交选项，并在提交前核对账户、商品和金额。</p>
+<p>我的判断是，设计这类助手，先写清每种回答需要哪条证据，再决定给它多少工具。只要团队能发现“拿发货状态回答退款问题”这样的错误，就比单独统计助手查了几次数据库更接近读者的真实体验。</p>
+<div class="links"><a class="source" href="https://www.anthropic.com/engineering/advanced-tool-use" target="_blank" rel="noopener noreferrer">工具如何按需查找</a><a class="source" href="https://modelcontextprotocol.io/specification/latest/server/tools" target="_blank" rel="noopener noreferrer">工具调用规范</a></div>
+<div class="qbox"><h4>换作你，会怎么处理？</h4><p class="note">点击问题，展开参考观点。</p>
+<details><summary>如果查到两笔相同金额的订单，助手该先做什么？</summary><p>我会让它列出两笔订单的日期和店名，等你选中一笔再查。金额相同无法区分订单，靠猜有可能把另一笔的进度当成答案。</p></details>
+<details><summary>如果你改口说“另一件也退了吧”，还要再确认一次吗？</summary><p>要看前一句指向哪笔订单、退哪些商品、退多少钱。如果你已经在列明这些信息的页面按下“确认退款”，重复追问只会添麻烦。如果对话里提过两笔订单，助手就该把关键信息列出来，请你选定后再提交。</p></details>
+</div></article></div></section>
+<section id="s6" aria-labelledby="h6"><div class="section-title"><span class="idx">06</span><h2 id="h6">今日技术知识点</h2><small>搜索 · 召回率</small></div><div class="sheet"><article class="prose"><h3>搜索找回了多少有用的结果？</h3>
+<p>假设你这个月一共退过 4 笔款。搜索“退款”时，系统找回其中 3 笔，漏掉了备注写着“退货返款”的那一笔。</p><p class="lead">应该找到 4 笔，实际找对 3 笔。3 除以 4，得到 75%。这个比例就叫召回率。</p><p>如果只看搜索结果的前 5 条，其中有这 3 笔退款，另外两条是普通消费，那么“前 5 条的召回率”仍是 75%。技术文章常把它写成 Recall@5。</p><p>那 3 除以 5 得到的 60% 呢？它回答的是另一个问题，也就是屏幕上这 5 条结果里，有多少条找对了。这个比例叫精确率。想少漏掉退款，关注前一个数。想少翻无关记录，关注后一个数。</p>
+<div class="links"><a class="source" href="https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html" target="_blank" rel="noopener noreferrer">召回率的计算方法</a></div></article></div></section>
+<section id="s7" aria-labelledby="h7"><div class="section-title"><span class="idx">07</span><h2 id="h7">值得关注的趋势</h2><small>编辑观察</small></div><div class="grid">
+<article><h3>付款页面会更清楚地标出“借款”吗？</h3><p>互联网金融协会把支付与借款能否分辨列为检查重点。对购物的人来说，最直观的变化会出现在付款前的最后一屏。</p><p class="value"><b>接着看</b>下次结账时，能否在点击前就看出钱从哪儿扣、以后要不要还？</p><div class="links"><a class="source" href="https://www.thepaper.cn/newsDetail_forward_34722388" target="_blank" rel="noopener noreferrer">整改通报</a></div></article>
+<article><h3>AI 助手会越来越像各自的使用者</h3><p>GitHub 允许个人习惯跟着用户进入云端，GitLab 则开始检查团队共享的操作说明。以后同事使用同一款助手，结果也可能因为设置不同而有差异。</p><p class="value"><b>接着看</b>当个人偏好和团队规则冲突时，产品会不会直接告诉用户它听了哪一条？</p><div class="links"><a class="source" href="https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/" target="_blank" rel="noopener noreferrer">GitHub</a><a class="source" href="https://about.gitlab.com/blog/agent-skill-scanning/" target="_blank" rel="noopener noreferrer">GitLab</a></div></article>
+</div></section>
+<section id="s8" aria-labelledby="h8"><div class="section-title"><span class="idx">08</span><h2 id="h8">社区声音</h2><small>Hacker News · 2 场讨论</small></div><div class="grid">
+<article class="think"><span class="by">Hacker News · 12.17 · 超 100 条评论</span><h3>刷视频停不下来，平台应该改哪些设计？</h3><p>TikTok 的罚款引发了一场关于用户选择的讨论。</p><p>有读者认为，好内容本来就会让人想接着看。如果监管者关心无限下滑或连续使用时长，就该把需要改变的行为说具体。</p><p>另一方反问，当产品让人很难停下来时，光凭“用户愿意看”就能证明设计无害吗？他们更看重平台能否预见并减少伤害。</p><p class="value"><b>编辑看法</b>我会看用户想停时，产品是否真的让他停得下来。比如用户自己设了 20 分钟的提醒，时间一到，视频还会不会接着播放？</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50934184" target="_blank" rel="noopener noreferrer">阅读原讨论</a></div></article>
+<article class="think"><span class="by">Hacker News · 12.17 · 超 500 条评论</span><h3>软件号称快了 100 倍，你能感觉到吗？</h3><p>OpenCode 用“最高快 100 倍”介绍桌面版的改动，开发者们开始追问它测的是哪一步。</p><p>有人去翻公开测试记录，发现其中一组 Windows 数据显示，从启动到可以输入的时间从 597 毫秒缩短到 40 毫秒，约快 15 倍。他想知道 100 倍对应哪项测试。</p><p>另一位长期用户更在意旧版占用内存的问题。对他来说，团队终于着手改善卡顿，比哪个数字能放进标题更重要。</p><p class="value"><b>编辑看法</b>这两种关心都值得保留。经常开关软件的人可以看多久能输入，整天开着大项目的人更值得看几小时后是否还流畅。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=50936753" target="_blank" rel="noopener noreferrer">阅读原讨论</a></div></article>
+</div></section></main>
+<footer><a href="../">← 日报归档</a><a rel="prev" href="2026-12-17.html">上一期 · AI 写完代码，谁来验收？</a><span>第 002 期 · 2026.12.18 北京时间 08:12 生成 · 15:41 修订</span><a href="#top">回到顶部 ↑</a></footer>
 <a id="toplink" hidden href="#top" aria-label="返回顶部">↑</a>
-<script>const one = s => document.querySelector(s)
-const buttons = document.querySelectorAll('.nav a')
-const sections = Array.from(document.querySelectorAll('section'))
-const more = one('#more')
-function reveal(){
-  const target = document.getElementById(location.hash.slice(1))
-  if(target && more && more.contains(target) && !more.open){
-    more.open = true
-    target.scrollIntoView()
-  }
-}
-function progress(){
-  const total = document.documentElement.scrollHeight-innerHeight
-  one('#bar').style.width = (total>0 ? Math.min(100,scrollY*100/total) : 0)+'%'
-  one('#toplink').hidden=scrollY<600
-  let sel=0
-  sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=110)sel=i})
-  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)sel=9
-  buttons.forEach((b,i)=>{
-    if(i===sel && !b.classList.contains('active')){
-      const strip=b.parentElement
-      strip.scrollLeft=b.offsetLeft-(strip.clientWidth-b.offsetWidth)/2
+<script>
+(() => {
+  const strip = document.querySelector('.bulletin')
+  if (strip) {
+    const items = [...strip.querySelectorAll('.reel a')]
+    const controls = strip.querySelector('.transport')
+    const toggle = strip.querySelector('[data-play]')
+    const pos = strip.querySelector('.position')
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let index = 0, timer, auto = !reduced.matches, hovering = false
+    const playing = () => auto && !hovering && !document.hidden && !strip.contains(document.activeElement)
+    function schedule() {
+      clearTimeout(timer)
+      if (items.length > 1 && playing()) timer = setTimeout(() => show(index+1), 6500)
     }
-    b.classList.toggle('active',i===sel)
-    if(i===sel)b.setAttribute('aria-current','location')
-    else b.removeAttribute('aria-current')
-  })
-}
-addEventListener('scroll',progress,{passive:true})
-addEventListener('resize',progress)
-addEventListener('hashchange',reveal)
-document.addEventListener('toggle',progress,true)
-reveal()
-progress()
-const domains = ['order','invoice','ticket',
-  ...Array.from({length:17}, (_,i) => 'other'+i)]
-const verbs = ['list','read','create','export','archive']
-const tools = domains.flatMap(d => verbs.map(v => ({
-  name: d + '_' + v, description: v + ' ' + d,
-  inputSchema: {type:'object', properties:{id:{type:'string'}}}
-})))
-// 查询与应召回的动作。每行只涉及一个业务域。
-const tests = [
-  ['order list',          ['list']],
-  ['invoice export',      ['export']],
-  ['ticket list read',    ['list','read']],
-  ['order download',      ['export']],
-  ['invoice close',       ['archive']],
-  ['ticket read archive', ['read','archive']]
-]
-const bytes = x => new TextEncoder().encode(JSON.stringify(x)).length
-function run(k, aliases) {
-  const dict = aliases ? {download:'export', close:'archive'} : {}
-  let found = 0, full = 0, sum = 0, size = 0
-  const misses = []
-  for (const [q, need] of tests) {
-    const [d,...terms] = q.split(' ').map(t => dict[t] ?? t)
-    const score = t => {
-      const [domain,v] = t.name.split('_')
-      return 2 * (d === domain) + Number(terms.includes(v))
+    function show(n, shift=true) {
+      if (!items.length) return
+      index = (n + items.length) % items.length
+      items.forEach((a,i) => {
+        a.classList.toggle('current',i===index)
+        a.classList.toggle('shift',i===index && shift)
+        a.tabIndex = i===index ? 0 : -1
+        a.setAttribute('aria-hidden',String(i!==index))
+      })
+      pos.textContent = (index+1)+' / '+items.length
+      pos.setAttribute('aria-live',auto?'off':'polite')
+      const label = auto?'暂停轮播':'开始轮播'
+      toggle.title = label
+      toggle.setAttribute('aria-label',label)
+      toggle.querySelector('path').setAttribute('d',auto?'M8 5v14M16 5v14':'M7 4l12 8-12 8Z')
+      schedule()
     }
-    const top = [...tools].sort((a,b) => score(b)-score(a)).slice(0,k)
-    const names = top.map(t => t.name)
-    const hits = need.filter(v => names.includes(d+'_'+v)).length
-    found += Number(hits > 0)
-    full += Number(hits === need.length)
-    sum += hits / need.length
-    size += bytes(top)
-    if (hits < need.length) misses.push(q)
+    strip.hidden = !items.length
+    controls.hidden = items.length < 2
+    strip.classList.add('ready')
+    show(0,false)
+    strip.querySelector('[data-prev]').onclick = () => { auto=false; show(index-1) }
+    strip.querySelector('[data-next]').onclick = () => { auto=false; show(index+1) }
+    toggle.onclick = () => {auto=!auto; show(index,false); if(auto)toggle.blur()}
+    strip.addEventListener('pointerenter',e=>{hovering=e.pointerType==='mouse'; schedule()})
+    strip.addEventListener('pointerleave',()=>{hovering=false; schedule()})
+    strip.addEventListener('focusin',schedule)
+    strip.addEventListener('focusout',()=>queueMicrotask(schedule))
+    document.addEventListener('visibilitychange',schedule)
+    reduced.addEventListener('change',e=>{if(e.matches){auto=false;show(index,false)}})
   }
-  const n = tests.length
-  return {k,aliases,found,full,recallPct:+(100*sum/n).toFixed(1),
-    avgBytes:Math.round(size/n),misses}
-}
-function refresh(){
-  const result = run(Number(one('#limit').value),one('#alias').checked)
-  one('#out').textContent='找齐 '+result.full+'/6 · 平均召回率 '+result.recallPct+'% · 平均 '+result.avgBytes.toLocaleString('en-US')+' 字节'
-  one('#fill').style.width=result.recallPct+'%'
-  one('#misses').textContent=result.misses.length?'未找齐的查询为 '+result.misses.join('、'):'六道题都已找齐所需工具。'
-}
-one('#limit').addEventListener('change',refresh)
-one('#alias').addEventListener('change',refresh)
-refresh()
-one('#copy').onclick=async function(){
-  try{
-    await navigator.clipboard.writeText(one('#jslab').textContent)
-    this.textContent='已复制'
-  }catch{
-    const range=document.createRange()
-    range.selectNodeContents(one('#jslab'))
-    const sel=getSelection()
-    sel.removeAllRanges()
-    sel.addRange(range)
-    this.textContent='已选中，请复制'
+  const nav = document.querySelector('.nav')
+  const buttons = [...nav.querySelectorAll('a')]
+  const sections = buttons.map(b=>document.getElementById(b.hash.slice(1)))
+  const back = document.getElementById('toplink')
+  const bar = document.getElementById('bar')
+  function update() {
+    const max = document.documentElement.scrollHeight - innerHeight
+    bar.style.width = (max>0?Math.max(0,Math.min(100,scrollY*100/max)):0)+'%'
+    back.hidden = scrollY<600
+    let active = 0
+    sections.forEach((section,i)=>{ if(section && section.getBoundingClientRect().top <= 105) active=i })
+    if(scrollY >= max - 3) active = sections.length-1
+    buttons.forEach((b,i)=>{
+      if(i===active && !b.classList.contains('active')) nav.scrollLeft=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2
+      b.classList.toggle('active',i===active)
+      if(i===active)b.setAttribute('aria-current','location')
+      else b.removeAttribute('aria-current')
+    })
   }
-  setTimeout(()=>this.textContent='复制代码',2500)
-}
-let printClosed=[]
-addEventListener('beforeprint',()=>{
-  printClosed=Array.from(document.querySelectorAll('details:not([open])'))
-  printClosed.forEach(d=>d.open=true)
-})
-addEventListener('afterprint',()=>printClosed.forEach(d=>d.open=false))
+  function reveal(){
+    const link=document.getElementById(location.hash.slice(1))
+    const group=link?.closest('details:not([open])')
+    if(group){group.open=true;link.scrollIntoView()}
+  }
+  addEventListener('scroll',update,{passive:true})
+  addEventListener('resize',update)
+  addEventListener('hashchange',reveal)
+  document.addEventListener('toggle',update,true)
+  reveal()
+  update()
+  let forPrint=[]
+  addEventListener('beforeprint',()=>{forPrint=[...document.querySelectorAll('details:not([open])')];forPrint.forEach(d=>d.open=true)})
+  addEventListener('afterprint',()=>forPrint.forEach(d=>d.open=false))
+})()
 </script>
 </body>
 </html>
