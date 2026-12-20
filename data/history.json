@@ -1,5 +1,159 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "AI 与技术日报 · 会聊天的玩具，能单独陪孩子吗？",
+    "models": [
+      {
+        "title": "OpenRouter 上线 INTELLECT-4 免费版，开发者可试用它拆分长任务、跨文件改代码的能力。",
+        "url": "https://openrouter.ai/prime-intellect/intellect-4%3Afree"
+      },
+      {
+        "title": "Tazo Labs 发布 tazo-decision-v1，能判断来电者是在停顿还是已说完，供语音客服决定何时接话。",
+        "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio"
+      },
+      {
+        "title": "豆包 Seed 2.2 Turbo 新增音频输入，能配合文档分析录音，适合整理会议信息。",
+        "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement"
+      },
+      {
+        "title": "豆包 Seed3D 3.0 能把立体物件自动拆成零件，方便游戏和工业设计人员逐件修改。",
+        "url": "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh"
+      },
+      {
+        "title": "Fireworks 上线 MiniMax M4，支持读图。标准档每百万词元（文本计量单位）未缓存输入 0.80 美元，输出 3.10 美元。",
+        "url": "https://fireworks.ai/blog/minimax-m4-fireworks"
+      }
+    ],
+    "news": [
+      {
+        "title": "江淮召回 25,321 辆尊界汽车，免费更换制动踏板总成",
+        "url": "https://www.samr.gov.cn/zw/zh/art/2026/art_c149d770cdfe410d8734b52ec7fcb5b3.html"
+      },
+      {
+        "title": "雨雪影响铁路，南昌局启动二级应急处置",
+        "url": "https://www.chinanews.com/sh/2026/12-19/10751756.shtml"
+      },
+      {
+        "title": "OpenAI 把语音操作电脑的功能带到 Windows",
+        "url": "https://openai.com/index/meet-skydive/"
+      },
+      {
+        "title": "Anthropic 公开编程语言 Rattle，让开发者验证代码是否遵守规则",
+        "url": "https://github.com/anthropics/rattle"
+      },
+      {
+        "title": "中国公布六项支持世界人工智能合作组织的举措",
+        "url": "https://www.mfa.gov.cn/web/wjdt_674879/wjbxw_674885/202612/t20261219_12082983.shtml"
+      },
+      {
+        "title": "中国数联发布“物流有数”，推进一个单号查铁路和水运",
+        "url": "https://www.news.cn/20261219/a7b0b901d50a4fcfbb06e1bdb545cc6f/c.html"
+      },
+      {
+        "title": "中国延长对美、韩、欧盟进口三元乙丙橡胶的反倾销措施",
+        "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_b5970796634446bfae47dabca3c466dd.html"
+      },
+      {
+        "title": "Linux Mint 27 新增设置，能在电量过低时把工作状态存进硬盘",
+        "url": "https://blog.linuxmint.com/?p=5131"
+      },
+      {
+        "title": "工信部等九部门提出到 2028 年制定至少 100 项人形机器人关键标准",
+        "url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_07ac797da30e4e739883264e1f5e65be.html"
+      },
+      {
+        "title": "工行、农行拟接替子公司向中国互联网投资基金出资",
+        "url": "https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2026/121801.pdf#page=1"
+      },
+      {
+        "title": "文远知行首批量产右舵无人出租车将面向新加坡和香港",
+        "url": "https://weride.ai/zh/posts/gu804e44digesh5v2w08m2io"
+      },
+      {
+        "title": "GitHub 让自动化任务用临时身份证明访问应用",
+        "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+      },
+      {
+        "title": "美国航天局资助 11 项太空探索构想，包括在太空撑起遮光板",
+        "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/"
+      }
+    ],
+    "articles": [
+      {
+        "title": "盲人程序员怎样听出一段代码的层次？",
+        "url": "https://quin.fyi/posts/what-code-looks-like.html"
+      },
+      {
+        "title": "新功能只给 1% 的人用，明天该给谁用？",
+        "url": "https://martinfowler.com/articles/feature-toggles.html"
+      },
+      {
+        "title": "芯片里的晶体管成倍增加，图上为什么像一条直线？",
+        "url": "https://ourworldindata.org/moores-law"
+      }
+    ],
+    "tools": [
+      {
+        "title": "OpenRefine",
+        "url": "https://github.com/OpenRefine/OpenRefine",
+        "project": "OpenRefine"
+      },
+      {
+        "title": "KOReader",
+        "url": "https://github.com/koreader/koreader",
+        "project": "KOReader"
+      },
+      {
+        "title": "Stretchly",
+        "url": "https://github.com/hovancik/stretchly",
+        "project": "Stretchly"
+      },
+      {
+        "title": "Bruno",
+        "url": "https://github.com/usebruno/bruno",
+        "project": "Bruno"
+      },
+      {
+        "title": "Obsidian Skills",
+        "url": "https://github.com/obsidianmd/obsidian-skills",
+        "project": "Obsidian Skills"
+      }
+    ],
+    "topic": "会聊天的玩具，能单独陪孩子吗？",
+    "knowledge": "两类工单的达标率都提高了，总达标率怎么反而降了？",
+    "trends": [
+      {
+        "title": "不想看 AI 摘要，搜索服务会提供独立开关吗？",
+        "sources": [
+          "https://duckduckgo.com/duckduckgo-help-pages/ai-features/about-noaiduckduckgocom",
+          "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+          "https://www.eff.org/pages/just-links"
+        ]
+      },
+      {
+        "title": "软件发布能少保管几把长期钥匙？",
+        "sources": [
+          "https://docs.pypi.org/trusted-publishers/",
+          "https://docs.npmjs.com/trusted-publishers/"
+        ]
+      }
+    ],
+    "questions": [
+      "孩子想让玩具听自己的秘密，家长应该能回放每句话吗？",
+      "一款玩具讲故事很有趣，却常听不出孩子难过，你还会留下它吗？"
+    ],
+    "community": [
+      {
+        "title": "笔记本一直插电，还要专门装软件限制充电吗？",
+        "url": "https://www.v2ex.com/t/1265912"
+      },
+      {
+        "title": "有了地图和百科，城市还需要居民合写的网站吗？",
+        "url": "https://news.ycombinator.com/item?id=50955613"
+      }
+    ]
+  },
+  {
     "date": "2026-12-19",
     "title": "AI 与技术日报 · 手机快满了，照片往哪儿放？",
     "models": [
