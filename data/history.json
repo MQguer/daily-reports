@@ -155,102 +155,102 @@
   },
   {
     "date": "2026-12-19",
-    "title": "AI 与技术日报 · 手机快满了，照片往哪儿放？",
+    "title": "AI 与技术日报 · AI 省下的时间，去哪儿了？",
     "models": [
       {
-        "title": "OpenAI 推出 GPT-Live-1.2，ChatGPT Plus 等用户可让助手边看手机画面边讲解安装步骤。",
+        "title": "OpenAI 推出 GPT-Live-1.2。ChatGPT Plus 等用户可在手机上共享画面，边操作边用语音提问。",
         "url": "https://openai.com/index/introducing-gpt-live-1-2/"
       },
       {
-        "title": "阿里云百炼调整部分 DeepSeek 模型的计费时段，周末全天按闲时价，适合批量处理文档。",
+        "title": "阿里云百炼扩大部分 DeepSeek 模型的优惠时段，周末全天按闲时价结算，适合处理不赶时间的文档。",
         "url": "https://www.aliyun.com/notice/118983"
       },
       {
-        "title": "Google 推出 Gemini Helium，面向需要快速回复的任务，可在 Gemini 应用中试用。",
+        "title": "Google 发布 Gemini Helium，适合批量整理资料。每百万词元（计价单位）输入 1.5 美元、输出 7.5 美元。",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
       },
       {
-        "title": "Meta 开放下载 Muse Glimmer 1.5，配置合适的电脑可以离线看图、辅助写程序。",
+        "title": "Meta 开放下载 Muse Glimmer 1.5，提供两种压缩版本，配备合适显卡的电脑可在本地处理图片和代码。",
         "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
       },
       {
-        "title": "GitHub Copilot 停用 Kimi K3 和 MAI-Code-1.1-Flash，写代码的用户可按公告换用后续版本。",
+        "title": "GitHub Copilot 停用 Kimi K3 和 MAI-Code-1.1-Flash，官方列出了各自的替代选项。",
         "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
       },
       {
-        "title": "豆包 Seedance 2.6 可用文字生成或续拍视频，单次生成时长上限从 15 秒提高到 30 秒。",
+        "title": "豆包发布 Seedance 2.6，支持编辑和续拍已有视频，单次生成最长 30 秒。",
         "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/seedance-2-5-and-2-6"
       }
     ],
     "news": [
       {
-        "title": "研考今天开考，教育部提醒考生别戴智能眼镜进场",
+        "title": "飞到 5 公里再落回地面，火箭怎么刹车？",
+        "url": "https://app.xinhuanet.com/news/article.html?articleId=20261218bb9159295b234fc7a6bcd0a1c4f18e12"
+      },
+      {
+        "title": "研考进行中，智能眼镜和手表也在禁带之列",
         "url": "https://hudong.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202612/t20261218_1462881.html"
       },
       {
-        "title": "Immich 为自家电脑上的相册增加云备份",
-        "url": "https://github.com/immich-app/immich/releases/tag/v4.0.0"
-      },
-      {
-        "title": "国家医保局公布无痛分娩医保结算数据",
-        "url": "https://www.nhsa.gov.cn/art/2026/12/18/art_14_23691.html"
-      },
-      {
-        "title": "德国联邦议院通过网络地址留存法案",
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328"
-      },
-      {
-        "title": "市场监管总局公布电子秤检查结果",
-        "url": "https://www.samr.gov.cn/xw/sj/art/2026/art_c28563eb1c294cfdb540dc2145044ea2.html"
-      },
-      {
-        "title": "昌九高铁开出首趟检测列车",
-        "url": "https://news.cctv.com/2026/12/18/ARTIumDHel9aYVSjLBzsYM2T261218.shtml"
-      },
-      {
-        "title": "国家邮政局公布前 11 个月快递量",
-        "url": "https://www.spb.gov.cn/gjyzj/c100015/c100016/202612/095d7e31403e487795172e7ba3891543.shtml"
-      },
-      {
-        "title": "上海青浦公布下周线上招聘安排",
-        "url": "https://www.shqp.gov.cn/shqp/ggfw/bmts/20261218/1409757.html"
-      },
-      {
-        "title": "Anthropic 测试让 Claude 直接接收报表工具发来的图片",
-        "url": "https://platform.claude.com/docs/en/release-notes/overview"
-      },
-      {
-        "title": "GitHub 修正编程助手报表，改一次文件只记一次",
+        "title": "GitHub 修正报表，AI 改一次代码曾被记成两次",
         "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
       },
       {
-        "title": "OpenAI 推出能参考旧资料的营销插件",
+        "title": "风机供电、海水降温，浮动机房准备去挪威试运行",
+        "url": "https://apnews.com/article/890be6683b01f580bd3e483c4ff93b82"
+      },
+      {
+        "title": "银行和保险机构要为老年人、残障人士提供更方便的投诉服务",
+        "url": "https://app.xinhuanet.com/news/article.html?articleId=202612185947b755314e4cfaaf3061fbf7954d0f"
+      },
+      {
+        "title": "在小块坡地上，拖拉机怎样原地掉头？",
+        "url": "https://www.xinhuanet.com/fortune/20261219/b870190d5da5461da2c110e227bedb85/c.html"
+      },
+      {
+        "title": "家里搭的 Immich 相册，开始公测异地备份",
+        "url": "https://immich.app/blog/v4.0.0-release"
+      },
+      {
+        "title": "前 11 个月快递多了 3.5%，同城件却少了 7.8%",
+        "url": "https://www.spb.gov.cn/gjyzj/c100015/c100016/202612/095d7e31403e487795172e7ba3891543.shtml"
+      },
+      {
+        "title": "Claude 现在可以直接收到外部工具传回的图表",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview"
+      },
+      {
+        "title": "气体进入小孔时，研究人员看清了分子筛怎么变形",
+        "url": "https://www.dicp.cas.cn/xwdt/kyjz/202612/t20261216_8325869.html"
+      },
+      {
+        "title": "ChatGPT 的营销插件能翻阅往年的活动资料",
         "url": "https://openai.com/index/market-beyond-your-means/"
       },
       {
-        "title": "亚马逊云让团队按等待时间挑选设备",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/"
+        "title": "市场监管部门核查电子秤，每千台约有 7 台不合格",
+        "url": "https://www.samr.gov.cn/xw/sj/art/2026/art_c28563eb1c294cfdb540dc2145044ea2.html"
       }
     ],
     "articles": [
       {
-        "title": "照片存了三份，为什么还怕电脑坏掉？",
-        "url": "https://www.backblaze.com/blog/the-3-2-1-backup-strategy/"
+        "title": "姓名一栏，为什么总有人填不进去？",
+        "url": "https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/"
       },
       {
-        "title": "他到深圳做空气监测仪，为什么迟迟没订外壳？",
-        "url": "https://livingmechanisms.com/blog/piaf-in-shenzhen/"
-      },
-      {
-        "title": "AI 答对了，评分程序为什么仍判错？",
+        "title": "答案明明对了，AI 怎么还会丢分？",
         "url": "https://hamel.dev/blog/posts/benchmarks/"
+      },
+      {
+        "title": "半小时的会议，怎么占掉了整个下午？",
+        "url": "https://www.paulgraham.com/makersschedule.html"
       }
     ],
     "tools": [
       {
-        "title": "Paperless-ngx",
-        "url": "https://github.com/paperless-ngx/paperless-ngx",
-        "project": "Paperless-ngx"
+        "title": "PDF Arranger",
+        "url": "https://github.com/pdfarranger/pdfarranger",
+        "project": "PDF Arranger"
       },
       {
         "title": "Zotero",
@@ -273,42 +273,41 @@
         "project": "whisper.cpp"
       },
       {
-        "title": "Vercel Agent Skills",
-        "url": "https://github.com/vercel-labs/agent-skills",
-        "project": "Vercel Agent Skills"
+        "title": "Superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "project": "Superpowers"
       }
     ],
-    "topic": "手机快满了，照片往哪儿放？",
-    "knowledge": "文件改了名，怎么确认它还是那段原片？",
+    "topic": "AI 省下的时间，去哪儿了？",
+    "knowledge": "二维码蹭掉一小块，手机为什么还能扫出来？",
     "trends": [
       {
-        "title": "相册服务把备份放到家用硬盘之外",
+        "title": "买手机时，“好不好修”开始有据可查",
         "sources": [
-          "https://support.apple.com/zh-cn/108782",
-          "https://immich.app/blog/v4.0.0-release",
-          "https://docs.immich.app/administration/backup-and-restore/"
+          "https://energy-efficient-products.ec.europa.eu/news/repairability-information-eprel-which-information-can-you-find-2026-12-01_en",
+          "https://www.apple.com/in/newsroom/2026/12/apple-launches-new-repair-options-in-india/"
         ]
       },
       {
-        "title": "办公助手能读的材料，从一句提问扩展到整套旧资料",
+        "title": "翻译和字幕，越来越多步骤能留在自己电脑上",
         "sources": [
-          "https://openai.com/index/market-beyond-your-means/",
-          "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
+          "https://support.mozilla.org/en-US/kb/website-translation",
+          "https://support.microsoft.com/en-us/accessibility/windows/use-live-captions-to-better-understand-audio"
         ]
       }
     ],
     "questions": [
-      "合影马上要拍，手机只够再录几秒，你会先清掉什么？",
-      "家人想随时看演出，又不希望视频被转发，你会把哪一份交给谁？"
+      "如果复核同事每天只在下午三点有空，你会请他随时响应吗？",
+      "第一版快了，交付没变，团队还该续订这款工具吗？"
     ],
     "community": [
       {
-        "title": "数据库厂商收起新版源代码，用户会更安全吗？",
-        "url": "https://news.ycombinator.com/item?id=50957123"
+        "title": "已经有一份录用通知，还要等更想去的公司吗？",
+        "url": "https://www.v2ex.com/t/1265894"
       },
       {
-        "title": "给论文写评语，审稿人该不该署名？",
-        "url": "https://news.ycombinator.com/item?id=50953837"
+        "title": "写开源软件，能不能依赖收费的云端助手？",
+        "url": "https://www.reddit.com/r/foss/comments/1yo3fbx/why_does_it_seem_like_the_foss_community_at_large/"
       }
     ]
   },
