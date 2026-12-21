@@ -1,5 +1,146 @@
 [
   {
+    "date": "2026-12-21",
+    "title": "AI 与技术日报 · 随时能问 AI，还得记住什么？",
+    "models": [
+      {
+        "title": "英伟达开放 Nemotron-Labs Cascade-3 下载，重点训练了连续操作开发工具的能力，适合尝试改代码、做网页。",
+        "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+      },
+      {
+        "title": "跟进 19 日报道，Gemini Helium 已接入 GitHub Copilot，可分步改代码。仅限按量计费的付费方案。",
+        "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+      },
+      {
+        "title": "Anthropic 预告下一版 Claude Opus 将限制大模型初始训练相关研究。官方应用会把受限任务转给旧版处理。",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      }
+    ],
+    "news": [
+      {
+        "title": "印度提议为未成年人默认关闭自动播放",
+        "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2351929&lang=2&reg=48"
+      },
+      {
+        "title": "DeepSeek 改了 3FS 存数据的方式，减少整份复制",
+        "url": "https://github.com/deepseek-ai/3fs"
+      },
+      {
+        "title": "韩文秀提出优化以旧换新政策，支持智能终端消费",
+        "url": "https://imgs.news.cn/fortune/20261220/4aa231cc71bf49efa6b159a55b090ab7/c.html"
+      },
+      {
+        "title": "北京人形机器人团队让机器人上岗，装轴承、插接头",
+        "url": "https://huacheng.gz-cmc.com/pages/2026/12/19/370de39f44f5471a84917c44a72a4d07.html"
+      },
+      {
+        "title": "LG 把 16 英寸 gram Pro 笔记本减到 990 克",
+        "url": "https://www.etnews.com/20261220000028"
+      },
+      {
+        "title": "蔚来发布新款 ET5T，租电与买断的起价差 10.8 万元",
+        "url": "https://www.nio.com/news/20261220001"
+      },
+      {
+        "title": "最高法公布案例，交友软件只放一个青少年模式入口仍被判整改",
+        "url": "https://www.court.gov.cn/zixun/xiangqing/520621.html"
+      },
+      {
+        "title": "神舟二十四号航天员在太空测试触觉和手上力道",
+        "url": "https://xinwen.bjd.com.cn/content/s6b2751a7e4b0e42f8f045eca.html"
+      },
+      {
+        "title": "OpenAI 让插件作者看见用户装好后卡在哪一步",
+        "url": "https://community.openai.com/t/plugin-analytics-for-chatgpt-and-codex-updates-to-plugin-extensions-publishing-and-review/1439375"
+      },
+      {
+        "title": "东航开通上海浦东至澳门的 C919 定期航线，首班可上网",
+        "url": "https://www.news.cn/20261219/098dd143f2014edc89812a90e7d6aea5/c.html"
+      },
+      {
+        "title": "法国敲定巴黎戴高乐机场附加税，非中转旅客每人次 1.07 欧元",
+        "url": "https://www.news.cn/20261220/b02ecc4d40eb461586a7bff111ed1b54/c.html"
+      },
+      {
+        "title": "两代「雪豹」车一起驶向南极内陆，接受冰盖考验",
+        "url": "https://www.news.cn/20261219/18a716e33e9d46fd9a76f710119d5c20/c.html"
+      }
+    ],
+    "articles": [
+      {
+        "title": "一份空名单，为什么让数千台服务器下了线？",
+        "url": "https://sre.google/workbook/postmortem-culture/"
+      },
+      {
+        "title": "太空照片里的亮点，哪些是相机自己留下的？",
+        "url": "https://petapixel.com/2026/12/15/this-is-what-cosmic-ray-damage-does-to-cameras-in-space/"
+      },
+      {
+        "title": "把数据库查询改了，编辑器能提醒哪些代码也要改吗？",
+        "url": "https://colinhacks.com/essays/typescript-content-mappers"
+      }
+    ],
+    "tools": [
+      {
+        "title": "Excalidraw",
+        "url": "https://github.com/excalidraw/excalidraw",
+        "project": "Excalidraw"
+      },
+      {
+        "title": "CopyQ",
+        "url": "https://github.com/hluk/CopyQ",
+        "project": "CopyQ"
+      },
+      {
+        "title": "Stellarium",
+        "url": "https://github.com/Stellarium/stellarium",
+        "project": "Stellarium"
+      },
+      {
+        "title": "Ollama",
+        "url": "https://github.com/ollama/ollama",
+        "project": "Ollama"
+      },
+      {
+        "title": "Web Design Guidelines",
+        "url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md?plain=1",
+        "project": "Web Design Guidelines"
+      }
+    ],
+    "topic": "随时能问 AI，还得记住什么？",
+    "knowledge": "同一个网址，怎么有人进了新站，有人还在旧站？",
+    "trends": [
+      {
+        "title": "机上上网，越来越像一项会员权益",
+        "sources": [
+          "https://news.aa.com/news/news-details/2026/American-Airlines-launches-FREE-high-speed-Wi-Fi-sponsored-by-ATT-available-on-more-aircraft-than-any-other-carrier-in-the-world/default.aspx",
+          "https://newsroom.lufthansagroup.com/en/lufthansa-group-wi-fi-powered-by-starlink-takes-off-on-long-haul-flights/"
+        ]
+      },
+      {
+        "title": "改造老系统，新部件先换一种写法",
+        "sources": [
+          "https://source.android.com/docs/security/test/memory-safety",
+          "https://techcommunity.microsoft.com/blog/SurfaceITPro/safer-drivers-stronger-devices/4431411"
+        ]
+      }
+    ],
+    "questions": [
+      "早会只剩两分钟，你会先查销量的计算过程，还是先找缺货记录？",
+      "新人把这份周报改对了，怎样判断他下次还会发现问题？"
+    ],
+    "community": [
+      {
+        "title": "查资料时，网页摊成一张大图更好找吗？",
+        "url": "https://news.ycombinator.com/item?id=50975131"
+      },
+      {
+        "title": "AI 接手打字后，还值得学 Vim 快捷键吗？",
+        "url": "https://www.v2ex.com/t/1266006"
+      }
+    ]
+  },
+  {
     "date": "2026-12-20",
     "title": "AI 与技术日报 · 会聊天的玩具，能单独陪孩子吗？",
     "models": [
