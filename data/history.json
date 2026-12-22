@@ -1,5 +1,159 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "AI 与技术日报 · 厂商停服后，家里的灯还亮吗？",
+    "models": [
+      {
+        "title": "紫东太初开源 ZDTaichu5.1-4B，机器人团队可用它拆解多步任务，抓取失败后根据画面重新规划。",
+        "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B"
+      },
+      {
+        "title": "跟进上期预告，Claude Opus 5.6 和 Sonnet 5.6 已发布。前者加强图表分析，后者成为免费版默认选项，价格沿用各自上一代。",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+        "title": "GitHub Copilot 邀请部分客户试用 GPT-Ada，可让多个助手一起追查大型代码库里难复现的故障。",
+        "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+      },
+      {
+        "title": "日本 Third Intelligence 开放 edama-petit-0.1 研究预览，供评估日语和英语推理，尚未验证能否用于正式业务。",
+        "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b"
+      },
+      {
+        "title": "OpenAI 开放 GPT-6.2 Cyber，用于安全团队复核软件修补效果。仅限已开通 Daybreak Red 且另获批准的机构。",
+        "url": "https://developers.openai.com/api/docs/models/gpt-6.2-cyber"
+      }
+    ],
+    "news": [
+      {
+        "title": "美团推出新版「小美」，用户可以给代购设预算",
+        "url": "https://www.mpaypass.com.cn/news/202612/21164203.html"
+      },
+      {
+        "title": "美国国会两院通过扩大芯片出口管制的法案",
+        "url": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
+      },
+      {
+        "title": "星舰第 16 次试飞入轨，发射塔已接住助推器",
+        "url": "https://apnews.com/article/74ddebe477905fd61b3e78effe7e0a41"
+      },
+      {
+        "title": "苹果修复开启「私密转送」后仍可能暴露网络地址的问题",
+        "url": "https://support.apple.com/en-us/150281"
+      },
+      {
+        "title": "谷歌把 Antigravity 编程助手带到安卓和苹果手机",
+        "url": "https://antigravity.google/blog/antigravity-mobile/"
+      },
+      {
+        "title": "上海把巡游出租车和网约车纳入同一套条例",
+        "url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261221_4230210.html"
+      },
+      {
+        "title": "葡萄牙国有银行 CGD 一度暂停网银，后逐步恢复服务",
+        "url": "https://www.reuters.com/world/portugals-caixa-geral-de-depositos-targeted-by-cyberattack-2026-12-21/"
+      },
+      {
+        "title": "拼多多计划让符合条件的老年用户优先接通人工客服",
+        "url": "https://www.bjnews.com.cn/detail/1797849053168259.html"
+      },
+      {
+        "title": "GitHub 将默认把问题讨论里的重要进展摆在前面",
+        "url": "https://blog.github.com/changelog/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status/"
+      },
+      {
+        "title": "中国高校科技成果交易平台改版，企业可以按学校找技术",
+        "url": "https://www.chinanews.com.cn/cj/2026/12-21/10752576.shtml"
+      },
+      {
+        "title": "市场监管总局公布一批新标准，涉及家电噪声和清洁机器人",
+        "url": "https://www.samr.gov.cn/xw/sj/art/2026/art_5e6c31a49d15457b91d74f1258f230d5.html"
+      },
+      {
+        "title": "美国航天局公开「奥德赛」号最后一批火星影像",
+        "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/"
+      }
+    ],
+    "articles": [
+      {
+        "title": "今天白昼最短，怎么傍晚反倒亮得久一点了？",
+        "url": "https://www.news.cn/20261221/0e584e043a5a4d208b2f3c5d1fea43f2/c.html"
+      },
+      {
+        "title": "网站只说「周四没空」，AI 怎么知道明天要不要再问？",
+        "url": "https://developers.openai.com/blog/webmcp-with-dots"
+      },
+      {
+        "title": "手里明明有芯片和说明书，为什么还是对不上号？",
+        "url": "https://www.os2museum.com/wp/learn-something-old-every-day-part-xxii-old-intel-datasheets-are-a-mess/"
+      }
+    ],
+    "tools": [
+      {
+        "title": "MuseScore Studio",
+        "url": "https://github.com/musescore/MuseScore",
+        "project": "MuseScore Studio"
+      },
+      {
+        "title": "presenterm",
+        "url": "https://github.com/mfontanini/presenterm",
+        "project": "presenterm"
+      },
+      {
+        "title": "Actual Budget",
+        "url": "https://github.com/actualbudget/actual",
+        "project": "Actual Budget"
+      },
+      {
+        "title": "Lazygit",
+        "url": "https://github.com/jesseduffield/lazygit",
+        "project": "Lazygit"
+      },
+      {
+        "title": "Docling",
+        "url": "https://github.com/docling-project/docling",
+        "project": "Docling"
+      },
+      {
+        "title": "Technical Job Search",
+        "url": "https://github.com/github/awesome-copilot/blob/main/skills/technical-job-search/SKILL.md",
+        "project": "Technical Job Search"
+      }
+    ],
+    "topic": "厂商停服后，家里的灯还亮吗？",
+    "knowledge": "两个人同时选中 8 排 6 座，系统怎样只卖一张票？",
+    "trends": [
+      {
+        "title": "手机开始接手编程中途的决定",
+        "sources": [
+          "https://openai.com/index/work-with-codex-from-anywhere/",
+          "https://code.claude.com/docs/en/remote-control"
+        ]
+      },
+      {
+        "title": "视频多了配音版本，谁来把关每一种语言？",
+        "sources": [
+          "https://support.google.com/youtube/answer/15569972?hl=en",
+          "https://about.fb.com/news/2025/10/discover-reels-around-world-meta-ai-translation/"
+        ]
+      }
+    ],
+    "questions": [
+      "只能保留一项智能功能，你会留下每天自动开灯，还是让家人从外地控制？",
+      "店员演示了断网后照常开灯，你还想让他证明什么？"
+    ],
+    "community": [
+      {
+        "title": "把 AI 写代码的全过程公开，值得吗？",
+        "url": "https://news.ycombinator.com/item?id=50997088"
+      },
+      {
+        "title": "安装包只有 3.33 MB，编辑器就算轻巧吗？",
+        "url": "https://www.v2ex.com/t/1266141"
+      }
+    ]
+  },
+  {
     "date": "2026-12-21",
     "title": "AI 与技术日报 · 随时能问 AI，还得记住什么？",
     "models": [
