@@ -1,156 +1,158 @@
 [
   {
     "date": "2026-12-23",
-    "title": "AI 与技术日报 · AI 调红绿灯，谁能少等一会儿？",
+    "title": "AI 与技术日报 · 装一个 Skill，该给多少权限？",
     "models": [
       {
-        "title": "月之暗面推出 Kimi K3.2 Flash，可分析图片和视频。开发接口将开放，每百万词元（切分后的小段）输入 0.30 美元、输出 1.20 美元。",
+        "title": "月之暗面发布 Kimi K3.2 Flash，能看图片和视频。每百万词元（计费单位）常规输入 0.30 美元、输出 1.20 美元。",
         "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
       },
       {
-        "title": "阿里云百炼北京区上线 HappyOyster 1.5 Adventure，能用文字实时改变互动场景，单次体验上限从 2 分钟增至 10 分钟。",
+        "title": "Zyphra 发布 ZONOS3-Small，兼顾语音识别、合成和理解，开发者可用它试做能听也能说的助手。",
+        "url": "https://www.zyphra.com/our-work/zonos3-small"
+      },
+      {
+        "title": "阿里云百炼上线 HappyOyster 1.5 Adventure，可用文字改变场景和角色动作，单次体验从最长 2 分钟增至 10 分钟。",
         "url": "https://help.aliyun.com/zh/model-studio/newly-released-models"
       },
       {
-        "title": "英伟达发布可在电脑上运行的 Dory 2.0 4B 文件，供开发者用 llama.cpp 调整重复计算次数，比较英文推理效果与耗时。",
+        "title": "英伟达提供 Dory 2.0 4B 的 GGUF 版，使用 llama.cpp 的开发者可以直接在本地试跑。",
         "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
       },
       {
-        "title": "OpenRouter 上线字节跳动 Seedance 2.6 Flash，可指定首尾画面，生成 4 至 30 秒短片。适合试剪，也支持续拍。",
+        "title": "OpenRouter 上线 Seedance 2.6 Flash，支持生成 4 至 30 秒的视频，适合先试剪一段再决定用哪个镜头。",
         "url": "https://openrouter.ai/bytedance/seedance-2.6-flash"
       },
       {
-        "title": "OpenRouter 上线 Chatterbox Turbo，英文旁白可标注笑声和咳嗽声。平台目前提供一种声音，每百万字符 1 美元。",
+        "title": "OpenRouter 上线 Chatterbox Turbo，适合生成英文旁白，每百万字符 1 美元。",
         "url": "https://openrouter.ai/resembleai/chatterbox-turbo"
       }
     ],
     "news": [
       {
-        "title": "SpaceX 又接住了飞船，星舰首次实现两级回收",
-        "url": "https://www.reuters.com/business/media-telecom/spacex-aims-cap-starship-flight-with-unprecedented-rocket-recovery-2026-12-22/"
+        "title": "热门榜冒出同名 Skill，Vercel 移除一批来源",
+        "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh"
       },
       {
-        "title": "小鹏在广州开放自动驾驶出租车，公众可选站点叫车",
-        "url": "https://www.xiaopeng.com/news/company_news/5633.html"
+        "title": "MiniMax 与四家芯片设计软件公司合作，让 AI 的设计交给专业工具验算",
+        "url": "https://www.minimax.io/blog/eda-chip-design"
       },
       {
-        "title": "网信部门通报短视频虚假人设案例，涉及 AI 编造身世带货",
-        "url": "https://www.cac.gov.cn/2026-12/22/c_1799610864709197.htm"
+        "title": "京东宣布向追觅注资后，供货商还会按原条件发货吗？",
+        "url": "https://www.ithome.com/1/046/147.htm"
       },
       {
-        "title": "京东宣布将向追觅科技注资，追觅回应将优先恢复生产",
-        "url": "https://www.stcn.com/article/detail/4391640.html"
-      },
-      {
-        "title": "国务院调查组公布浏阳烟花厂爆炸事故调查结果",
-        "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202612/W020261222569374817903.pdf"
-      },
-      {
-        "title": "Mistral 组建科研团队，让物理学家参与开发模拟工具",
-        "url": "https://mistral.ai/news/mistral-discovery/"
-      },
-      {
-        "title": "Git 发布 2.98，大仓库收到小改动时可少做重复检查",
+        "title": "Git 2.98 改了同步后的收尾工作，大仓库尤其受益",
         "url": "https://github.com/git/git/blob/master/Documentation/RelNotes/2.98.0.adoc"
       },
       {
-        "title": "Aurora Silicon 开放公测，让更多 Mac 能直接运行 Linux",
+        "title": "ChatGPT 的桌面助手可跟进会议，散会后整理待办",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      },
+      {
+        "title": "小鹏在广州开放自动驾驶出租车，普通乘客可以下单了",
+        "url": "https://www.xiaopeng.com/news/company_news/5633.html"
+      },
+      {
+        "title": "OpenRouter 更新批处理接口，大任务能分批取回结果",
+        "url": "https://openrouter.ai/blog/announcements/batch-api-update/"
+      },
+      {
+        "title": "Aurora Silicon 公测，让更多苹果芯片 Mac 能安装 Linux",
         "url": "https://aurorasilicon.org/"
       },
       {
-        "title": "八部门公布方案，支持民营企业主动发起重大项目",
-        "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202612/t20261221_1410729.html"
+        "title": "Mistral 让物理学家和工程师一起做科研工具",
+        "url": "https://mistral.ai/news/mistral-discovery/"
       },
       {
         "title": "GitHub 扩大公开泄露提醒，旧记录也可能触发新告警",
         "url": "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/"
       },
       {
-        "title": "四部门公布跨境电商走私案例，订单对得上也可能是假的",
-        "url": "https://www.court.gov.cn/zixun/xiangqing/520881.html"
+        "title": "AWS 允许多人共同批准管理账号的主邮箱变更",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/"
       },
       {
-        "title": "雷丁大学研究发现，英国城市交通相关二氧化氮污染十年约减半",
-        "url": "https://www.reading.ac.uk/news/2026/Research-News/Traffic-NO2-pollution-has-halved-in-UK-in-a-decade"
+        "title": "Waymo 公布年度运营数据，商业服务从 5 座城市扩到 15 座",
+        "url": "https://waymo.com/blog/2026/12/2026-year-in-review/"
+      },
+      {
+        "title": "Google 给 AI 助手加了一道操作前检查",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/"
       }
     ],
     "articles": [
       {
-        "title": "让 AI 写程序和让它选研究方向，差别有多大？",
-        "url": "https://www.anthropic.com/research/ai-changing-ai-research"
+        "title": "桌面助手做好了，为什么朋友连第一步都过不去？",
+        "url": "https://juejin.cn/post/7598465042968477736"
       },
       {
-        "title": "为什么程序员照着做了一遍，还不知道你遇到了什么问题？",
-        "url": "https://www.chiark.greenend.org.uk/~sgtatham/bugs.html"
+        "title": "改一个按钮，为什么会有几十条测试一起报错？",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
       },
       {
-        "title": "一座山有好几个名字，能算出它改过几次名吗？",
-        "url": "https://www.beautifulpublicdata.com/places-renamed/"
+        "title": "整个团队只有一个人知道答案，文档越写越多也没用？",
+        "url": "https://abseil.io/resources/swe-book/html/ch03.html"
       }
     ],
     "tools": [
       {
-        "title": "Organic Maps",
-        "url": "https://github.com/organicmaps/organicmaps",
-        "project": "Organic Maps"
+        "title": "Ruff",
+        "url": "https://github.com/astral-sh/ruff",
+        "project": "Ruff"
       },
       {
-        "title": "Pandoc",
-        "url": "https://github.com/jgm/pandoc",
-        "project": "Pandoc"
+        "title": "Pydantic AI",
+        "url": "https://github.com/pydantic/pydantic-ai",
+        "project": "Pydantic AI"
       },
       {
-        "title": "Monkeytype",
-        "url": "https://github.com/monkeytypegame/monkeytype",
-        "project": "Monkeytype"
+        "title": "webapp-testing",
+        "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+        "project": "webapp-testing"
       },
       {
-        "title": "rembg",
-        "url": "https://github.com/danielgatis/rembg",
-        "project": "rembg"
+        "title": "marimo",
+        "url": "https://github.com/marimo-team/marimo",
+        "project": "marimo"
       },
       {
-        "title": "axe-core",
-        "url": "https://github.com/dequelabs/axe-core",
-        "project": "axe-core"
-      },
-      {
-        "title": "Pre-mortem",
-        "url": "https://github.com/phuryn/pm-skills/blob/main/pm-execution/skills/pre-mortem/SKILL.md",
-        "project": "Pre-mortem"
+        "title": "Rustlings",
+        "url": "https://github.com/rust-lang/rustlings",
+        "project": "Rustlings"
       }
     ],
-    "topic": "AI 调红绿灯，谁能少等一会儿？",
-    "knowledge": "车明明在往前开，视频里的轮子怎么在倒转？",
+    "topic": "装一个 Skill，该给多少权限？",
+    "knowledge": "服务刚恢复，为什么又被一批重试请求压垮了？",
     "trends": [
       {
-        "title": "编程助手的费用，开始细分到每个人",
+        "title": "代码还没交给同事，AI 先看一遍",
         "sources": [
-          "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing",
-          "https://cursor.com/docs/account/teams/pricing"
+          "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/configure-automatic-review",
+          "https://docs.gitlab.com/user/duo_agent_platform/flows/foundational_flows/code_review/"
         ]
       },
       {
-        "title": "浏览器把标签页搬到侧边，下一步能记住整组工作吗？",
+        "title": "换台电脑，项目能把开发环境一起带过去吗？",
         "sources": [
-          "https://blog.google/products-and-platforms/products/chrome/new-chrome-productivity-features/",
-          "https://support.mozilla.org/en-US/kb/use-sidebar-access-tools-and-vertical-tabs",
-          "https://support.mozilla.org/en-US/kb/tab-groups"
+          "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers",
+          "https://www.jetbrains.com/help/idea/getting-started-with-dev-containers.html"
         ]
       }
     ],
     "questions": [
-      "家长说过街更难了，司机却普遍叫好，你会先去哪里数人？",
-      "如果公交车已经晚点，要不要临时把绿灯多留十秒？"
+      "如果只需要统一周报的语气和格式，还值得安装一项 Skill 吗？",
+      "团队试用了两周都没有出错，新版增加了“自动读取网盘”，可以直接更新吗？"
     ],
     "community": [
       {
-        "title": "技术社区要不要再开一个不谈 AI 的首页？",
-        "url": "https://news.ycombinator.com/item?id=51004044"
+        "title": "两个 AI 都能把活做完，普通人还分得出差距吗？",
+        "url": "https://www.v2ex.com/t/1266813"
       },
       {
-        "title": "这一年过得特别快，是年龄变了，还是每天太相似？",
-        "url": "https://www.v2ex.com/t/1266494"
+        "title": "买显卡在本地跑 AI，能省下订阅费吗？",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yqc35n/for_those_moving_off_frontier_models_to_local/"
       }
     ]
   },
