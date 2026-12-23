@@ -1,5 +1,146 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "AI 与技术日报 · AI 填完表，能直接入库吗？",
+    "models": [
+      {
+        "title": "智谱开放 GLM-5.4 权重，开发团队可用 vLLM 等框架自行部署，评测编程任务。",
+        "url": "https://huggingface.co/zai-org/GLM-5.4"
+      },
+      {
+        "title": "商汤发布 SenseNova-Decision-4B，能给文本分类，在图中定位物体，标出视频里事件的起止时间。",
+        "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+      },
+      {
+        "title": "金融版 ChatGPT 结合 GPT-6.3 Astra 加强检索，研究人员可按经营指标筛选公司。",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+      }
+    ],
+    "news": [
+      {
+        "title": "Vercel 能查出哪个工具给 AI 发了最多数据",
+        "url": "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes"
+      },
+      {
+        "title": "Mistral 给重度编程用户增设 Max 档",
+        "url": "https://mistral.ai/pricing/"
+      },
+      {
+        "title": "Codex 让脚本单独设置审查力度和审批方式",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+      },
+      {
+        "title": "Panmnesia 与 AMD 探索跨服务器共享内存",
+        "url": "https://panmnesia.com/news/en/2026-12-23-panmnesia-amd-eng/"
+      },
+      {
+        "title": "Grok 团队复盘两名工程师怎样带七组 AI 助手做安卓应用",
+        "url": "https://grok.com/news/how-we-built-grok-android"
+      },
+      {
+        "title": "特斯拉在奥斯汀向首位私人买家交付 Cybercab",
+        "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/"
+      },
+      {
+        "title": "微软改进 LiteBox 对 Linux 文件和网络操作的支持",
+        "url": "https://github.com/microsoft/litebox/releases/tag/v0.2.0"
+      },
+      {
+        "title": "AWS 允许用户自助重开自己关闭的账号",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/"
+      },
+      {
+        "title": "亿咖通计划在 2027 年推出 Flyme Auto 3.0",
+        "url": "https://www.ithome.com/1/046/071.htm"
+      },
+      {
+        "title": "Cloudflare 试用新版防火墙，能把分散的访问放在一起看",
+        "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+      },
+      {
+        "title": "Palo Alto Networks 计划收购 Terra Security",
+        "url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders"
+      },
+      {
+        "title": "研究团队让编程助手自己决定何时增减人手",
+        "url": "https://arxiv.org/abs/2612.34628"
+      }
+    ],
+    "articles": [
+      {
+        "title": "处理 14 亿栋建筑的数据，先做一张文件清单",
+        "url": "https://tech.marksblogg.com/ms-buildings-2026-11.html"
+      },
+      {
+        "title": "给编程助手选运行环境，先列出它要跑的命令",
+        "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+      },
+      {
+        "title": "机器人会插网线，为什么还接不下机房的活？",
+        "url": "https://www.dwarkesh.com/p/sergey-levine-2"
+      }
+    ],
+    "tools": [
+      {
+        "title": "git-commit",
+        "url": "https://github.com/github/awesome-copilot/blob/main/skills/git-commit/SKILL.md?plain=1",
+        "project": "git-commit"
+      },
+      {
+        "title": "Promptfoo",
+        "url": "https://github.com/promptfoo/promptfoo",
+        "project": "Promptfoo"
+      },
+      {
+        "title": "hyperfine",
+        "url": "https://github.com/sharkdp/hyperfine",
+        "project": "hyperfine"
+      },
+      {
+        "title": "mise",
+        "url": "https://github.com/jdx/mise",
+        "project": "mise"
+      },
+      {
+        "title": "The Algorithms / Python",
+        "url": "https://github.com/TheAlgorithms/Python",
+        "project": "The Algorithms / Python"
+      }
+    ],
+    "topic": "AI 填完表，能直接入库吗？",
+    "knowledge": "刷新网页时，浏览器怎么知道哪张图不用再下载？",
+    "trends": [
+      {
+        "title": "给编程助手的项目说明，开始细分到目录",
+        "sources": [
+          "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=vscode",
+          "https://code.claude.com/docs/en/memory"
+        ]
+      },
+      {
+        "title": "TypeScript 脚本能直接跑，检查类型要另排一步",
+        "sources": [
+          "https://nodejs.org/api/typescript.html",
+          "https://bun.sh/docs/typescript"
+        ]
+      }
+    ],
+    "questions": [
+      "如果供应商只说「每箱约 10 件」，系统该怎样显示价格？",
+      "只能抽查 10 张报价单，你会全挑金额最高的吗？"
+    ],
+    "community": [
+      {
+        "title": "AI 每轮审查都能挑出新问题，什么时候可以停？",
+        "url": "https://www.v2ex.com/t/1266111"
+      },
+      {
+        "title": "网页删了一句数据承诺，能据此判断用途变了吗？",
+        "url": "https://news.ycombinator.com/item?id=51016411"
+      }
+    ]
+  },
+  {
     "date": "2026-12-23",
     "title": "AI 与技术日报 · 装一个 Skill，该给多少权限？",
     "models": [
