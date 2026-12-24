@@ -1,5 +1,154 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "AI 与技术日报 · 改一行代码，怎么又等一分钟？",
+    "models": [
+      {
+        "title": "腾讯发布 Hy4.1 flash，一次能处理最多 100 万词元（模型读取的片段），适合对照图表查长文。",
+        "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+      },
+      {
+        "title": "OpenRouter 上线 Voxtral Mini Transcribe Realtime 3，给直播做实时字幕，每分钟 0.008 美元。",
+        "url": "https://openrouter.ai/mistralai/voxtral-mini-transcribe-realtime-3"
+      },
+      {
+        "title": "跟进昨日商汤消息，SenseNova Decision 4B 新增 2.76 GB 压缩权重，本地看图还需约 0.67 GB 配套文件。",
+        "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF-Q4"
+      },
+      {
+        "title": "蚂蚁公布 Agent-Venus 研究，提供两种大小的权重，供开发者测试助手如何在授权范围内操作网页和文件。",
+        "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B"
+      },
+      {
+        "title": "Fermion 发布 Neutrino-2，把 264 亿参数模型压到 4.8 GB，便于在笔记本上试跑推理，运行还要额外内存。",
+        "url": "https://www.fermionresearch.com/changelog/"
+      }
+    ],
+    "news": [
+      {
+        "title": "荷兰法院下令暂停销售 Meta 智能眼镜",
+        "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/"
+      },
+      {
+        "title": "Thinking Machines 公开四套测试，观察 AI 完不成任务时会做什么",
+        "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/"
+      },
+      {
+        "title": "Rust 让开发者按函数选择，优先跑得快还是占得少",
+        "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+      },
+      {
+        "title": "任天堂计划控股图像识别软件公司 PUX",
+        "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261224.html"
+      },
+      {
+        "title": "深开鸿桌面系统 6.1 支持在现有电脑上直接安装",
+        "url": "https://www.ithome.com/1/047/122.htm"
+      },
+      {
+        "title": "OpenAI 披露研究人员平均做了多少次实验",
+        "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+      },
+      {
+        "title": "mold 首次提供 macOS 和 Windows 链接器测试版",
+        "url": "https://github.com/rui314/mold/releases/tag/v3.1.0"
+      },
+      {
+        "title": "Cloudflare 把读图和处理文字分开排队，缩短首字等待",
+        "url": "https://blog.cloudflare.com/tepd-disaggregation/"
+      },
+      {
+        "title": "潞晨与昇腾公布机器人仿真训练的多机测试",
+        "url": "https://www.ithome.com/1/047/237.htm"
+      },
+      {
+        "title": "瑞萨和 Atom 签署备忘录，研究人形机器人如何进芯片工厂",
+        "url": "https://www.renesas.com/ja/about/newsroom/atom-renesas-collaboration"
+      },
+      {
+        "title": "亚马逊云让自带许可的 Windows 11 云桌面原地升级",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/upgrade-windows-11-byol-workspaces/"
+      },
+      {
+        "title": "谷歌开放 VROOOM 驱动代码，让普通处理器承担图形渲染",
+        "url": "https://github.com/google/vrooom"
+      }
+    ],
+    "articles": [
+      {
+        "title": "聊天快要卡住时，为什么要先关掉「正在输入」？",
+        "url": "https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong"
+      },
+      {
+        "title": "一段程序没碰网络，怎么判断该发什么消息？",
+        "url": "https://arjunbajaj.com/roc-is-sans-io/"
+      },
+      {
+        "title": "刚学编程，应该写到哪一步就运行一次？",
+        "url": "https://dropbox.tech/frontend/the-programmer-mindset-main-debug-loop"
+      }
+    ],
+    "tools": [
+      {
+        "title": "grill-me",
+        "url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md?plain=1",
+        "project": "grill-me"
+      },
+      {
+        "title": "Storybook",
+        "url": "https://github.com/storybookjs/storybook",
+        "project": "Storybook"
+      },
+      {
+        "title": "Monty",
+        "url": "https://github.com/pydantic/monty",
+        "project": "Monty"
+      },
+      {
+        "title": "Datasette",
+        "url": "https://github.com/simonw/datasette",
+        "project": "Datasette"
+      },
+      {
+        "title": "tldr pages",
+        "url": "https://github.com/tldr-pages/tldr",
+        "project": "tldr pages"
+      }
+    ],
+    "topic": "改一行代码，怎么又等一分钟？",
+    "knowledge": "图书馆怎么一眼排除馆里没有的书？",
+    "trends": [
+      {
+        "title": "开源项目把 AI 帮了什么、谁来签字写进贡献规则",
+        "sources": [
+          "https://llvm.org/docs/AIToolPolicy.html",
+          "https://www.kernel.org/doc/html/latest/process/coding-assistants.html"
+        ]
+      },
+      {
+        "title": "打开网页就能在浏览器里查自己的数据",
+        "sources": [
+          "https://sqlite.org/wasm/doc/trunk/index.md",
+          "https://github.com/duckdb/duckdb-wasm"
+        ]
+      }
+    ],
+    "questions": [
+      "如果只能先做一项，你会省下每次链接的 6 秒，还是只缩短改文案时的等待？",
+      "小相册里提示一闪而过，怎么确认两千张照片导入时用户真的看得清？"
+    ],
+    "community": [
+      {
+        "title": "用别人的代码库，先看一页接口说明还是直接读实现？",
+        "url": "https://news.ycombinator.com/item?id=51041097"
+      },
+      {
+        "title": "独立应用刚上架，拿到两次下载后还要继续投广告吗？",
+        "url": "https://www.v2ex.com/t/1267380"
+      }
+    ]
+  },
+  {
     "date": "2026-12-24",
     "title": "AI 与技术日报 · AI 填完表，能直接入库吗？",
     "models": [
