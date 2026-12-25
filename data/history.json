@@ -1,5 +1,150 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "AI 与技术日报 · AI 跑通一次，该写成脚本吗？",
+    "models": [
+      {
+        "title": "本地运行工具 LiteRT 更新 Qwen3.5-4B 显卡版文件，从 2.70 GB 缩至 2.40 GB。应用若校验下载包，需更新校验值。",
+        "url": "https://huggingface.co/litert-community/Qwen3.5-4B"
+      },
+      {
+        "title": "跟进 21 日报道，Nemotron-Labs Cascade-3 30B 新增两个 LiteRT 显卡版，文件分别为 20.1 和 20.6 GB，可在 Mac 上本地运行。",
+        "url": "https://huggingface.co/litert-community/Nemotron-Labs-Cascade-3-30B-A3B"
+      },
+      {
+        "title": "LiteRT 为 Qwen3.5-122B-A10B 新增本地文本版。项目在 128 GB 内存的 M4 Max 上测得每秒输出约 47 个词元（文本片段），前一版约 40 个。",
+        "url": "https://huggingface.co/litert-community/Qwen3.5-122B-A10B"
+      },
+      {
+        "title": "面壁开放 MiniCPM-o 5.5 接口，可边看、边听、边回应，适合做能在对话中操作工具的助手。",
+        "url": "https://github.com/OpenBMB/MiniCPM-o"
+      }
+    ],
+    "news": [
+      {
+        "title": "Ruby 4.1 让线上服务多了一种加速选择",
+        "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/"
+      },
+      {
+        "title": "京东把语音确认接入电脑网页收银台",
+        "url": "https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfkfzc6993110.shtml"
+      },
+      {
+        "title": "Freenet 1.0 承诺兼容已经部署的应用",
+        "url": "https://freenet.org/about/news/freenet-1-0/"
+      },
+      {
+        "title": "LZ4 改了批量解压小文件的做法",
+        "url": "https://github.com/lz4/lz4/releases/tag/v1.12.0"
+      },
+      {
+        "title": "Rabbit 让旧款 r1 也能指挥电脑上的 AI",
+        "url": "https://www.rabbit.tech/updates"
+      },
+      {
+        "title": "Distrobox 用 Go 重写，旧容器仍能用",
+        "url": "https://github.com/89luca89/distrobox/releases/tag/2.0.0"
+      },
+      {
+        "title": "Perplexity 给付费用户增加限时编程额度",
+        "url": "https://www.ithome.com/1/047/753.htm"
+      },
+      {
+        "title": "开源编码器 SVT-AV2 有了首个正式版本",
+        "url": "https://github.com/AOMediaCodec/SVT-AV2/releases/tag/v0.1"
+      },
+      {
+        "title": "X 工程师称免费用户也能发长文，帮助页仍列付费限制",
+        "url": "https://www.digitaltrends.com/social-media/got-more-to-say-than-a-post-allows-x-now-lets-anyone-publish-articles/"
+      },
+      {
+        "title": "OpenAI 给出按工单限制 AI 开支的示例",
+        "url": "https://developers.openai.com/cookbook/examples/responses/run_budget/readme"
+      },
+      {
+        "title": "coreboot 把两类服务器配置纳入支持范围",
+        "url": "https://doc.coreboot.org/releases/coreboot-26.12-relnotes.html"
+      },
+      {
+        "title": "同一台电脑更新 CachyOS，数据库和渲染各有胜负",
+        "url": "https://www.phoronix.com/review/cachyos-december-2026"
+      }
+    ],
+    "articles": [
+      {
+        "title": "相册滑得很顺，照片却一直没出来",
+        "url": "https://commandline.microsoft.com/photos-app-front-end-rebuilt-with-ai-agents/"
+      },
+      {
+        "title": "没买开发板，怎么确认 Linux 真在另一种处理器上跑？",
+        "url": "https://riscvlinux.com/risc-v-linux-qemu-lab-zh/?language=zh_CN"
+      },
+      {
+        "title": "练编程时，给熟悉的工具去掉一个现成部件",
+        "url": "https://austinhenley.com/blog/challengingprojects.html"
+      }
+    ],
+    "tools": [
+      {
+        "title": "deep-research",
+        "url": "https://github.com/google-gemini/demolab/blob/main/skills/deep-research/SKILL.md",
+        "project": "deep-research"
+      },
+      {
+        "title": "py-spy",
+        "url": "https://github.com/benfred/py-spy",
+        "project": "py-spy"
+      },
+      {
+        "title": "Open Code Review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "project": "Open Code Review"
+      },
+      {
+        "title": "Zettlr",
+        "url": "https://github.com/Zettlr/Zettlr",
+        "project": "Zettlr"
+      },
+      {
+        "title": "delta",
+        "url": "https://github.com/dandavison/delta",
+        "project": "delta"
+      }
+    ],
+    "topic": "AI 跑通一次，该写成脚本吗？",
+    "knowledge": "同一晚的两次凌晨一点，系统怎么分清？",
+    "trends": [
+      {
+        "title": "技术文档开始给同一个网址备两种读法",
+        "sources": [
+          "https://blog.cloudflare.com/markdown-for-agents/",
+          "https://www.mintlify.com/library/mintlify-agent-ready-docs"
+        ]
+      },
+      {
+        "title": "安装第三方代码时，发布多久也成了筛选条件",
+        "sources": [
+          "https://pnpm.io/zh/blog/releases/11.0",
+          "https://docs.astral.sh/uv/concepts/resolution/"
+        ]
+      }
+    ],
+    "questions": [
+      "如果明天只能保留一个数字，你会选遇到过失败的 8 人，还是最终没下成单的 2 人？",
+      "助手连续三天都建议按手机版本排查，第四天要把这一步写死吗？"
+    ],
+    "community": [
+      {
+        "title": "AI 写完内部文档，还有哪些内容值得亲手写？",
+        "url": "https://www.v2ex.com/t/1267704"
+      },
+      {
+        "title": "合伙买 AI 服务，得先买自己的机器吗？",
+        "url": "https://news.ycombinator.com/item?id=51050669"
+      }
+    ]
+  },
+  {
     "date": "2026-12-25",
     "title": "AI 与技术日报 · 改一行代码，怎么又等一分钟？",
     "models": [

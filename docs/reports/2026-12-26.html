@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 与技术日报 · 2026-12-26｜AI 跑通一次，该写成脚本吗？</title>
+<meta name="description" content="2026 年 12 月 26 日，读 Ruby 4.1 的两组性能数字，看微软怎么测出相册空白，聊聊排查故障时怎样分配程序和 AI 的工作。">
+<script>
+(() => {
+  const key = 'daily-reports:theme'
+  const root = document.documentElement
+  const media = matchMedia('(prefers-color-scheme: dark)')
+  let preference = 'system'
+  const apply = value => {
+    preference = ['light','dark'].includes(value) ? value : 'system'
+    root.dataset.theme = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference
+    document.querySelectorAll('[data-mode]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.mode === preference)))
+  }
+  const load = () => {
+    try { apply(localStorage.getItem(key)) } catch { apply(preference) }
+  }
+  load()
+  media.addEventListener('change', () => apply(preference))
+  addEventListener('storage', e => { if (e.key === key || !e.key) load() })
+  addEventListener('pageshow', load)
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(preference)
+    document.querySelectorAll('[data-mode]').forEach(b => {
+      b.onclick = () => {
+        apply(b.dataset.mode)
+        try { localStorage.setItem(key, preference) } catch {}
+      }
+    })
+  })
+})()
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#fdfdff;--surface:#fff;--ink:#161827;--copy:#34374a;--sub:#62667c;
+  --line:#e5e6ef;--accent:#5745df;--soft:#efedff;--well:#f5f5fa;
+  --head:rgba(253,253,255,.95);--shadow:0 3px 10px #28245409;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --measure:min(1080px,89%);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10111a;--surface:#191b28;--ink:#f5f5fc;--copy:#d7d9e8;--sub:#aaaec7;
+  --line:#303345;--accent:#b0a6ff;--soft:#29264b;--well:#202233;
+  --head:rgba(16,17,26,.95);--shadow:0 4px 12px #0001;
+}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--copy);font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+::selection{background:#cfc8ff;color:#24165f}
+h1,h2,h3,h4,p,figure{margin:0}
+p,.desc,.source{ text-wrap:pretty }
+h2,h3,h4{min-width:0}
+h1,h2,h3,h4,strong,b{color:var(--ink);line-height:1.45;font-weight:670;text-wrap:pretty}
+p+p{margin-top:12px}
+a{color:var(--accent);text-decoration:none;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{background:var(--surface);border:1px solid var(--line);padding:6px 13px;border-radius:8px;font-size:14px;font-weight:560}
+button:hover{color:var(--accent);background:var(--soft)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,.meta,.note{color:var(--sub);font-size:14px}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+header,.cover,footer,.nav-inner,main{width:var(--measure);margin-inline:auto}
+header,footer,.nav,.row,.section-title,.brand,.controls,.archive-link,.facts,.actions,.modes,.quick a,.kicker,.jump,.issue-link{display:flex;align-items:center;gap:12px}
+header,footer,.nav,.row,.issue-link{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand{font-weight:740;font-size:20px;color:var(--ink);gap:11px;letter-spacing:-.04em}
+.mark{width:33px;height:33px;flex:none}
+.brand:hover,.jump:hover,.quick a:hover,.nav a:hover,.issue-link:hover,.archive-link:hover{text-decoration:none}
+.controls{gap:26px}
+.archive-link{font-size:14px;font-weight:530;gap:7px;color:var(--copy)}
+.archive-link:hover{color:var(--accent)}
+.modes{gap:3px;padding:4px;background:var(--well);border-radius:12px}
+.modes button{display:grid;place-items:center;background:none;border:0;color:var(--sub);width:34px;height:30px;padding:0}
+.modes button:hover,.modes button[aria-pressed=true]{color:var(--accent);background:var(--surface);box-shadow:var(--shadow)}
+.modes .icon{width:17px;height:17px}
+.hero{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:2%;padding:47px 0 49px;position:relative}
+.kicker{font:550 14px/1.6 var(--mono);color:var(--sub);letter-spacing:.012em;gap:15px;flex-wrap:wrap}
+.kicker strong,.idx{font:650 14px/1.5 var(--mono);letter-spacing:.035em;color:var(--accent)}
+.kicker strong{display:inline-flex;align-items:center;gap:10px}
+.kicker strong:before{content:"";width:22px;height:2px;background:currentColor}
+.kicker time{padding-left:15px;border-left:1px solid var(--line);text-wrap:balance}
+.hero h1{font-size:clamp(42px,4.55vw,61px);line-height:1.2;margin:20px 0 18px;letter-spacing:-.055em;font-weight:760}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--sub);font-size:17px;max-width:29em;line-height:1.85;text-wrap:balance}
+.hero>*{min-width:0}
+.art{position:relative;isolation:isolate;pointer-events:none}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#7762ff20,transparent);z-index:-1}
+.art svg,.art img{width:100%;height:auto;display:block}
+.actions{margin-top:26px;gap:22px;flex-wrap:wrap}
+.jump{background:#5947e8;color:#fff;font-weight:600;font-size:15px;padding:10px 19px;gap:12px;border-radius:10px;box-shadow:0 3px 6px #4c36cf16}
+.jump:hover{background:#4632cb}
+.facts{gap:8px;color:var(--sub);font-size:14px}
+.facts .icon{width:16px;height:16px}
+nav{position:sticky;top:0;z-index:5;background:var(--head);backdrop-filter:blur(15px);border-block:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:18px}
+.nav{width:100%;min-width:0;position:relative;overflow-x:auto;scrollbar-width:none;gap:29px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;position:relative;color:var(--sub);font-weight:550;font-size:15px;padding:15px 0}
+.nav a:hover,.nav a.active{color:var(--accent)}
+.nav a.active:after{content:"";position:absolute;bottom:0;inset-inline:0;height:3px;background:currentColor;border-radius:5px}
+#bar{background:var(--accent);height:2px;position:absolute;top:0;width:0}
+section{padding:50px 0 8px}
+.section-title{margin-bottom:21px;gap:14px}
+.idx{background:var(--soft);border-radius:8px;min-width:34px;line-height:31px;text-align:center}
+h2{font-size:clamp(24px,2.25vw,30px);letter-spacing:-.035em}
+.section-title small{margin-left:auto;text-align:right;text-wrap:balance;max-width:48%}
+.quick{border-block:1px solid var(--line)}
+.quick a{padding:15px 4px;gap:18px;color:var(--copy)}
+.quick a+a{border-top:1px solid var(--line)}
+.quick .topic{display:flex;align-items:center;color:var(--accent);gap:12px;flex:none}
+.quick .topic b{color:var(--ink);font-size:15px}
+.quick .topic .icon{width:19px;height:19px}
+.quick .ahead{margin-left:auto;color:var(--sub)}
+@media(min-width:731px){
+  .quick .topic{width:124px}
+  .quick a{align-items:baseline}
+  .quick .ahead{align-self:start;margin-top:5px}
+  @supports(grid-template-columns:subgrid){
+    .quick{display:grid;grid-template-columns:fit-content(145px) minmax(0,1fr) 26px;column-gap:18px}
+    .quick a{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+    .quick .topic{width:auto;min-width:0}
+  }
+}
+.quick a:hover,.quick a:hover .ahead,.quick a:hover b{color:var(--accent)}
+h3{font-size:21px;letter-spacing:-.018em;margin:12px 0 10px}
+h4{font-size:19px;margin:25px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid article,.think,.sheet{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(19px,2.1vw,28px);box-shadow:var(--shadow)}
+.grid article{display:flex;flex-direction:column;align-items:flex-start}
+.grid article>*{min-width:0;max-width:100%}
+.grid article>h3:first-child{margin-top:0}
+.grid article>h3{font-size:clamp(19px,1.8vw,21px);text-wrap:balance}
+.grid article>.row{align-self:start}
+.grid article>.by{font:13px/1.6 system-ui,sans-serif;text-wrap:balance}
+.grid:not(.trio)>article:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:941px){.trio:has(>article:last-child:not(:nth-child(3n))){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trio:has(>article:last-child:not(:nth-child(3n)))>article:last-child:nth-child(odd){grid-column:1/-1}
+/* Each card shares its row's metadata, title, summary, takeaway and sources.
+   Trends start at the title. A single column always uses natural content height. */
+@media(min-width:731px){
+  @supports(grid-template-rows:subgrid){
+    .grid>article{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+    .grid>article:has(>h3:first-child){grid-row:span 4}
+    .grid>article>.links{margin-top:0}
+  }
+}
+.row{width:100%;flex-wrap:wrap;gap:6px 12px}.row .by{margin-left:auto}
+.badge{display:inline-block;font-size:13px;line-height:1.6;background:var(--soft);color:var(--accent);font-weight:600;border-radius:6px;padding:3px 9px}
+.by{font:13px/1.5 var(--mono);color:var(--sub)}
+.note{margin-bottom:16px}
+.value{color:var(--sub);margin:12px 0 0}
+.value b{color:var(--accent);margin-right:8px;font-size:.95em}
+.links{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;width:100%;margin-top:auto;padding-top:17px}
+.source{display:inline-block;font-size:14px;font-weight:600;max-width:100%;min-width:0}
+.source:after{content:" ↗"}
+article:target{outline:2px solid var(--accent);outline-offset:2px}
+summary{font-weight:590;color:var(--accent);font-size:15px;padding:12px 0;list-style:none;display:flex;align-items:center;gap:12px;text-wrap:pretty}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:-4px 4px 0}
+details[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+.fold{margin-top:18px}
+.fold>summary{border-radius:10px;text-align:center;justify-content:center;background:var(--well);padding-inline:14px;text-wrap:balance}
+.fold[open]>summary{margin-bottom:18px}
+.tools article{display:grid;grid-template-columns:minmax(175px,1fr) minmax(0,2.45fr);gap:30px;padding:25px 0;border-top:1px solid var(--line)}
+.tools article>div{min-width:0}
+.tools article>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+.tools b{display:block;line-height:1.6;margin-bottom:6px}
+.tools small{line-height:1.55}
+.tools .links{padding-top:10px}
+.tools h3{font-size:21px;margin:8px 0 4px}
+.tools p{max-width:44em}
+.sheet{padding:clamp(22px,4vw,54px)}
+.prose{max-width:745px;margin:auto;font-size:17px;line-height:1.95}
+.prose h3{font-size:clamp(24px,3vw,34px);margin-top:0}
+.prose h4{font-size:21px;margin-top:32px}
+.prose .lead{font-size:18px;background:var(--soft);border-radius:10px;padding:15px 20px;margin:22px 0 26px;color:var(--ink)}
+.prose .links{border-top:1px solid var(--line);margin-top:28px}
+code{font: .92em var(--mono)}
+pre{font:14px/1.75 var(--mono);padding:22px;overflow:auto;background:#181929;color:#e7e9ff;border-radius:12px;tab-size:4}
+pre code{font:inherit}
+footer .stamp{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center}
+.stamp time{white-space:nowrap}
+footer [rel=prev]{min-width:0;text-wrap:pretty}
+footer:has([rel=prev]){display:grid;grid-template-columns:auto minmax(0,1fr) fit-content(40%) auto;gap:12px 22px}
+footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:22px 0 42px;font-size:14px;color:var(--sub)}
+#toplink{display:block;flex:none;width:34px;height:34px;font:19px/32px system-ui;text-align:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:50%}
+.archive .hero{border-bottom:1px solid var(--line)}
+.issue-link{padding:18px 4px;border-bottom:1px solid var(--line)}
+.issue-link time{font:600 17px var(--mono);color:var(--ink)}
+.issue-link:hover time{color:var(--accent)}
+.issue-link span{font-size:14px}
+#toplink[hidden]{visibility:hidden}
+@media(max-width:960px){
+  footer:has([rel=prev]){grid-template-columns:minmax(0,1fr) auto}
+  footer [rel=prev]{grid-column:1/-1;grid-row:2}
+  footer .stamp{grid-column:1/-1;grid-row:3;justify-content:flex-start;font-size:13px}
+}
+@media(max-width:940px){
+  :root{--measure:91%}
+  .hero{grid-template-columns:1.28fr 1fr;padding:35px 0}
+  .trio{grid-template-columns:1fr}
+  .grid.trio>article{display:flex;grid-row:auto}
+  .grid.trio>article>.links{margin-top:auto}
+  .hero p{font-size:16px}.actions{gap:15px}.facts{font-size:13px}
+  .nav{gap:24px}.section-title small{font-size:13px}
+}
+@media(max-width:730px){
+  :root{--measure:90%}
+  header{height:66px}.brand{gap:7px;font-size:17px}.mark{width:26px;height:26px}
+  .controls{gap:12px}.archive-link .long{display:none}.archive-link{padding:6px 0}.modes{padding:3px;gap:1px}.modes button{width:32px;height:31px}
+  .hero{grid-template-columns:minmax(0,1.76fr) minmax(0,1fr);column-gap:0;row-gap:0;padding:28px 0 26px}
+  .hero>div:first-child{display:contents}
+  .hero .kicker,.hero p,.hero .actions{grid-column:1/-1}
+  .hero h1{grid-area:2/1;margin:19px 0 16px;line-height:1.28;font-size:clamp(29px,6.6vw,41px)}
+  .art{grid-area:2/2;width:100%;max-width:210px;justify-self:center;margin:6px 0}
+  .art svg,.art img{max-width:100%}
+  .kicker,.kicker strong{font-size:12px;gap:8px}.kicker strong:before{width:16px}.kicker time{padding-left:10px}
+  .hero p{font-size:15.5px;max-width:none}.actions{gap:16px;margin-top:21px}.jump{font-size:14px;padding:9px 14px;gap:8px}
+  .facts{font-size:13px;gap:6px}.facts .extra{display:none}
+  .nav-inner{width:100%;padding-right:5%;gap:8px}
+  .nav{padding-inline:5vw 4vw;gap:19px;mask-image:linear-gradient(90deg,transparent,#000 5vw calc(100% - 4vw),transparent)}.nav a{font-size:14px;padding:12px 0}
+  section{padding-top:32px}.section-title{margin-bottom:15px;gap:10px}.idx{font-size:13px;line-height:27px;min-width:30px}
+  h2{font-size:22px}h3{font-size:19px}.section-title small{display:none}
+  .quick a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:15px;line-height:1.73;padding:14px 0}
+  .quick .topic{gap:8px;min-width:0}.quick .ahead{grid-column:2;grid-row:1}.quick .desc{grid-column:1/-1}
+  .grid,.tools article{grid-template-columns:1fr;gap:14px}.tools article{gap:10px}
+  .tools h3{font-size:20px;margin:7px 0 3px}.sheet{padding:0;border:none;background:none;box-shadow:none}.prose{font-size:16px}.prose .lead{font-size:16px}
+  pre{font-size:13px;padding:15px}.meta,.note{font-size:13px}
+  .archive .hero h1{margin:25px 0}
+  footer{margin-top:34px}
+}
+@media(max-width:380px){.brand{font-size:15px}.controls{gap:8px}.mark{width:23px}.modes button{width:29px}.hero h1{font-size:29px}.facts{font-size:12px}}
+@media print{.grid>article{display:block}nav,#toplink,.jump,button,.controls,.art{display:none}.hero,.grid{display:block}.grid article{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:white}body{background:white;color:black}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  color-scheme:dark;
+  --bg:#10111a;--surface:#191b28;--ink:#f5f5fc;--copy:#d7d9e8;--sub:#aaaec7;
+  --line:#303345;--accent:#b0a6ff;--soft:#29264b;--well:#202233;
+  --head:rgba(16,17,26,.95);--shadow:0 4px 12px #0001;
+}}
+
+.bulletin{width:var(--measure);margin:0 auto 23px;display:flex;align-items:center;gap:18px;padding:8px 12px 8px 17px;background:var(--well);border-radius:12px}
+.bulletin strong{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:14px;flex:none}
+.bulletin strong .icon{width:16px;height:16px}
+.reel{min-width:0;flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.reel a{display:flex;align-items:center;color:var(--copy);font-size:15px;gap:12px;line-height:1.6;flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.reel a:hover{color:var(--accent)}
+.reel a span{min-width:0;text-wrap:balance}
+.reel time,.position{font:13px var(--mono);color:var(--sub);flex:none}
+.reel .icon{width:14px;height:14px;color:var(--sub)}
+.bulletin.ready .reel{overflow:visible;display:grid;grid-template-columns:minmax(0,1fr)}
+.bulletin.ready .reel a{grid-area:1/1;visibility:hidden;pointer-events:none}
+.bulletin.ready .reel a.current{visibility:visible;pointer-events:auto}
+.bulletin.ready .reel a.shift{animation:scroll-in .32s ease-out}
+@keyframes scroll-in{from{transform:translateY(.48em);opacity:.05}to{transform:none;opacity:1}}
+.transport{flex:none;display:flex;gap:2px;align-items:center}
+.transport[hidden],.bulletin[hidden]{display:none}
+.position{margin-right:7px;text-align:center;min-width:5ch}
+.transport button{display:grid;place-items:center;background:transparent;border:0;padding:0;width:32px;height:32px}
+.transport button:hover{background:var(--surface)}
+.transport .icon{width:16px;height:16px}
+.qbox{margin-top:32px;border-top:1px solid var(--line)}
+.qbox h4{margin-top:23px}
+.qbox summary{font-size:16px;line-height:1.75;justify-content:space-between}
+.qbox details+details{border-top:1px solid var(--line)}
+.qbox details p{padding:0 0 16px}.qbox .note{margin-bottom:4px}
+.cover .hero{padding:36px 0 30px}
+.cover .hero h1{font-size:clamp(40px,4.05vw,54px)}
+@media(max-width:940px){.bulletin{gap:12px}.reel a{gap:9px;font-size:14px}.cover .hero{padding:32px 0 28px}.cover .hero h1{font-size:38px}}
+@media(max-width:730px){
+  .cover .hero{padding:28px 0 24px}.cover .hero h1{font-size:clamp(29px,6.6vw,41px)}
+  .bulletin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;padding:3px 9px 8px 14px;margin-bottom:19px;border-radius:11px}
+  .bulletin strong{gap:7px;font-size:13px;white-space:nowrap}.position{font-size:12px;margin-right:5px}
+  .reel{grid-column:1/-1;grid-row:2}.reel a{gap:7px;font-size:13.5px;align-items:baseline}
+  .reel time{font-size:12px}.reel .icon{display:none}
+  .transport{grid-row:1;grid-column:2}.transport button{width:33px;height:33px}
+  .qbox h4{font-size:19px}.prose h3{font-size:23px}
+}
+@media(max-width:380px){.cover .hero h1{font-size:clamp(24px,7.1vw,27px)}}
+@media(prefers-reduced-motion:reduce){.bulletin.ready .reel a.shift{animation:none}}
+@media print{.transport{display:none}.bulletin,.bulletin.ready .reel{display:block}.bulletin.ready .reel a{visibility:visible;display:block}}
+</style>
+</head>
+<body id="top">
+<header><span class="brand"><svg viewBox="0 0 32 32" class="mark" aria-hidden="true"><path d="M1 22 16 14 31 22 16 30Z" fill="#A29BFF"/><path d="M1 16 16 8 31 16 16 24Z" fill="#7666FC" stroke="var(--bg)" stroke-width="1.2"/><path d="M1 10 16 2 31 10 16 18Z" fill="#5342EA" stroke="var(--bg)" stroke-width="1.2"/></svg>AI 与技术日报</span><div class="controls"><a class="archive-link" href="../" aria-label="日报归档"><svg viewBox="0 0 24 24" class="icon archive" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1.5"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg><span class="long">日报归档</span></a><div role="group" aria-label="外观" class="modes"><button type="button" data-mode="light" aria-label="浅色模式" title="浅色模式"><svg viewBox="0 0 24 24" class="icon light" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button><button type="button" data-mode="dark" aria-label="深色模式" title="深色模式"><svg viewBox="0 0 24 24" class="icon dark" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg></button><button type="button" data-mode="system" aria-label="跟随系统" title="跟随系统"><svg viewBox="0 0 24 24" class="icon system" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button></div></div></header>
+<div class="cover">
+<div class="hero">
+<div>
+  <div class="kicker"><strong>VOL. 010</strong><time datetime="2026-12-26">2026 年 12 月 26 日　星期六</time></div>
+  <h1>AI 跑通一次，<br><em>该写成脚本吗？</em></h1>
+  <p>每天早上，值班同事都要查一遍昨晚的报错。哪些步骤值得固定下来，哪些线索还得临场追问？</p>
+  <div class="actions">
+    <a class="jump" href="#s5">阅读专题 <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+    <span class="facts"><svg viewBox="0 0 24 24" class="icon clock" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>约 15 分钟阅读</span>
+  </div>
+</div>
+<figure class="art"><svg xmlns="http://www.w3.org/2000/svg" width="508" height="348" viewBox="0 0 508 348" fill="none" aria-hidden="true">
+<defs>
+  <linearGradient id="ink" x1="0" y1=".15" x2=".95" y2=".8"><stop stop-color="#B7BBFF"/><stop offset=".33" stop-color="#8784FF"/><stop offset=".66" stop-color="#665AF5"/><stop offset="1" stop-color="#4D3CEA"/></linearGradient>
+  <linearGradient id="side"><stop stop-color="#5047F5"/><stop offset=".46" stop-color="#4738DD"/><stop offset=".5" stop-color="#5943FE"/><stop offset=".55" stop-color="#2E1FBA"/><stop offset=".95" stop-color="#4033D0"/><stop offset="1" stop-color="#6958F9"/></linearGradient>
+  <linearGradient id="glass" x1=".1" y1=".2" x2=".88" y2=".7"><stop stop-color="#DDDFFF" stop-opacity=".72"/><stop offset=".57" stop-color="#BBB8FF" stop-opacity=".5"/><stop offset="1" stop-color="#DFE9FF" stop-opacity=".87"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#ABA8F6"/><stop offset=".46" stop-color="#D6D7FF"/><stop offset=".5" stop-color="#F8FBFF"/><stop offset=".56" stop-color="#ACA3FF"/><stop offset="1" stop-color="#9C9AF0"/></linearGradient>
+  <linearGradient id="shine" x2="1" y2=".15"><stop stop-color="white" stop-opacity=".9"/><stop offset=".43" stop-color="white" stop-opacity=".05"/><stop offset="1" stop-color="#DAD7FF" stop-opacity=".86"/></linearGradient>
+  <pattern id="micro" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9997E5"/></pattern>
+  <radialGradient id="fade"><stop offset=".2" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="soft"><rect width="508" height="348" fill="url(#fade)"/></mask>
+  <filter id="blur" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="13"/></filter>
+  <path id="plate" d="M-146 -10  -21 -78 Q0 -89 21 -78 L146 -10 Q166 1 146 12 L21 80 Q0 91 -21 80 L-146 12 Q-166 1 -146 -10Z"/>
+  <path id="rim" d="M-156 1Q-156 6 -146 12L-21 80Q0 91 21 80L146 12Q156 6 156 1V10Q156 16 146 21L21 89Q0 100 -21 89L-146 21Q-156 16 -156 10Z"/>
+  <g id="film">
+    <use href="#rim" fill="url(#edge)" stroke="#9893F0" stroke-width=".8"/>
+    <use href="#plate" fill="url(#glass)" stroke="#AAA9FF" stroke-width="1.2"/>
+    <use href="#plate" transform="scale(.985)" stroke="white" stroke-width="1.6" opacity=".86"/>
+    <path d="M-143 13 -22 79Q0 90 22 79L143 13" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <path id="tick" d="M-60 1 -25 23 58 -25" stroke-width="23" stroke-linejoin="round" stroke-linecap="round" transform="matrix(1 .04 0 1 0 -1)"/>
+</defs>
+<g mask="url(#soft)">
+  <rect width="508" height="348" fill="url(#micro)" opacity=".6"/>
+  <path d="M-4 82 488 350 M18 304 490 47 M12 209 407 -6 M49 348 496 105 M0 14 504 288 M0 151 365 350" stroke="#9992F8" stroke-width=".8" opacity=".74"/>
+</g>
+<g stroke="#8C83F7" stroke-width="1.4">
+  <path d="M63 106h10m-5-5v10M425 229h10m-5-5v10M389 49h8m-4-4v8M84 249h8m-4-4v8"/>
+  <circle cx="443" cy="138" r="3.5" fill="#B5B1FF"/><circle cx="54" cy="189" r="3" fill="#B5B1FF"/>
+</g>
+<g transform="translate(254 222)">
+  <use href="#plate" fill="#6258E8" opacity=".22" transform="translate(0 23) scale(.96)" filter="url(#blur)"/>
+  <use href="#film"/>
+  <use href="#plate" fill="#7265F6" filter="url(#blur)" transform="translate(0 -13) scale(.79)" opacity=".54"/>
+</g>
+<g transform="translate(254 161)">
+  <use href="#film"/>
+  <use href="#plate" fill="#5149F5" filter="url(#blur)" transform="translate(0 -8) scale(.77)" opacity=".58"/>
+</g>
+<g transform="translate(254 100)">
+  <use href="#rim" fill="url(#side)" transform="translate(0 -1) scale(1 1.09)"/>
+  <use href="#plate" transform="translate(0 6)" fill="url(#side)"/>
+  <use href="#plate" fill="url(#ink)" stroke="#8476F8"/>
+  <use href="#plate" transform="scale(.982)" stroke="url(#shine)" stroke-width="1.6"/>
+  <use href="#tick" transform="translate(0 8)" stroke="#3729B9" opacity=".64"/>
+  <use href="#tick" transform="translate(0 4)" stroke="#CECBFF"/>
+  <use href="#tick" stroke="white"/>
+</g>
+</svg></figure>
+</div></div>
+<aside class="bulletin" aria-label="模型动态" aria-roledescription="轮播"><strong><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>模型动态</strong><div class="reel">
+<a id="compact" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/litert-community/Qwen3.5-4B"><time datetime="2026-12-25">12.25</time><span>本地运行工具 LiteRT 更新 Qwen3.5-4B 显卡版文件，从 2.70 GB 缩至 2.40 GB。应用若校验下载包，需更新校验值。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="nemotron" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/litert-community/Nemotron-Labs-Cascade-3-30B-A3B"><time datetime="2026-12-25">12.25</time><span>跟进 21 日报道，Nemotron-Labs Cascade-3 30B 新增两个 LiteRT 显卡版，文件分别为 20.1 和 20.6 GB，可在 Mac 上本地运行。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="local" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/litert-community/Qwen3.5-122B-A10B"><time datetime="2026-12-25">12.25</time><span>LiteRT 为 Qwen3.5-122B-A10B 新增本地文本版。项目在 128 GB 内存的 M4 Max 上测得每秒输出约 47 个词元（文本片段），前一版约 40 个。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="mini" target="_blank" rel="noopener noreferrer" href="https://github.com/OpenBMB/MiniCPM-o"><time datetime="2026-12-23">12.23</time><span>面壁开放 MiniCPM-o 5.5 接口，可边看、边听、边回应，适合做能在对话中操作工具的助手。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div><div class="transport" hidden><span class="position"></span>
+<button type="button" data-prev aria-label="上一条" title="上一条"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" data-play aria-label="暂停轮播" title="暂停轮播"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+<button type="button" data-next aria-label="下一条" title="下一条"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div></aside>
+<nav aria-label="栏目导航"><div id="bar"></div><div class="nav-inner"><div class="nav"><a href="#s1">速览</a><a href="#s2">新闻</a><a href="#s3">文章</a><a href="#s4">开源与 Skill</a><a href="#s5">专题与思考</a><a href="#s6">知识点</a><a href="#s7">趋势</a><a href="#s8">社区</a></div><a id="toplink" hidden href="#top" aria-label="返回顶部">↑</a></div></nav>
+<main id="content">
+<section id="s1" aria-labelledby="h1">
+  <div class="section-title"><span class="idx">01</span><h2 id="h1">今日速览</h2><small>12 条新闻 · 3 篇文章 · 5 个项目</small></div>
+  <div class="quick">
+<a href="#ruby"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 8h4v4H7zM15 8h2m-2 4h2M7 16h10"/></svg><b>开发</b></span><span class="desc">Ruby 4.1 的新方案在多数测试中胜出，最接近真实应用的那组却平均慢约 3%，升级前先用自己的程序试跑。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#gallery"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 7v5l4 2"/></svg><b>文章</b></span><span class="desc">微软发现相册滑得再顺也可能满屏灰块，把没加载的照片一起数，才测得到用户看到的结果。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#spy"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z"/></svg><b>工具</b></span><span class="desc">Python 程序跑了一半突然变慢，py-spy 能在权限允许时接上正在运行的程序，找出时间花在哪儿。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#s5"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><b>专题</b></span><span class="desc">让脚本每天按同一套规则统计下单失败人数，再把原因不明的个案交给 AI 追查。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#s6"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4ZM8 9h8m-8 4h5"/></svg><b>知识点</b></span><span class="desc">洛杉矶同一晚能出现两次凌晨一点，记清它们各自对应的世界时间，查日志就不会颠倒先后。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</section>
+<section id="s2" aria-labelledby="h2">
+  <div class="section-title"><span class="idx">02</span><h2 id="h2">近期动态新闻</h2><small>12 条 · 不含模型发布</small></div>
+  <p class="note">日期按原文当地时间标注，GitHub 发布采用世界时。前六条为编辑精选，下半段解读影响。</p>
+  <div class="grid">
+<article id="ruby"><div class="row"><span class="badge">编程语言</span><span class="by">12.25 发布</span></div><h3>Ruby 4.1 让线上服务多了一种加速选择</h3><p>Ruby 的 ZJIT 可以在程序运行时把常用代码变成机器指令，团队宣布它已可用于线上服务。截至 12 月 22 日，排除微型测试后，它在 49 项测试里有 30 项快过原来的 YJIT。</p><p class="value">挑出更接近真实应用的 16 项，新方案平均却慢约 3%。准备切换的团队，最好拿访问量最大的几条请求分别跑一遍。</p><div class="links"><a class="source" href="https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/" target="_blank" rel="noopener noreferrer">Ruby 公告</a><a class="source" href="https://www.phoronix.com/news/Ruby-4.1-Released" target="_blank" rel="noopener noreferrer">Phoronix</a></div></article>
+<article id="jd-pay"><div class="row"><span class="badge">AI 应用</span><span class="by">12.25 上线</span></div><h3>京东把语音确认接入电脑网页收银台</h3><p>京东宣布，AI 可以帮用户选好商品、进入网页收银台。页面显示金额后，用户再开口确认，平台核验声纹并检查交易风险。</p><p class="value">做购物助手时，要把「选好了」和「付过了」分开显示。用户沉默或核验没有通过时，助手仍应把订单列为待支付。</p><div class="links"><a class="source" href="https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfkfzc6993110.shtml" target="_blank" rel="noopener noreferrer">新浪科技</a><a class="source" href="https://www.ithome.com/1/047/739.htm" target="_blank" rel="noopener noreferrer">IT 之家报道</a></div></article>
+<article id="freenet"><div class="row"><span class="badge">开源网络</span><span class="by">12.25 发布</span></div><h3>Freenet 1.0 承诺兼容已经部署的应用</h3><p>这张网络靠参与者的电脑共同存储和传输数据。新版本沿用前一天试运行的代码，变化在承诺上。团队表示，今后改接口会保持与已部署应用的兼容性。</p><p class="value">这给长期维护应用的人一个升级依据。项目方仍称网络带有实验性质。试做多人协作工具时，应先看参与者离线后内容能否同步。</p><div class="links"><a class="source" href="https://freenet.org/about/news/freenet-1-0/" target="_blank" rel="noopener noreferrer">项目公告</a><a class="source" href="https://github.com/freenet/freenet-core/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">版本对照</a><a class="source" href="https://news.ycombinator.com/item?id=51052051" target="_blank" rel="noopener noreferrer">HN 讨论</a></div></article>
+<article id="lz4"><div class="row"><span class="badge">数据压缩</span><span class="by">12.25 发布</span></div><h3>LZ4 改了批量解压小文件的做法</h3><p>过去分开处理的文件，现在可以复用同一套解压步骤，小数据块还可以共用缓冲区。维护者称，与上一版相比，1.12 版在部分多文件和小文件场景，解压或校验速度最高可达原来的 5 倍。</p><p class="value">归档服务可以先按文件大小拆开测。夜间处理几十万份小日志可能受益，读取一份大备份时不能套用这个最高值。</p><div class="links"><a class="source" href="https://github.com/lz4/lz4/releases/tag/v1.12.0" target="_blank" rel="noopener noreferrer">LZ4 发布记录</a><a class="source" href="https://www.phoronix.com/news/LZ4-1.12-Released" target="_blank" rel="noopener noreferrer">Phoronix</a></div></article>
+<article id="rabbit"><div class="row"><span class="badge">跨设备 AI</span><span class="by">12.24 更新</span></div><h3>Rabbit 让旧款 r1 也能指挥电脑上的 AI</h3><p>Rabbit 把 OS3 系统带到 r1 掌上设备，2024 年购买的机器也能升级。用户按住侧键说出任务，连好的电脑可以接手，调用那台机器能用的文件和应用。</p><p class="value">随身设备负责接收指令，执行能力取决于连接了哪些电脑。产品需要说明文件留在哪台设备上，以及电脑离线时任务会停在哪一步。</p><div class="links"><a class="source" href="https://www.rabbit.tech/updates" target="_blank" rel="noopener noreferrer">更新日志</a><a class="source" href="https://www.rabbit.tech/support/article/r1-rebirth" target="_blank" rel="noopener noreferrer">迁移说明</a><a class="source" href="https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update" target="_blank" rel="noopener noreferrer">The Verge 采访</a></div></article>
+<article id="distrobox"><div class="row"><span class="badge">开发环境</span><span class="by">12.25 发布</span></div><h3>Distrobox 用 Go 重写，旧容器仍能用</h3><p>开发者用 Distrobox 在同一台电脑上给不同 Linux 系统的工具各建一套运行环境，叫作容器。2.0 把一组脚本改成单个程序，保留原有参数、配置和启动命令。</p><p class="value">团队可以先换管理工具，再逐个迁移容器。项目提供单独迁移一个环境的命令，适合先挑一个非关键项目检查旧脚本。</p><div class="links"><a class="source" href="https://github.com/89luca89/distrobox/releases/tag/2.0.0" target="_blank" rel="noopener noreferrer">项目发布页</a><a class="source" href="https://www.phoronix.com/news/Distrobox-2.0-Released" target="_blank" rel="noopener noreferrer">Phoronix</a></div></article>
+  </div>
+  <details id="more" class="fold">
+    <summary>继续阅读其余 6 条新闻 · 编程额度、视频编码、固件与性能实测</summary>
+    <div class="grid">
+<article id="limits"><div class="row"><span class="badge">AI 编程</span><span class="by">12.25 报道</span></div><h3>Perplexity 给付费用户增加限时编程额度</h3><p>IT 之家和 Reddit 帖子引述了 Perplexity 负责人的消息。付费用户在桌面端和命令行使用编程助手，可获 10 万点额外额度，截止时间为北京时间 2027 年 1 月 3 日 15 时 59 分。</p><p class="value">想比较两款编程助手，可以拿同一批改错任务试跑，记下每次改对用了多少点。长期预算仍要按活动结束后的用量算。</p><div class="links"><a class="source" href="https://www.ithome.com/1/047/753.htm" target="_blank" rel="noopener noreferrer">活动报道</a><a class="source" href="https://www.reddit.com/r/perplexity_ai/comments/1ysr7uq/100000_free_credits_for_paying_mac_windows_and/" target="_blank" rel="noopener noreferrer">Reddit 使用说明</a></div></article>
+<article id="av2"><div class="row"><span class="badge">视频技术</span><span class="by">12.25 发布</span></div><h3>开源编码器 SVT-AV2 有了首个正式版本</h3><p>视频平台要试一种新格式，得先有工具把原片压成这种格式。SVT-AV2 首次正式发布的版本号为 0.1，变更记录标为 22 日，GitHub 发布页显示 25 日。</p><p class="value">现在可以固定版本，对同一段视频比较文件大小、画质和处理时间。要让观众顺畅播放，还需单独核对目标设备能否解码。</p><div class="links"><a class="source" href="https://github.com/AOMediaCodec/SVT-AV2/releases/tag/v0.1" target="_blank" rel="noopener noreferrer">发布页与变更记录</a><a class="source" href="https://www.phoronix.com/news/SVT-AV2-0.1" target="_blank" rel="noopener noreferrer">Phoronix</a></div></article>
+<article id="x-articles"><div class="row"><span class="badge">内容产品</span><span class="by">12.25 报道</span></div><h3>X 工程师称免费用户也能发长文，帮助页仍列付费限制</h3><p>工程师 Mridul Singhai 称，发长文的权限已向所有用户开放，苹果手机版也换了编辑器。Digital Trends 刊出了原帖，但 X 帮助中心仍将发布权限限定在部分订阅和机构账号。</p><p class="value">准备把技术博客同步到 X 的作者，可以先检查自己的账号能否发布。两处说明尚未统一，不能据此确认每个账号都已开通。</p><div class="links"><a class="source" href="https://www.digitaltrends.com/social-media/got-more-to-say-than-a-post-allows-x-now-lets-anyone-publish-articles/" target="_blank" rel="noopener noreferrer">原帖引文</a><a class="source" href="https://help.x.com/en/using-x/articles" target="_blank" rel="noopener noreferrer">X 帮助中心</a><a class="source" href="https://www.ithome.com/1/047/453.htm" target="_blank" rel="noopener noreferrer">中文报道</a></div></article>
+<article id="budget"><div class="row"><span class="badge">应用开发</span><span class="by">12.24 公开</span></div><h3>OpenAI 给出按工单限制 AI 开支的示例</h3><p>客服助手写完一稿又想重试，怎么让它及时停下？OpenAI 公开的示例会先预留一次请求可能花掉的最高金额，等拿到结果再按实际消耗结算。</p><p class="value">示例假设每单有 2 美分，首轮结算用了 1 美分。余下的 1 美分不够预留下一轮，程序便不再发请求。这笔账要在每次调用之前算。</p><div class="links"><a class="source" href="https://developers.openai.com/cookbook/examples/responses/run_budget/readme" target="_blank" rel="noopener noreferrer">官方示例</a><a class="source" href="https://developers.openai.com/cookbook/articles/per_run_spending_controller_responses_api" target="_blank" rel="noopener noreferrer">控制器设计</a><a class="source" href="https://github.com/openai/openai-cookbook/blob/main/examples/responses/run_budget/controller.py" target="_blank" rel="noopener noreferrer">代码</a></div></article>
+<article id="firmware"><div class="row"><span class="badge">开源硬件</span><span class="by">12.24 发布</span></div><h3>coreboot 把两类服务器配置纳入支持范围</h3><p>开机后先唤醒硬件、再交给操作系统的程序叫固件。开源固件 coreboot 26.12 加入对 Ampere Altra 处理器的支持，也让 AMD Turin 平台可用多颗处理器。</p><p class="value">维护服务器的团队能从现成代码起步。处理器得到支持后，仍要查具体主板的内存和外设配置，不能直接给同系列机器换固件。</p><div class="links"><a class="source" href="https://doc.coreboot.org/releases/coreboot-26.12-relnotes.html" target="_blank" rel="noopener noreferrer">官方说明</a><a class="source" href="https://www.phoronix.com/news/Coreboot-26.12-Released" target="_blank" rel="noopener noreferrer">发布报道</a></div></article>
+<article id="cachy"><div class="row"><span class="badge">系统实测</span><span class="by">12.24 发表</span></div><h3>同一台电脑更新 CachyOS，数据库和渲染各有胜负</h3><p>Phoronix 在同一台 Framework 台式机上，对比 11 月 5 日和 12 月 22 日的系统。新版在 500 个客户端同时读写数据库 PostgreSQL 时更快，旧版却在 Blender 用处理器渲染的多个场景里领先。</p><p class="value">内核、编译器等组件都变了，单凭这次比较无法归因。给工作站升级时，最好用实际项目的渲染时间衡量收益。</p><div class="links"><a class="source" href="https://www.phoronix.com/review/cachyos-december-2026" target="_blank" rel="noopener noreferrer">设备与版本</a><a class="source" href="https://www.phoronix.com/review/cachyos-december-2026/5" target="_blank" rel="noopener noreferrer">分项结果</a></div></article>
+    </div>
+  </details>
+</section>
+<section id="s3" aria-labelledby="h3">
+  <div class="section-title"><span class="idx">03</span><h2 id="h3">优秀博客、帖子与文章</h2><small>3 篇精选</small></div>
+  <div class="grid trio">
+<article id="gallery"><span class="by">Gaia Carini、Andrew Koltz、Roger Lueder · 微软 Command Line</span><h3>相册滑得很顺，照片却一直没出来</h3><p>微软团队把相册前端的大部分代码交给 AI 写，早期版本滚动时会漏载缩略图。只测画面更新得快不快，满屏灰方块也可能拿高分。团队换上内容已知的测试相册，同时数有多少张图始终没显示。</p><p class="value">把用户真正要看到的结果列在速度旁边。再拿同一个版本重复测，摸清正常波动有多大，才知道一次提速值不值得报告。</p><div class="links"><a class="source" href="https://commandline.microsoft.com/photos-app-front-end-rebuilt-with-ai-agents/" target="_blank" rel="noopener noreferrer">团队复盘</a></div></article>
+<article id="rvguide"><span class="by">RISC-V Linux Review 编辑部 · V2EX 分享</span><h3>没买开发板，怎么确认 Linux 真在另一种处理器上跑？</h3><p>作者用模拟器 QEMU 在普通电脑里搭出一台虚拟开发板，运行采用 RISC-V 指令的 Linux。看到命令行只说明系统启动了，文中还要读出系统认出的处理器类型、内核版本和核心数。</p><p class="value">只把虚拟核心从两个减到一个，再做同样的检查。前两项不变，第三项跟着变，才有把握说自己查的是虚拟机。这个方法也能排查测试环境配错的问题。</p><div class="links"><a class="source" href="https://riscvlinux.com/risc-v-linux-qemu-lab-zh/?language=zh_CN" target="_blank" rel="noopener noreferrer">中文教程</a><a class="source" href="https://www.v2ex.com/t/1267717" target="_blank" rel="noopener noreferrer">作者分享</a></div></article>
+<article id="editor"><span class="by">Austin Z. Henley · 个人博客 / Hacker News</span><h3>练编程时，给熟悉的工具去掉一个现成部件</h3><p>这篇 2019 年的文章重新在社区引发讨论。作者给写编辑器加了一个限制，不能直接用现成文本框。拿一排连续的格子存字符，往末尾添字很容易，往开头插字就得挪动后面一整排。</p><p class="value">自学时可以先用两种存法各实现一次插入，比较连续在文首改字的代价。一个小操作就能说明数据结构为什么会影响手感。</p><div class="links"><a class="source" href="https://austinhenley.com/blog/challengingprojects.html" target="_blank" rel="noopener noreferrer">原文与题单</a><a class="source" href="https://news.ycombinator.com/item?id=51052301" target="_blank" rel="noopener noreferrer">本轮讨论</a></div></article>
+  </div>
+</section>
+<section id="s4" aria-labelledby="h4">
+  <div class="section-title"><span class="idx">04</span><h2 id="h4">开源工具与 Skill</h2><small>5 个项目</small></div>
+  <div class="tools">
+<article id="deep"><div><span class="badge">调研 Skill</span><h3>deep-research</h3><small>Apache-2.0 · 仓库约 9,900 星</small></div><div><b>要比较几套技术方案，怎样把调查任务分开？</b><p>Skill 是给 AI 助手反复使用的工作说明。据项目文档，Gemini 团队这份说明让多个助手分头查不同问题，要求核对原始证据并列出缺口。比把所有材料塞进一次对话更容易发现漏项。需支持并行助手和联网检索，只查一个版本号就用不上。所在仓库 12 月 25 日仍有改动提案。</p><div class="links"><a class="source" href="https://github.com/google-gemini/demolab/blob/main/skills/deep-research/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a><a class="source" href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener noreferrer">项目说明</a><a class="source" href="https://github.com/google-gemini/demolab/pulls" target="_blank" rel="noopener noreferrer">改动提案</a></div></div></article>
+<article id="spy"><div><span class="badge">性能排查</span><h3>py-spy</h3><small>MIT · 约 1.57 万星</small></div><div><b>Python 程序已经跑了两小时，能不重启就看看它在忙什么吗？</b><p>安装后用 top 模式指定进程号，工具会隔一小段时间记录正在运行的函数。相比临时加计时代码，不用从头再跑。系统必须允许读取该进程，偶尔一闪而过的错误也可能采不到。发布页列出 11 月 19 日的 0.4.4 版。</p><div class="links"><a class="source" href="https://github.com/benfred/py-spy" target="_blank" rel="noopener noreferrer">项目文档</a><a class="source" href="https://github.com/benfred/py-spy/releases/tag/v0.4.4" target="_blank" rel="noopener noreferrer">版本记录</a></div></div></article>
+<article id="ocr"><div><span class="badge">代码审查</span><h3>Open Code Review</h3><small>Apache-2.0 · 约 6.12 万星</small></div><div><b>改了函数的返回值，别的文件有没有跟着改？</b><p>阿里的命令行工具从 Git 记录的改动出发，让 AI 跨文件找调用位置，再把意见标回具体行。比单贴一段代码多了上下文。需要配置可用的 AI 服务，并确认允许发送相关代码。只查格式，用项目原有规则更直接。12 月 25 日发布 1.15.2。</p><div class="links"><a class="source" href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="source" href="https://github.com/alibaba/open-code-review/releases/tag/v1.15.2" target="_blank" rel="noopener noreferrer">更新内容</a></div></div></article>
+<article id="zettlr"><div><span class="badge">阅读写作</span><h3>Zettlr</h3><small>GPL-3.0 · 约 1.41 万星</small></div><div><b>把几周的论文笔记改成综述，怎么让引文跟着正文走？</b><p>在桌面编辑器里用纯文本标记标题和段落，连接 Zotero 等文献库，再用 Pandoc 转成投稿格式。比挨个复制参考文献更方便反复改稿。要花时间配好文献库和导出模板，偶尔记一句话无需换软件。12 月 11 日发布 4.11.1。</p><div class="links"><a class="source" href="https://github.com/Zettlr/Zettlr" target="_blank" rel="noopener noreferrer">功能与安装</a><a class="source" href="https://github.com/Zettlr/Zettlr/releases/tag/v4.11.1" target="_blank" rel="noopener noreferrer">更新说明</a></div></div></article>
+<article id="delta"><div><span class="badge">版本对照</span><h3>delta</h3><small>MIT · 约 3.32 万星</small></div><div><b>一长串代码差异里，能不能只盯着改过的几个字？</b><p>把它设为 Git 显示长文本时使用的阅读器，就能在终端并排看新旧代码，用快捷键跳到下一处改动。比来回对照整段红绿文本省眼力。窄窗口并排会频繁换行，常用图形编辑器对比文件的人也不必改配置。12 月 18 日发布 0.25.0。</p><div class="links"><a class="source" href="https://github.com/dandavison/delta" target="_blank" rel="noopener noreferrer">配置示例</a><a class="source" href="https://github.com/dandavison/delta/releases/tag/0.25.0" target="_blank" rel="noopener noreferrer">版本记录</a></div></div></article>
+  </div>
+</section>
+<section id="s5" aria-labelledby="h5">
+  <div class="section-title"><span class="idx">05</span><h2 id="h5">今日主题探讨与思考</h2><small>值班现场 · 2 道思考题</small></div>
+  <div class="sheet"><article class="prose">
+    <h3>AI 跑通一次，该写成脚本吗？</h3>
+<p class="lead">假设你接手一家网店的早班。每天上午九点，群里都有人问「昨晚下单失败的人多吗？」昨天，你让 AI 查记录，它找出了出错最多的手机版本，还写了一段解释。今天，你把同一句话又发了一遍。</p>
+<p>昨天它按失败的下单次数算，今天它按遇到过失败的用户数算。一个人连点五次，前一张表多了五条，后一张只多一人。两张表都算得通，放在同一条折线上却能凭空造出一次好转。</p>
+<h4>先弄清每天要拿什么做比较</h4>
+<p>假设昨晚有 100 人尝试下单，其中 8 人遇到过失败，6 人重试成功。值班工程师想知道多少人碰上问题，答案是 8 人。运营同事想回访最后没下成单的人，名单上只有 2 人。差别来自最后那一步要做的决定。</p>
+<p>我会和这两位同事各自约定一个问题，把统计时段、同一人怎样合并、怎样认定后来成功写进脚本。脚本就是让电脑按预先写好的步骤执行的程序。把上面这 100 人的假设做成测试数据，以后改了程序，两个答案应该还分别是 8 和 2。</p>
+<h4>为什么还要留一部分给 AI</h4>
+<p>现在看那 2 个人。假设他们最后都卡在支付页，一个人用旧版应用，另一个人刚切换了网络。昨天追查手机版本很有用，今天照旧只按版本分组，可能就漏掉了这次网络切换。</p>
+<p>这时可以让智能体接手探索。智能体是能自己决定下一步调用什么工具的 AI 助手。先给它两份去掉身份信息的事件记录，让它提出两个可能的解释，并说清哪条新证据能推翻各自的猜测。若它怀疑旧版有问题，就去找同版下单成功的记录做对照。只有失败样本，无法知道旧版到底有多危险。</p>
+<p>固定所有步骤容易复查，代价是每遇到一种新故障，都得有人想起来加一条规则。让助手自由查找能跟着线索转弯，代价是同一句提问可能走出不同路径。只要明早还要画那条折线，就该把统计和追查拆开。</p>
+<h4>真实团队把界线画在哪里</h4>
+<p>V2EX 上一位开发者说，自己把查日志、跑测试等常见操作做成了可复用的步骤。跟帖者提出了一个实际困难，合作方有时得看过第一版才说得清要什么。这两段经历提醒我，重复点同几个按钮，并不代表背后的需求已经稳定。</p>
+<p>谷歌的数据中心团队要从一百多个来源核对设备交付。他们发现，把大量表结构都交给助手，容易连错表，甚至漏掉只取最新记录的条件。团队改为先找业务概念对应的表和必选条件，再让程序检查查询语句，并从登录信息里读取权限。这样，同事可以换着问，哪些记录算数仍有共同依据。</p>
+<h4>把昨天的探索变成明天的工具</h4>
+<p>我的判断标准是，换个人值班时，他是否需要在同一批数据上得到同一个答案。需要，就优先固定那一步。只做一次的临时调查，哪怕能写成脚本，也得考虑以后谁来维护。</p>
+<p>下一班可以接手两样东西。一张有统计口径和程序版本的表，外加一条还待验证的猜想。等到第二次有人沿着同一条线索查到原因，再把查询保存为可重复执行的命令。若某天找不到记录，表上直接写「缺数据」，别把空白变成零。</p>
+<div class="links"><a class="source" href="https://www.v2ex.com/t/1267480" target="_blank" rel="noopener noreferrer">V2EX 自动化实践</a><a class="source" href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/" target="_blank" rel="noopener noreferrer">谷歌工程案例</a><a class="source" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic 的流程选型指南</a></div>
+    <div class="qbox"><h4>换作你，会怎么处理？</h4><p class="note">点击问题，展开参考观点。</p>
+<details><summary>如果明天只能保留一个数字，你会选遇到过失败的 8 人，还是最终没下成单的 2 人？</summary><p>先问接班人能做什么。负责排除故障的人需要知道重试掩盖了多少问题，负责联系顾客的人则需要最终未成功的名单。若要看变化，还得同时知道尝试人数。</p></details>
+<details><summary>助手连续三天都建议按手机版本排查，第四天要把这一步写死吗？</summary><p>可以先保存一个按版本查询的命令，保留选择是否调用的自由。再找一次和版本无关的旧故障试试，看看固定从版本查起会耽误多久。</p></details>
+    </div>
+  </article></div>
+</section>
+<section id="s6" aria-labelledby="h6">
+  <div class="section-title"><span class="idx">06</span><h2 id="h6">今日技术知识点</h2><small>系统设计 · 时区</small></div>
+  <div class="sheet"><article class="prose">
+    <h3>同一晚的两次凌晨一点，系统怎么分清？</h3>
+<p class="lead">假设你和洛杉矶的同事约好在当地凌晨一点碰头。偏巧那天夏令时结束，时钟从两点拨回一点。两个人都守时，也可能错开整整一小时。</p>
+<h4>时区是一套会随日期变化的规则</h4>
+<p>电脑常用协调世界时（UTC）作为共同的时间基准。当地时间比它早或晚多少，叫作偏移量。时区名让程序知道该查哪套规则，偏移量告诉它在那一刻具体差多少。</p>
+<p>Python 文档里的洛杉矶例子发生在 2020 年 11 月 1 日。第一次凌晨一点比世界时慢 7 小时，对应世界时 08:00。回拨之后那个一点慢 8 小时，对应 09:00。把这两条记录都存成「11 月 1 日 01:00」，连日期和城市都一样。</p>
+<h4>已经发生的事和未来的约定，存法不同</h4>
+<p>记录一场已开始的会议，保存明确的世界时刻，就能把两次一点排好顺序。Python 还允许用 fold 标出碰到的是哪一次，0 表示第一次，1 表示第二次。这个标记只负责消除歧义。</p>
+<p>约定每周一当地早上九点开会，就要保留「周一九点」和城市时区名，逐次计算。把第一次会议的世界时间每隔 168 小时重复一遍，跨过调钟那周，大家看到的本地时间可能会差一小时。</p>
+<div class="links"><a class="source" href="https://docs.python.org/3/library/zoneinfo.html" target="_blank" rel="noopener noreferrer">Python 时区示例</a><a class="source" href="https://www.iana.org/time-zones" target="_blank" rel="noopener noreferrer">IANA 时区数据库</a></div>
+  </article></div>
+</section>
+<section id="s7" aria-labelledby="h7">
+  <div class="section-title"><span class="idx">07</span><h2 id="h7">值得关注的趋势</h2><small>编辑观察</small></div>
+  <div class="grid">
+<article><h3>技术文档开始给同一个网址备两种读法</h3><p>Cloudflare 可以按请求把网页转换成 Markdown，也就是用简单符号保留标题和列表的纯文本。文档平台 Mintlify 也会按请求返回这种格式，并在网页响应中注明文本版地址。开发者打开原网页，AI 助手则可以少读一遍导航和装饰。</p><p class="value"><b>接着看</b>到 2027 年 3 月，看 GitBook、ReadMe 和 Docusaurus 中有几家正式支持同一网址按请求返回两种格式。若至少两家都能保留代码和参数表，我会把它列入选型标准。仅给摘要的不算。</p><div class="links"><a class="source" href="https://blog.cloudflare.com/markdown-for-agents/" target="_blank" rel="noopener noreferrer">Cloudflare</a><a class="source" href="https://www.mintlify.com/library/mintlify-agent-ready-docs" target="_blank" rel="noopener noreferrer">Mintlify</a></div></article>
+<article><h3>安装第三方代码时，发布多久也成了筛选条件</h3><p>下载依赖包的工具越来越方便团队先等一等。JavaScript 工具 pnpm 11 默认让新版本等满一天才参与选择。Python 工具 uv 允许团队自己设定等待时长。留出的时间能让先使用的人反馈问题，也会拖慢紧急修复。</p><p class="value"><b>接着看</b>到 2027 年 6 月，查看这两套工具的稳定版默认配置。若 uv 也默认等待且 pnpm 保留规则，说明等待正走向默认。若仍需主动配置，或 pnpm 取消默认值，就只能说团队多了一种选择。</p><div class="links"><a class="source" href="https://pnpm.io/zh/blog/releases/11.0" target="_blank" rel="noopener noreferrer">pnpm 中文公告</a><a class="source" href="https://docs.astral.sh/uv/concepts/resolution/" target="_blank" rel="noopener noreferrer">uv 版本选择规则</a></div></article>
+  </div>
+</section>
+<section id="s8" aria-labelledby="h8">
+  <div class="section-title"><span class="idx">08</span><h2 id="h8">社区声音</h2><small>两个社区 · 12 月 26 日截读</small></div>
+  <div class="grid">
+<article class="think"><span class="by">V2EX · 9 条回复</span><h3>AI 写完内部文档，还有哪些内容值得亲手写？</h3><div class="views"><p>发帖人让 AI 在代码库里维护说明，自己却很少看。他担心每次阅读都得重查一遍事实。</p><p>第 5 楼认为，业务定义和工作流程这些代码里找不到的内容值得人写。第 7 楼担心反复改写后，AI 的推测会渐渐混进原始需求。</p><p>第 8 楼想把文档当作代码的快照。改动太多来不及逐行看时，先对比两版说明，能看出行为发生了什么变化。</p></div><p class="value"><b>编辑看法</b>开发者可以亲笔记下放弃旧方案的理由。让 AI 生成的摘要则跟着每次修改走，附上可核对的代码位置，供审查时参考。</p><div class="links"><a class="source" href="https://www.v2ex.com/t/1267704" target="_blank" rel="noopener noreferrer">原帖</a><a class="source" href="https://www.v2ex.com/t/1267704#reply5" target="_blank" rel="noopener noreferrer">第 5 楼</a><a class="source" href="https://www.v2ex.com/t/1267704#reply7" target="_blank" rel="noopener noreferrer">第 7 楼</a><a class="source" href="https://www.v2ex.com/t/1267704#reply8" target="_blank" rel="noopener noreferrer">第 8 楼</a></div></article>
+<article class="think"><span class="by">Hacker News · 81 条评论</span><h3>合伙买 AI 服务，得先买自己的机器吗？</h3><div class="views"><p>Inference Cooperative 想让使用者一起决定怎样采购 AI 服务。目前它还要向外部供应商购买计算能力。</p><p>gonzalohm 认为，若上游决定涨价或停止服务，会员仍得接受结果。他追问合作社是否准备持有硬件。</p><p>发帖人 ntnsndr 回应，初期集中采购就可以争取议价空间。眼下共用外部设施更实际，团队也在筹备自有计算环境。</p></div><p class="value"><b>编辑看法</b>集体投票能改变采购决定，能否换掉供应商还要看实际迁移成本。加入前，我会问主供应商停用一天时，有多少日常任务能在别处跑完。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=51050669" target="_blank" rel="noopener noreferrer">讨论原帖</a><a class="source" href="https://news.ycombinator.com/item?id=51052952" target="_blank" rel="noopener noreferrer">质疑</a><a class="source" href="https://news.ycombinator.com/item?id=51053509" target="_blank" rel="noopener noreferrer">发帖人回应</a><a class="source" href="https://docs.inference.coop/" target="_blank" rel="noopener noreferrer">合作社文档</a></div></article>
+  </div>
+</section>
+</main>
+<footer>
+  <a href="../">← 日报归档</a>
+  <a rel="prev" href="2026-12-25.html">上一期 · 改一行代码，怎么又等一分钟？</a>
+  <span class="stamp"><time datetime="2026-12-26T05:15:00+08:00">第 010 期 · 2026.12.26</time><span>北京时间 05:15 生成</span></span>
+  <a href="#top">回到顶部 ↑</a>
+</footer>
+<script>
+(() => {
+  const strip = document.querySelector('.bulletin')
+  if (strip) {
+    const items = [...strip.querySelectorAll('.reel a')]
+    const controls = strip.querySelector('.transport')
+    const toggle = strip.querySelector('[data-play]')
+    const pos = strip.querySelector('.position')
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let index = 0, timer, auto = !reduced.matches, hovering = false
+    const playing = () => auto && !hovering && !document.hidden && !strip.contains(document.activeElement)
+    function schedule() {
+      clearTimeout(timer)
+      if (items.length > 1 && playing()) timer = setTimeout(() => show(index+1), 6500)
+    }
+    function show(n, shift=true) {
+      if (!items.length) return
+      index = (n + items.length) % items.length
+      items.forEach((a,i) => {
+        a.classList.toggle('current',i===index)
+        a.classList.toggle('shift',i===index && shift)
+        a.tabIndex = i===index ? 0 : -1
+        a.setAttribute('aria-hidden',String(i!==index))
+      })
+      pos.textContent = (index+1)+' / '+items.length
+      pos.setAttribute('aria-live',auto?'off':'polite')
+      const label = auto?'暂停轮播':'开始轮播'
+      toggle.title = label
+      toggle.setAttribute('aria-label',label)
+      toggle.querySelector('path').setAttribute('d',auto?'M8 5v14M16 5v14':'M7 4l12 8-12 8Z')
+      schedule()
+    }
+    strip.hidden = !items.length
+    controls.hidden = items.length < 2
+    strip.classList.add('ready')
+    show(0,false)
+    strip.querySelector('[data-prev]').onclick = () => { auto=false; show(index-1) }
+    strip.querySelector('[data-next]').onclick = () => { auto=false; show(index+1) }
+    toggle.onclick = () => {auto=!auto; show(index,false); if(auto)toggle.blur()}
+    strip.addEventListener('pointerenter',e=>{hovering=e.pointerType==='mouse'; schedule()})
+    strip.addEventListener('pointerleave',()=>{hovering=false; schedule()})
+    strip.addEventListener('focusin',schedule)
+    strip.addEventListener('focusout',()=>queueMicrotask(schedule))
+    document.addEventListener('visibilitychange',schedule)
+    reduced.addEventListener('change',e=>{if(e.matches){auto=false;show(index,false)}})
+  }
+  const nav = document.querySelector('.nav')
+  const buttons = [...nav.querySelectorAll('a')]
+  const sections = buttons.map(b=>document.getElementById(b.hash.slice(1)))
+  const back = document.getElementById('toplink')
+  const bar = document.getElementById('bar')
+  function update() {
+    const max = document.documentElement.scrollHeight - innerHeight
+    bar.style.width = (max>0?Math.max(0,Math.min(100,scrollY*100/max)):0)+'%'
+    back.hidden = nav.getBoundingClientRect().top > 7
+    let active = 0
+    sections.forEach((section,i)=>{ if(section && section.getBoundingClientRect().top <= 105) active=i })
+    if(scrollY >= max - 3) active = sections.length-1
+    buttons.forEach((b,i)=>{
+      if(i===active && !b.classList.contains('active')) nav.scrollLeft=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2
+      b.classList.toggle('active',i===active)
+      if(i===active)b.setAttribute('aria-current','location')
+      else b.removeAttribute('aria-current')
+    })
+  }
+  function reveal(){
+    const link=document.getElementById(location.hash.slice(1))
+    const group=link?.closest('details:not([open])')
+    if(group){group.open=true;link.scrollIntoView()}
+  }
+  addEventListener('scroll',update,{passive:true})
+  addEventListener('resize',()=>{
+    nav.querySelector('.active')?.classList.remove('active')
+    update()
+  })
+  addEventListener('hashchange',reveal)
+  document.addEventListener('toggle',update,true)
+  reveal()
+  update()
+  let forPrint=[]
+  addEventListener('beforeprint',()=>{forPrint=[...document.querySelectorAll('details:not([open])')];forPrint.forEach(d=>d.open=true)})
+  addEventListener('afterprint',()=>forPrint.forEach(d=>d.open=false))
+})()
+</script>
+</body>
+</html>
