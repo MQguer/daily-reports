@@ -1,5 +1,146 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "AI 与技术日报 · AI 能写软件，成品还值得买吗？",
+    "models": [
+      {
+        "title": "蚂蚁开源 Ling-3.3-flash，一次可处理 100 万个词元（文本等内容的计量单位），适合跨文档核对条款和修复代码。",
+        "url": "https://developer.ant-ling.com/zh-CN/blogs/ling-3.3-flash"
+      },
+      {
+        "title": "跟进 23 日，Kimi K3.2 Flash 现可通过 OpenRouter 接入编程助手。每百万词元常规输入 0.30 美元、输出 1.20 美元。",
+        "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+      },
+      {
+        "title": "LiteRT 社区为 Ornith-1.5-9B 增加 6.03 GB 显卡版文件，供本地对话使用。需 LiteRT-LM 0.20.0 或更新版本，发布方只在 Mac 上验证此文件。",
+        "url": "https://huggingface.co/litert-community/Ornith-1.5-9B"
+      }
+    ],
+    "news": [
+      {
+        "title": "Steam 部分开发者收到新的自动核验邀请",
+        "url": "https://automaton-media.com/articles/newsjp/20261226-487288/"
+      },
+      {
+        "title": "研究人员把测试拉长到六轮，发现首轮答对还不够",
+        "url": "https://www.science.org/doi/10.1126/science.ael6556"
+      },
+      {
+        "title": "英伟达研究团队让 AI 用代码搭建可修改的三维场景",
+        "url": "https://github.com/NVlabs/nanolize"
+      },
+      {
+        "title": "海思让穿戴芯片的主核休眠时也能保持连接",
+        "url": "https://m.ithome.com/html/1047896.htm"
+      },
+      {
+        "title": "蚂蚁首次公开面向长任务的编程工具 Ling-Harness",
+        "url": "https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0"
+      },
+      {
+        "title": "Omarchy 在一款骁龙笔记本上省掉了手工提取固件的步骤",
+        "url": "https://www.phoronix.com/review/omarchy-snapdragon-x2"
+      },
+      {
+        "title": "新紫光公布「天胜一号」首次通电测试进展",
+        "url": "https://finance.sina.com.cn/tech/digi/2026-12-26/doc-inkfmyki6516023.shtml"
+      },
+      {
+        "title": "Lodge 作者公开把分散业务记录关联起来的工具",
+        "url": "https://news.ycombinator.com/item?id=51061624"
+      },
+      {
+        "title": "Mesa 从开发分支中移除谷歌的 Gfxstream 驱动",
+        "url": "https://www.phoronix.com/news/Mesa-27.0-Drops-GFXSTREAM"
+      },
+      {
+        "title": "微软计划让 PowerPoint 直接生成带旁白的讲解视频",
+        "url": "https://www.365fanatic.com/message-center/MC1605705/"
+      },
+      {
+        "title": "编辑器现在可以直接叫停 Claude Code 的监听任务",
+        "url": "https://github.com/agentclientprotocol/claude-agent-acp/releases/tag/v0.120.0"
+      },
+      {
+        "title": "卡普空社长谈 AI 分工，角色设计和操作手感由人决定",
+        "url": "https://kumanichi.com/articles/2072506"
+      }
+    ],
+    "articles": [
+      {
+        "title": "搜索结果整体更准了，哪些老问题反倒答不出？",
+        "url": "https://discuss.huggingface.co/t/a-reranker-left-recall-10-identical-and-214-of-1-388-queries-lost-their-evidence/194610"
+      },
+      {
+        "title": "一套用了二十年的工具，怎么换掉底层代码？",
+        "url": "https://github.com/bazelbuild/bazel/issues/32824"
+      },
+      {
+        "title": "把一次排错经历改成同事也能练的推理题",
+        "url": "https://jvns.ca/blog/2021/04/16/notes-on-debugging-puzzles/"
+      }
+    ],
+    "tools": [
+      {
+        "title": "Mock Service Worker",
+        "url": "https://github.com/mswjs/msw",
+        "project": "Mock Service Worker"
+      },
+      {
+        "title": "generate2dmap",
+        "url": "https://github.com/0x0funky/agent-sprite-forge/blob/main/skills/generate2dmap/SKILL.md",
+        "project": "generate2dmap"
+      },
+      {
+        "title": "ast-grep",
+        "url": "https://github.com/ast-grep/ast-grep",
+        "project": "ast-grep"
+      },
+      {
+        "title": "Horizon",
+        "url": "https://github.com/Thysrael/Horizon",
+        "project": "Horizon"
+      },
+      {
+        "title": "OR-Tools",
+        "url": "https://github.com/google/or-tools",
+        "project": "OR-Tools"
+      }
+    ],
+    "topic": "AI 能写软件，成品还值得买吗？",
+    "knowledge": "第一笔只收了 20 元，累计怎么已经有 50 元？",
+    "trends": [
+      {
+        "title": "编程助手开始给并行任务分配独立目录",
+        "sources": [
+          "https://code.claude.com/docs/en/common-workflows",
+          "https://cursor.com/changelog/3-0"
+        ]
+      },
+      {
+        "title": "网页上的常用按钮可以少写一段控制代码",
+        "sources": [
+          "https://developer.chrome.com/release-notes/135",
+          "https://webkit.org/blog/17640/"
+        ]
+      }
+    ],
+    "questions": [
+      "如果只能先解决一个问题，你更想消除排班冲突，还是让所有人都收到换班通知？",
+      "小工具每周省半小时，但只有作者会修，你愿意让它保管唯一的正式班表吗？"
+    ],
+    "community": [
+      {
+        "title": "编辑器用掉更多内存，还能叫轻量吗？",
+        "url": "https://www.v2ex.com/t/1267730"
+      },
+      {
+        "title": "综合得分相近，两个 AI 助手能互换吗？",
+        "url": "https://news.ycombinator.com/item?id=51062875"
+      }
+    ]
+  },
+  {
     "date": "2026-12-26",
     "title": "AI 与技术日报 · AI 跑通一次，该写成脚本吗？",
     "models": [
