@@ -1,5 +1,154 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "AI 与技术日报 · 换上显卡，报表就能早到吗？",
+    "models": [
+      {
+        "title": "跟进 25 日，Neutrino-2 现可在 64 位 Windows 和 Linux 上用 AMD、英特尔显卡跑本地推理，也能只用处理器。",
+        "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+      },
+      {
+        "title": "跟进 26 日，MLX 社区推出 Cascade-3 编程模型的 4 位版。M3 Max 短提示测试中，按需读取每秒生成约 10 个文本片段，全部载入约 70 个。",
+        "url": "https://huggingface.co/mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-OptiQ-4bit"
+      },
+      {
+        "title": "LiteRT 社区撤下 Kimi-Linear 48B 的混合精度处理器版。作者用 M4 Max 测本地问答，改用 8 位版后内存峰值从 19 GB 降到 6.9 GB。",
+        "url": "https://huggingface.co/litert-community/Kimi-Linear-48B-A3B-Instruct"
+      },
+      {
+        "title": "LiteRT 社区撤下一份可能使长回答语句错乱的 LFM2.5-VL-3B 文件。用处理器做图文问答，建议按项目说明改用修正版。",
+        "url": "https://huggingface.co/litert-community/LFM2.5-VL-3B"
+      },
+      {
+        "title": "跟进 25 日，MLX 社区发布混元 Hy4.1 flash 的 Mac 本地版，仅支持文字。作者在 M3 Max 上测得内存峰值 5.8 GB，文件占 93.5 GB。",
+        "url": "https://huggingface.co/mlx-community/Hy4.1-flash-OptiQ-2bit"
+      }
+    ],
+    "news": [
+      {
+        "title": "SK 海力士开始量产八层高带宽内存",
+        "url": "https://news.skhynix.com/cn/mass-production-hbm4e/"
+      },
+      {
+        "title": "DeepSeek 让开发者搜到助手当时执行的命令",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+      },
+      {
+        "title": "比亚迪开始分批推送天神之眼 C 城市领航",
+        "url": "https://www.ithome.com/1/048/226.htm"
+      },
+      {
+        "title": "Obsidian 首次调查，85% 的受访者在电脑和移动设备上用它",
+        "url": "https://obsidian.md/blog/state-of-obsidian-2026/"
+      },
+      {
+        "title": "开源解码器 dav1d 少叫醒空闲线程，多核机器受益更大",
+        "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/"
+      },
+      {
+        "title": "Asahi Linux 修正触控板误点，M3 电脑也能加速虚拟机",
+        "url": "https://asahilinux.org/2026/12/progress-report-7-4/"
+      },
+      {
+        "title": "LobeHub 让成员单独申请在共享设备上执行命令",
+        "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12"
+      },
+      {
+        "title": "Shotcut 开放新剪辑流程预览，从解码到导出都可在显卡上做",
+        "url": "https://github.com/mltframework/shotcut/releases/tag/v26.12.26"
+      },
+      {
+        "title": "apitrace 能录下并重放 Direct3D 12 的绘图调用",
+        "url": "https://github.com/apitrace/apitrace/releases/tag/15.0"
+      },
+      {
+        "title": "Dify 更改暂停记录格式，升级要先处理恢复任务的程序",
+        "url": "https://github.com/langgenius/dify/releases/tag/1.21.1"
+      },
+      {
+        "title": "微软工程师让 Linux 启动时跳过无关的线程池",
+        "url": "https://www.phoronix.com/news/Linux-7.5-Workqueue"
+      },
+      {
+        "title": "开发者把 Markdown 的加粗和标题规则放进字体",
+        "url": "https://krzyzanowskim.com/notosans-markdown/"
+      }
+    ],
+    "articles": [
+      {
+        "title": "怎样测到「连报错时都不够用」的内存？",
+        "url": "https://sqlite.org/testing.html"
+      },
+      {
+        "title": "助手搜错了，先翻出它真正发出的搜索词",
+        "url": "https://www.anthropic.com/research/writing-tools-for-agents"
+      },
+      {
+        "title": "英伟达占了多少芯片生产能力？先弄清分母",
+        "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+      }
+    ],
+    "tools": [
+      {
+        "title": "Hurl",
+        "url": "https://github.com/Orange-OpenSource/hurl",
+        "project": "Hurl"
+      },
+      {
+        "title": "axe-core",
+        "url": "https://github.com/dequelabs/axe-core",
+        "project": "axe-core"
+      },
+      {
+        "title": "workers-best-practices",
+        "url": "https://github.com/cloudflare/skills/blob/main/skills/workers-best-practices/SKILL.md",
+        "project": "workers-best-practices"
+      },
+      {
+        "title": "mdBook",
+        "url": "https://github.com/rust-lang/mdBook",
+        "project": "mdBook"
+      },
+      {
+        "title": "OSSU Computer Science",
+        "url": "https://github.com/ossu/computer-science",
+        "project": "OSSU Computer Science"
+      }
+    ],
+    "topic": "换上显卡，报表就能早到吗？",
+    "knowledge": "昵称看着只有三个字，怎么超过了六个字的上限？",
+    "trends": [
+      {
+        "title": "网站开始分开管理 AI 抓取资料和替人查网页",
+        "sources": [
+          "https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers",
+          "https://vercel.com/changelog/block-ai-crawlers-and-assistants-independently-with-managed-rules"
+        ]
+      },
+      {
+        "title": "软件发布平台让开发者锁定版本，防止同名文件被替换",
+        "sources": [
+          "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases",
+          "https://docs.docker.com/docker-hub/repos/manage/hub-images/immutable-tags/"
+        ]
+      }
+    ],
+    "questions": [
+      "门店九点后还会补传订单，你会先发一张标明缺口的表，还是等所有门店到齐？",
+      "一周里只有周一迟到，值得让显卡整周待命吗？"
+    ],
+    "community": [
+      {
+        "title": "Linux 桌面更好用了，功劳该算给 AI 吗？",
+        "url": "https://www.v2ex.com/t/1267985"
+      },
+      {
+        "title": "第一次做 3D 打印件，先学画图还是请 AI 改现成设计？",
+        "url": "https://news.ycombinator.com/item?id=51067585"
+      }
+    ]
+  },
+  {
     "date": "2026-12-27",
     "title": "AI 与技术日报 · AI 能写软件，成品还值得买吗？",
     "models": [
