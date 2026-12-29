@@ -1,5 +1,147 @@
 [
   {
+    "date": "2026-12-30",
+    "title": "AI 与技术日报 · 测自动续费，得用真订单吗？",
+    "models": [
+      {
+        "title": "字节跳动开放 SeedWorld 1.0 预览。可指定物体轨迹、切换镜头，在模拟场景中训练机器人，目前仅限受邀企业。",
+        "url": "https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83?view_from=content_recommend"
+      },
+      {
+        "title": "LiteRT 社区更新 Sopro v2 turbo 语音合成文件。M4 Max 预热后读同一句英文问候，首段音频从 497 毫秒缩到 215 毫秒。",
+        "url": "https://huggingface.co/litert-community/sopro-v2-turbo"
+      },
+      {
+        "title": "跟进 25 日的 Agent-Venus。MLX 社区新增 35BA3B 的 4 位压缩版，方便在苹果芯片电脑上测试能看图、用浏览器的助手。含视觉组件占磁盘 33.4 GB。",
+        "url": "https://huggingface.co/mlx-community/Agent-Venus-35BA3B-OptiQ-4bit"
+      }
+    ],
+    "news": [
+      {
+        "title": "谷歌确认有人从测试环境复制了代码",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      },
+      {
+        "title": "腾讯小元登陆安卓应用商店，使用仍需邀请",
+        "url": "https://www.ithome.com/1/049/362.htm"
+      },
+      {
+        "title": "Phoronix 用游戏和本地 AI 对照测试三家显卡",
+        "url": "https://www.phoronix.com/review/linux-graphics-eoy2026"
+      },
+      {
+        "title": "三星把办公助手 Spica 带进消费电子部门",
+        "url": "https://www.etnews.com/20261229000361"
+      },
+      {
+        "title": "niri 让应用在切到后台后也能响应快捷键",
+        "url": "https://github.com/niri-wm/niri/releases/tag/v26.12"
+      },
+      {
+        "title": "PocketNT 恢复了在安卓上补装 32 位 Windows 支持的功能",
+        "url": "https://github.com/everettjf/PocketNT/releases/tag/v0.2.11"
+      },
+      {
+        "title": "SBCL 改写了逐步调试程序的方式",
+        "url": "https://sbcl.org/news.html"
+      },
+      {
+        "title": "东京大学团队用窗边自然光拍到手部静脉",
+        "url": "https://techxplore.com/news/2026-12-flexible-sensor-reveals-veins-pulse.html"
+      },
+      {
+        "title": "Coforge 让保险团队逐项追溯 AI 生成材料的依据",
+        "url": "https://nsearchives.nseindia.com/corporate/COFORGE_29122026110110_IntimationofPressReleasellDecember292026signed.pdf#page=2"
+      },
+      {
+        "title": "瑞莎开放双足机器人 mcDuck 开发套件预售",
+        "url": "https://www.ithome.com/1/049/419.htm"
+      },
+      {
+        "title": "Proofsheet 把视频审片安排到每个镜头",
+        "url": "https://news.ycombinator.com/item?id=51109091"
+      },
+      {
+        "title": "fiche 把多个 AI 服务的对话放进同一个检索框",
+        "url": "https://news.ycombinator.com/item?id=51108949"
+      }
+    ],
+    "articles": [
+      {
+        "title": "邮件找到了，多出来的系统谁来养？",
+        "url": "https://sspai.com/post/121803"
+      },
+      {
+        "title": "C++ 项目找到了旧的编译结果，为什么还得等？",
+        "url": "https://ozgurakkurt.com/blog/cpp-build-system/"
+      },
+      {
+        "title": "播放器显示“准备中”，用户到底还要等几秒？",
+        "url": "https://sspai.com/post/121579"
+      }
+    ],
+    "tools": [
+      {
+        "title": "expo-upgrade",
+        "url": "https://github.com/expo/skills/blob/main/plugins/expo/skills/expo-upgrade/SKILL.md",
+        "project": "expo-upgrade"
+      },
+      {
+        "title": "Testcontainers for Java",
+        "url": "https://github.com/testcontainers/testcontainers-java",
+        "project": "Testcontainers for Java"
+      },
+      {
+        "title": "sqlc",
+        "url": "https://github.com/sqlc-dev/sqlc",
+        "project": "sqlc"
+      },
+      {
+        "title": "just",
+        "url": "https://github.com/casey/just",
+        "project": "just"
+      },
+      {
+        "title": "Logseq",
+        "url": "https://github.com/logseq/logseq",
+        "project": "Logseq"
+      }
+    ],
+    "topic": "测自动续费，得用真订单吗？",
+    "knowledge": "知道书名却不知道书架号，为什么查起来更慢？",
+    "trends": [
+      {
+        "title": "发布任务排起队，团队可以决定哪一次能被跳过",
+        "sources": [
+          "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+          "https://docs.gitlab.com/ci/resource_groups/"
+        ]
+      },
+      {
+        "title": "网站想让翻页更连贯，可以保留普通链接",
+        "sources": [
+          "https://developer.chrome.com/docs/web-platform/view-transitions/cross-document",
+          "https://webkit.org/blog/16301/webkit-features-in-safari-18-2/",
+          "https://webkit.org/blog/17818/announcing-interop-2026/"
+        ]
+      }
+    ],
+    "questions": [
+      "取消已经成功，扣款程序暂时查不到记录，读者还能看多久？",
+      "只够保留三项排查信息，你会留下什么？"
+    ],
+    "community": [
+      {
+        "title": "AI 会员该按月续，还是用完免费额度再说？",
+        "url": "https://sspai.com/bullet/1797225563"
+      },
+      {
+        "title": "用了编程助手，还要每天留一段时间手写吗？",
+        "url": "https://news.ycombinator.com/item?id=51107861"
+      }
+    ]
+  },
+  {
     "date": "2026-12-29",
     "title": "AI 与技术日报 · AI 做的表，改一格还对吗？",
     "models": [
