@@ -1,5 +1,158 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "AI 与技术日报 · 照片都拷走了，相册还在吗？",
+    "models": [
+      {
+        "title": "Qwen-Audio-4-ASR 上线，会议转写可标出不同发言人，实时区分说话人仍需邀请。北京区实时识别按每秒 0.00025 元计，计费一小时合 0.9 元。",
+        "url": "https://help.aliyun.com/zh/model-studio/asr-model"
+      },
+      {
+        "title": "Qwen-Image-3.5 上线，可接着上一轮修改图片，支持多张参考图和透明背景，适合给同一款商品换背景、做图标。",
+        "url": "https://help.aliyun.com/zh/model-studio/image-model/"
+      },
+      {
+        "title": "Kanti Tiny 公布英文朗读内存实测。含引擎约 254 KB，可在小型芯片上播报提示。在苹果 M4 上朗读单句，整个桌面进程峰值约 1.6 MB，这个数不能直接套到芯片上。",
+        "url": "https://kantiai.com/"
+      },
+      {
+        "title": "千问 Qwen-Audio-4-Live 支持用户随时打断，也能在等待工具结果时继续对话。同日上架的 TTS 版可指定朗读时长和重音，方便给教程配音。",
+        "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+      },
+      {
+        "title": "蚂蚁团队更新 LLaDA3.0-Live 的公开模型文件。中英文助手说话时仍能听人插话、接收更正，完整对话示例需一张支持 BF16 这种数字格式的显卡。",
+        "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+      },
+      {
+        "title": "Unsloth 更新 Qwen4-35B-A3B 压缩文件。按项目说明，配合其桌面工具把部分数据放在固态硬盘上，18 GB 内存可运行 3 位版本。已有旧版需重新下载。",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+      }
+    ],
+    "news": [
+      {
+        "title": "独立浏览器 Ladybird 登陆 Windows",
+        "url": "https://ladybird.org/posts/windows-alpha/"
+      },
+      {
+        "title": "TRAE 让一组 AI 助手直接使用本机开发环境",
+        "url": "https://www.ithome.com/1/050/050.htm"
+      },
+      {
+        "title": "深度操作系统 deepin 27 可以离线听写和润色",
+        "url": "https://www.deepin.org/zh/deepin-27-0-0-release/"
+      },
+      {
+        "title": "欢喜云公布云相册停服和取回数据的两个日期",
+        "url": "https://www.ithome.com/1/049/276.htm"
+      },
+      {
+        "title": "Withings 决定撤回影响部分安卓用户的检查",
+        "url": "https://support.withings.com/hc/en-us/community/posts/54581480694033"
+      },
+      {
+        "title": "John Leitch 把 Windows 3.1 的一批程序搬进浏览器",
+        "url": "https://news.ycombinator.com/item?id=51104864"
+      },
+      {
+        "title": "1X 开始交付 NEO，首批仅限已预订的员工亲友",
+        "url": "https://www.1x.tech/discover/1x-delivery-update"
+      },
+      {
+        "title": "Linux 改进 Ceph 存储系统的并发读写",
+        "url": "https://github.com/torvalds/linux/commit/86882400f06c78d6b0d771eb448004badd9c4b87"
+      },
+      {
+        "title": "openPangu 汇总昇腾 950 和 A3 的六个实践仓库",
+        "url": "https://gitcode.com/openpangu"
+      },
+      {
+        "title": "Armbian 简化了在 Linux 上给高通开发板装系统的步骤",
+        "url": "https://blog.armbian.com/armbian-imager-turns-one/"
+      },
+      {
+        "title": "Frore 在相同尺寸下提高了 AirJet 的散热能力",
+        "url": "https://www.froresystems.com/products/airjet-r-mini-g3"
+      },
+      {
+        "title": "华擎把多屏调节菜单搬到了 Windows 桌面",
+        "url": "https://www.asrock.com/news/index.asp?iD=5885"
+      }
+    ],
+    "articles": [
+      {
+        "title": "多个助手要改同一个文件，谁先停下来搭接口？",
+        "url": "https://arxiv.org/html/2612.34628"
+      },
+      {
+        "title": "每个线程都只改自己的数字，为什么多读一个字节就变慢？",
+        "url": "https://orlp.net/blog/spooky-false-sharing/"
+      },
+      {
+        "title": "自己做的两套快捷键，作者后来更常用哪套？",
+        "url": "https://sspai.com/post/121562"
+      }
+    ],
+    "tools": [
+      {
+        "title": "Impeccable",
+        "url": "https://github.com/pbakaus/impeccable/blob/main/plugin/skills/impeccable/SKILL.md",
+        "project": "Impeccable"
+      },
+      {
+        "title": "ty",
+        "url": "https://github.com/astral-sh/ty",
+        "project": "ty"
+      },
+      {
+        "title": "OpenAI Agents SDK",
+        "url": "https://github.com/openai/openai-agents-python",
+        "project": "OpenAI Agents SDK"
+      },
+      {
+        "title": "K9s",
+        "url": "https://github.com/derailed/k9s",
+        "project": "K9s"
+      },
+      {
+        "title": "JupyterLite",
+        "url": "https://github.com/jupyterlite/jupyterlite",
+        "project": "JupyterLite"
+      }
+    ],
+    "topic": "照片都拷走了，相册还在吗？",
+    "knowledge": "64 次改动里，哪一次让导出的表格多了一行？",
+    "trends": [
+      {
+        "title": "AI 助手开始按需查找工具说明",
+        "sources": [
+          "https://developers.openai.com/api/docs/guides/tools-tool-search/",
+          "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/tool-search-tool"
+        ]
+      },
+      {
+        "title": "测试第二次跑过了，发布流程也能亮红灯",
+        "sources": [
+          "https://playwright.dev/docs/api/class-testconfig",
+          "https://pytest-rerunfailures.readthedocs.io/stable/cli.html"
+        ]
+      }
+    ],
+    "questions": [
+      "如果只能选一种版本归档，你会给合影留原片，还是留家人熟悉的调亮版？",
+      "新库里每段视频都能播放，但从旅行相册里找不到，还算搬完了吗？"
+    ],
+    "community": [
+      {
+        "title": "为了让 AI 更好地做游戏，值得自己写引擎吗？",
+        "url": "https://www.v2ex.com/t/1268879"
+      },
+      {
+        "title": "技术博客改用 RSS 订阅，能替代社交平台吗？",
+        "url": "https://news.ycombinator.com/item?id=51123718"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "title": "AI 与技术日报 · 测自动续费，得用真订单吗？",
     "models": [
