@@ -1,5 +1,162 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "AI 与技术日报 · 讲义能离线看，改错后怎么办？",
+    "models": [
+      {
+        "title": "谷歌云 Gemini 3.6、3.7、3.8 Flash 全球标准价调整。每百万词元（模型处理内容的计量单位）输入从 0.75 涨到 1.50 美元，文本输出从 3.75 涨到 7.50 美元。",
+        "url": "https://cloud.google.com/model-garden/pricing"
+      },
+      {
+        "title": "Gemini 3.8 Flash TTS 语音合成恢复标准价。按谷歌估算，每生成 10 秒语音的输出费从 0.00225 涨至 0.0045 美元，配音还要另算文本输入费。",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      {
+        "title": "蚂蚁数科公布 LingDT-Decision-Fast-1.1 多选能力。一次给出全部候选项，允许选多项或一项都不选，适合给同时涉及退货和物流的工单打标签。",
+        "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"
+      },
+      {
+        "title": "SpaceX 开放 Grok 5 测试申请，面向编程、工程分析和知识工作。测试期开发接口价格打五折，需要申请加入。",
+        "url": "https://spacexsi.com/news/grok-5"
+      },
+      {
+        "title": "River AI 发布 River-1-Base 并开放模型权重。一次能读入约 100 万词元，供研究团队继续训练、测试长文档处理能力，属于基础模型。",
+        "url": "https://river.ai/river-1-base"
+      },
+      {
+        "title": "跟进 12 月 27 日报道，蚂蚁开放 Ling-3.3-flash 的四位压缩版 MXFP4。部署团队可参考新配置，官方长文档示例仍用到四张 H200 显卡。",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash-mxfp4"
+      },
+      {
+        "title": "蚂蚁开源 LLaDA3.0-Air-Preview 图文预览版。它能同时起草多个词元再自行核对，读图时不必另配起草模型。官方尚未验证接近百万词元时的图文准确率。",
+        "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview"
+      }
+    ],
+    "news": [
+      {
+        "title": "OpenAI 确认关闭分析后，Codex 仍曾上传代码改动",
+        "url": "https://github.com/openai/codex/issues/71902"
+      },
+      {
+        "title": "llama.cpp 让内存放不下的计算模块可以从磁盘调入",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+      },
+      {
+        "title": "Kimi Code 把项目工具和通用工具分开管理",
+        "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0"
+      },
+      {
+        "title": "Hugging Face 推出能按指标找数据的 Banyan",
+        "url": "https://huggingface.co/blog/agentic-resource-discovery"
+      },
+      {
+        "title": "谷歌将从两代 Pixel 手机撤下拍摄指导",
+        "url": "https://9to5google.com/2026/12/29/pixel-10-11-camera-coach/"
+      },
+      {
+        "title": "Phoronix 用同一张英特尔显卡复测一年的软件变化",
+        "url": "https://www.phoronix.com/review/intel-arc-battlemage-linux-2026"
+      },
+      {
+        "title": "三星账户团队让 AI 提方案，另用程序执行",
+        "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/"
+      },
+      {
+        "title": "AOSStudio 让更多 ARM 电脑能直接开发安卓应用",
+        "url": "https://github.com/aosstudio/studio/releases/tag/v2026.2.2-1"
+      },
+      {
+        "title": "摩尔线程推出配备 96 GB 显存的 MTT S180 显卡",
+        "url": "https://www.ithome.com/1/048/936.htm"
+      },
+      {
+        "title": "iDroid 降低了部分安卓手机运行苹果应用时的图形内存占用",
+        "url": "https://github.com/tiann/iDroid/releases/tag/v0.15.0"
+      },
+      {
+        "title": "Nimony 发布首个稳定版，承诺第六代内保持编译兼容",
+        "url": "https://nimony.org/version_6_0_0.html"
+      },
+      {
+        "title": "Geoffrey Huntley 展示了 9,502 种编程语言的接力",
+        "url": "https://ghuntley.com/quine/"
+      }
+    ],
+    "articles": [
+      {
+        "title": "让 AI 找性能瓶颈前，先告诉它同事在改什么",
+        "url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html"
+      },
+      {
+        "title": "把 AI 的提问攒到一起，为什么反而拖慢了交付？",
+        "url": "https://linux.do/t/topic/3438378"
+      },
+      {
+        "title": "排序后数字都对了，两个相同的数还分得清吗？",
+        "url": "https://orlp.net/blog/anchorsort/"
+      }
+    ],
+    "tools": [
+      {
+        "title": "picgrep",
+        "url": "https://github.com/sunmodza/picgrep/blob/9d15c8ad1cbafb1076511ab5023ecebb56aa4125/skills/picgrep/SKILL.md",
+        "project": "picgrep"
+      },
+      {
+        "title": "Buf CLI",
+        "url": "https://github.com/bufbuild/buf",
+        "project": "Buf CLI"
+      },
+      {
+        "title": "act",
+        "url": "https://github.com/nektos/act",
+        "project": "act"
+      },
+      {
+        "title": "Grafana k6",
+        "url": "https://github.com/grafana/k6",
+        "project": "Grafana k6"
+      },
+      {
+        "title": "Raxis",
+        "url": "https://github.com/pgmesa/raxis",
+        "project": "Raxis"
+      }
+    ],
+    "topic": "讲义能离线看，改错后怎么办？",
+    "knowledge": "平均只等 0.3 秒，为什么有人要等 5 秒？",
+    "trends": [
+      {
+        "title": "排查故障，AI 助手开始自己找证据",
+        "sources": [
+          "https://docs.sentry.io/product/sentry-mcp/",
+          "https://docs.datadoghq.com/bits_ai/mcp_server/"
+        ]
+      },
+      {
+        "title": "代码合并前，团队开始把排在前面的改动一起测",
+        "sources": [
+          "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+          "https://docs.gitlab.com/ci/pipelines/merge_trains/"
+        ]
+      }
+    ],
+    "questions": [
+      "如果这次勘误会改变得分，应该打断正在答题的人吗？",
+      "本章还有一段很大的讲解视频，没下载它，能说“已离线保存”吗？"
+    ],
+    "community": [
+      {
+        "title": "让 AI 做年度复盘，直言批评就更可信吗？",
+        "url": "https://www.v2ex.com/t/1268949"
+      },
+      {
+        "title": "纯文本表格应该按固定宽度排，还是用制表符分列？",
+        "url": "https://news.ycombinator.com/item?id=51104900"
+      }
+    ]
+  },
+  {
     "date": "2026-12-31",
     "title": "AI 与技术日报 · 照片都拷走了，相册还在吗？",
     "models": [

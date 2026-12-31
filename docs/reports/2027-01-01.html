@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 与技术日报 · 2027-01-01｜讲义能离线看，改错后怎么办？</title>
+<meta name="description" content="从一份离线讲义看网页的版本更新。另读 Codex 的数据上传问题、Kimi Code 的项目设置、AI 查原始数据的方法，以及平均等待时间会掩盖什么。">
+<script>
+(() => {
+  const key = 'daily-reports:theme'
+  const root = document.documentElement
+  const media = matchMedia('(prefers-color-scheme: dark)')
+  let preference = 'system'
+  const apply = value => {
+    preference = ['light','dark'].includes(value) ? value : 'system'
+    root.dataset.theme = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference
+    document.querySelectorAll('[data-mode]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.mode === preference)))
+  }
+  const load = () => {
+    try { apply(localStorage.getItem(key)) } catch { apply(preference) }
+  }
+  load()
+  media.addEventListener('change', () => apply(preference))
+  addEventListener('storage', e => { if (e.key === key || !e.key) load() })
+  addEventListener('pageshow', load)
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(preference)
+    document.querySelectorAll('[data-mode]').forEach(b => {
+      b.onclick = () => {
+        apply(b.dataset.mode)
+        try { localStorage.setItem(key, preference) } catch {}
+      }
+    })
+  })
+})()
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#fdfdff;--surface:#fff;--ink:#161827;--copy:#34374a;--sub:#62667c;
+  --line:#e5e6ef;--accent:#5745df;--soft:#efedff;--well:#f5f5fa;
+  --head:rgba(253,253,255,.95);--shadow:0 3px 10px #28245409;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --measure:min(1080px,89%);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10111a;--surface:#191b28;--ink:#f5f5fc;--copy:#d7d9e8;--sub:#aaaec7;
+  --line:#303345;--accent:#b0a6ff;--soft:#29264b;--well:#202233;
+  --head:rgba(16,17,26,.95);--shadow:0 4px 12px #0001;
+}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--copy);font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+::selection{background:#cfc8ff;color:#24165f}
+h1,h2,h3,h4,p,figure{margin:0}
+p,.desc,.source{ text-wrap:pretty }
+h2,h3,h4{min-width:0}
+h1,h2,h3,h4,strong,b{color:var(--ink);line-height:1.45;font-weight:670;text-wrap:pretty}
+p+p{margin-top:12px}
+a{color:var(--accent);text-decoration:none;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{background:var(--surface);border:1px solid var(--line);padding:6px 13px;border-radius:8px;font-size:14px;font-weight:560}
+button:hover{color:var(--accent);background:var(--soft)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,.meta,.note{color:var(--sub);font-size:14px}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+header,.cover,footer,.nav-inner,main{width:var(--measure);margin-inline:auto}
+header,footer,.nav,.row,.section-title,.brand,.controls,.archive-link,.facts,.actions,.modes,.quick a,.kicker,.jump,.issue-link{display:flex;align-items:center;gap:12px}
+header,footer,.nav,.row,.issue-link{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand{font-weight:740;font-size:20px;color:var(--ink);gap:11px;letter-spacing:-.04em}
+.mark{width:33px;height:33px;flex:none}
+.brand:hover,.jump:hover,.quick a:hover,.nav a:hover,.issue-link:hover,.archive-link:hover{text-decoration:none}
+.controls{gap:26px}
+.archive-link{font-size:14px;font-weight:530;gap:7px;color:var(--copy)}
+.archive-link:hover{color:var(--accent)}
+.modes{gap:3px;padding:4px;background:var(--well);border-radius:12px}
+.modes button{display:grid;place-items:center;background:none;border:0;color:var(--sub);width:34px;height:30px;padding:0}
+.modes button:hover,.modes button[aria-pressed=true]{color:var(--accent);background:var(--surface);box-shadow:var(--shadow)}
+.modes .icon{width:17px;height:17px}
+.hero{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:2%;padding:47px 0 49px;position:relative}
+.kicker{font:550 14px/1.6 var(--mono);color:var(--sub);letter-spacing:.012em;gap:15px;flex-wrap:wrap}
+.kicker strong,.idx{font:650 14px/1.5 var(--mono);letter-spacing:.035em;color:var(--accent)}
+.kicker strong{display:inline-flex;align-items:center;gap:10px}
+.kicker strong:before{content:"";width:22px;height:2px;background:currentColor}
+.kicker time{padding-left:15px;border-left:1px solid var(--line);text-wrap:balance}
+.hero h1{font-size:clamp(42px,4.55vw,61px);line-height:1.2;margin:20px 0 18px;letter-spacing:-.055em;font-weight:760}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--sub);font-size:17px;max-width:29em;line-height:1.85;text-wrap:balance}
+.hero>*{min-width:0}
+.art{position:relative;isolation:isolate;pointer-events:none}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#7762ff20,transparent);z-index:-1}
+.art svg,.art img{width:100%;height:auto;display:block}
+.actions{margin-top:26px;gap:22px;flex-wrap:wrap}
+.jump{background:#5947e8;color:#fff;font-weight:600;font-size:15px;padding:10px 19px;gap:12px;border-radius:10px;box-shadow:0 3px 6px #4c36cf16}
+.jump:hover{background:#4632cb}
+.facts{gap:8px;color:var(--sub);font-size:14px}
+.facts .icon{width:16px;height:16px}
+nav{position:sticky;top:0;z-index:5;background:var(--head);backdrop-filter:blur(15px);border-block:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:18px}
+.nav{width:100%;min-width:0;position:relative;overflow-x:auto;scrollbar-width:none;gap:29px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;position:relative;color:var(--sub);font-weight:550;font-size:15px;padding:15px 0}
+.nav a:hover,.nav a.active{color:var(--accent)}
+.nav a.active:after{content:"";position:absolute;bottom:0;inset-inline:0;height:3px;background:currentColor;border-radius:5px}
+#bar{background:var(--accent);height:2px;position:absolute;top:0;width:0}
+section{padding:50px 0 8px}
+.section-title{margin-bottom:21px;gap:14px}
+.idx{background:var(--soft);border-radius:8px;min-width:34px;line-height:31px;text-align:center}
+h2{font-size:clamp(24px,2.25vw,30px);letter-spacing:-.035em}
+.section-title small{margin-left:auto;text-align:right;text-wrap:balance;max-width:48%}
+.quick{border-block:1px solid var(--line)}
+.quick a{padding:15px 4px;gap:18px;color:var(--copy)}
+.quick a+a{border-top:1px solid var(--line)}
+.quick .topic{display:flex;align-items:center;color:var(--accent);gap:12px;flex:none}
+.quick .topic b{color:var(--ink);font-size:15px}
+.quick .topic .icon{width:19px;height:19px}
+.quick .ahead{margin-left:auto;color:var(--sub)}
+@media(min-width:731px){
+  .quick .topic{width:124px}
+  .quick a{align-items:baseline}
+  .quick .ahead{align-self:start;margin-top:5px}
+  @supports(grid-template-columns:subgrid){
+    .quick{display:grid;grid-template-columns:fit-content(145px) minmax(0,1fr) 26px;column-gap:18px}
+    .quick a{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+    .quick .topic{width:auto;min-width:0}
+  }
+}
+.quick a:hover,.quick a:hover .ahead,.quick a:hover b{color:var(--accent)}
+h3{font-size:21px;letter-spacing:-.018em;margin:12px 0 10px}
+h4{font-size:19px;margin:25px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid article,.think,.sheet{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(19px,2.1vw,28px);box-shadow:var(--shadow)}
+.grid article{display:flex;flex-direction:column;align-items:flex-start}
+.grid article>*{min-width:0;max-width:100%}
+.grid article>h3:first-child{margin-top:0}
+.grid article>h3{font-size:clamp(19px,1.8vw,21px);text-wrap:balance}
+.grid article>.row{align-self:start}
+.grid article>.by{font:13px/1.6 system-ui,sans-serif;text-wrap:balance}
+.grid:not(.trio)>article:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:941px){.trio:has(>article:last-child:not(:nth-child(3n))){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trio:has(>article:last-child:not(:nth-child(3n)))>article:last-child:nth-child(odd){grid-column:1/-1}
+/* Each card shares its row's metadata, title, summary, takeaway and sources.
+   Trends start at the title. A single column always uses natural content height. */
+@media(min-width:731px){
+  @supports(grid-template-rows:subgrid){
+    .grid>article{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+    .grid>article:has(>h3:first-child){grid-row:span 4}
+    .grid>article>.links{margin-top:0}
+  }
+}
+.row{width:100%;flex-wrap:wrap;gap:6px 12px}.row .by{margin-left:auto}
+.badge{display:inline-block;font-size:13px;line-height:1.6;background:var(--soft);color:var(--accent);font-weight:600;border-radius:6px;padding:3px 9px}
+.by{font:13px/1.5 var(--mono);color:var(--sub)}
+.note{margin-bottom:16px}
+.value{color:var(--sub);margin:12px 0 0}
+.value b{color:var(--accent);margin-right:8px;font-size:.95em}
+.links{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;width:100%;margin-top:auto;padding-top:17px}
+.source{display:inline-block;font-size:14px;font-weight:600;max-width:100%;min-width:0}
+.source:after{content:" ↗"}
+article:target{outline:2px solid var(--accent);outline-offset:2px}
+summary{font-weight:590;color:var(--accent);font-size:15px;padding:12px 0;list-style:none;display:flex;align-items:center;gap:12px;text-wrap:pretty}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:-4px 4px 0}
+details[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+.fold{margin-top:18px}
+.fold>summary{border-radius:10px;text-align:center;justify-content:center;background:var(--well);padding-inline:14px;text-wrap:balance}
+.fold[open]>summary{margin-bottom:18px}
+.tools article{display:grid;grid-template-columns:minmax(175px,1fr) minmax(0,2.45fr);gap:30px;padding:25px 0;border-top:1px solid var(--line)}
+.tools article>div{min-width:0}
+.tools article>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+.tools b{display:block;line-height:1.6;margin-bottom:6px}
+.tools small{line-height:1.55}
+.tools .links{padding-top:10px}
+.tools h3{font-size:21px;margin:8px 0 4px}
+.tools p{max-width:44em}
+.sheet{padding:clamp(22px,4vw,54px)}
+.prose{max-width:745px;margin:auto;font-size:17px;line-height:1.95}
+.prose h3{font-size:clamp(24px,3vw,34px);margin-top:0}
+.prose h4{font-size:21px;margin-top:32px}
+.prose .lead{font-size:18px;background:var(--soft);border-radius:10px;padding:15px 20px;margin:22px 0 26px;color:var(--ink)}
+.prose .links{border-top:1px solid var(--line);margin-top:28px}
+code{font: .92em var(--mono)}
+pre{font:14px/1.75 var(--mono);padding:22px;overflow:auto;background:#181929;color:#e7e9ff;border-radius:12px;tab-size:4}
+pre code{font:inherit}
+footer .stamp{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center}
+.stamp time{white-space:nowrap}
+footer [rel=prev]{min-width:0;text-wrap:pretty}
+footer:has([rel=prev]){display:grid;grid-template-columns:auto minmax(0,1fr) fit-content(40%) auto;gap:12px 22px}
+footer{border-top:1px solid var(--line);flex-wrap:wrap;margin-top:48px;padding:22px 0 42px;font-size:14px;color:var(--sub)}
+#toplink{display:block;flex:none;width:34px;height:34px;font:19px/32px system-ui;text-align:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:50%}
+.archive .hero{border-bottom:1px solid var(--line)}
+.issue-link{padding:18px 4px;border-bottom:1px solid var(--line)}
+.issue-link time{font:600 17px var(--mono);color:var(--ink)}
+.issue-link:hover time{color:var(--accent)}
+.issue-link span{font-size:14px}
+#toplink[hidden]{visibility:hidden}
+@media(max-width:960px){
+  footer:has([rel=prev]){grid-template-columns:minmax(0,1fr) auto}
+  footer [rel=prev]{grid-column:1/-1;grid-row:2}
+  footer .stamp{grid-column:1/-1;grid-row:3;justify-content:flex-start;font-size:13px}
+}
+@media(max-width:940px){
+  :root{--measure:91%}
+  .hero{grid-template-columns:1.28fr 1fr;padding:35px 0}
+  .trio{grid-template-columns:1fr}
+  .grid.trio>article{display:flex;grid-row:auto}
+  .grid.trio>article>.links{margin-top:auto}
+  .hero p{font-size:16px}.actions{gap:15px}.facts{font-size:13px}
+  .nav{gap:24px}.section-title small{font-size:13px}
+}
+@media(max-width:730px){
+  :root{--measure:90%}
+  header{height:66px}.brand{gap:7px;font-size:17px}.mark{width:26px;height:26px}
+  .controls{gap:12px}.archive-link .long{display:none}.archive-link{padding:6px 0}.modes{padding:3px;gap:1px}.modes button{width:32px;height:31px}
+  .hero{grid-template-columns:minmax(0,1.76fr) minmax(0,1fr);column-gap:0;row-gap:0;padding:28px 0 26px}
+  .hero>div:first-child{display:contents}
+  .hero .kicker,.hero p,.hero .actions{grid-column:1/-1}
+  .hero h1{grid-area:2/1;margin:19px 0 16px;line-height:1.28;font-size:clamp(29px,6.6vw,41px)}
+  .art{grid-area:2/2;width:100%;max-width:210px;justify-self:center;margin:6px 0}
+  .art svg,.art img{max-width:100%}
+  .kicker,.kicker strong{font-size:12px;gap:8px}.kicker strong:before{width:16px}.kicker time{padding-left:10px}
+  .hero p{font-size:15.5px;max-width:none}.actions{gap:16px;margin-top:21px}.jump{font-size:14px;padding:9px 14px;gap:8px}
+  .facts{font-size:13px;gap:6px}.facts .extra{display:none}
+  .nav-inner{width:100%;padding-right:5%;gap:8px}
+  .nav{padding-inline:5vw 4vw;gap:19px;mask-image:linear-gradient(90deg,transparent,#000 5vw calc(100% - 4vw),transparent)}.nav a{font-size:14px;padding:12px 0}
+  section{padding-top:32px}.section-title{margin-bottom:15px;gap:10px}.idx{font-size:13px;line-height:27px;min-width:30px}
+  h2{font-size:22px}h3{font-size:19px}.section-title small{display:none}
+  .quick a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:15px;line-height:1.73;padding:14px 0}
+  .quick .topic{gap:8px;min-width:0}.quick .ahead{grid-column:2;grid-row:1}.quick .desc{grid-column:1/-1}
+  .grid,.tools article{grid-template-columns:1fr;gap:14px}.tools article{gap:10px}
+  .tools h3{font-size:20px;margin:7px 0 3px}.sheet{padding:0;border:none;background:none;box-shadow:none}.prose{font-size:16px}.prose .lead{font-size:16px}
+  pre{font-size:13px;padding:15px}.meta,.note{font-size:13px}
+  .archive .hero h1{margin:25px 0}
+  footer{margin-top:34px}
+}
+@media(max-width:380px){.brand{font-size:15px}.controls{gap:8px}.mark{width:23px}.modes button{width:29px}.hero h1{font-size:29px}.facts{font-size:12px}}
+@media print{.grid>article{display:block}nav,#toplink,.jump,button,.controls,.art{display:none}.hero,.grid{display:block}.grid article{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:white}body{background:white;color:black}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  color-scheme:dark;
+  --bg:#10111a;--surface:#191b28;--ink:#f5f5fc;--copy:#d7d9e8;--sub:#aaaec7;
+  --line:#303345;--accent:#b0a6ff;--soft:#29264b;--well:#202233;
+  --head:rgba(16,17,26,.95);--shadow:0 4px 12px #0001;
+}}
+
+.bulletin{width:var(--measure);margin:0 auto 23px;display:flex;align-items:center;gap:18px;padding:8px 12px 8px 17px;background:var(--well);border-radius:12px}
+.bulletin strong{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:14px;flex:none}
+.bulletin strong .icon{width:16px;height:16px}
+.reel{min-width:0;flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.reel a{display:flex;align-items:center;color:var(--copy);font-size:15px;gap:12px;line-height:1.6;flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.reel a:hover{color:var(--accent)}
+.reel a span{min-width:0;text-wrap:balance}
+.reel time,.position{font:13px var(--mono);color:var(--sub);flex:none}
+.reel .icon{width:14px;height:14px;color:var(--sub)}
+.bulletin.ready .reel{overflow:visible;display:grid;grid-template-columns:minmax(0,1fr)}
+.bulletin.ready .reel a{grid-area:1/1;visibility:hidden;pointer-events:none}
+.bulletin.ready .reel a.current{visibility:visible;pointer-events:auto}
+.bulletin.ready .reel a.shift{animation:scroll-in .32s ease-out}
+@keyframes scroll-in{from{transform:translateY(.48em);opacity:.05}to{transform:none;opacity:1}}
+.transport{flex:none;display:flex;gap:2px;align-items:center}
+.transport[hidden],.bulletin[hidden]{display:none}
+.position{margin-right:7px;text-align:center;min-width:5ch}
+.transport button{display:grid;place-items:center;background:transparent;border:0;padding:0;width:32px;height:32px}
+.transport button:hover{background:var(--surface)}
+.transport .icon{width:16px;height:16px}
+.qbox{margin-top:32px;border-top:1px solid var(--line)}
+.qbox h4{margin-top:23px}
+.qbox summary{font-size:16px;line-height:1.75;justify-content:space-between}
+.qbox details+details{border-top:1px solid var(--line)}
+.qbox details p{padding:0 0 16px}.qbox .note{margin-bottom:4px}
+.cover .hero{padding:36px 0 30px}
+.cover .hero h1{font-size:clamp(40px,4.05vw,54px)}
+@media(max-width:940px){.bulletin{gap:12px}.reel a{gap:9px;font-size:14px}.cover .hero{padding:32px 0 28px}.cover .hero h1{font-size:38px}}
+@media(max-width:730px){
+  .cover .hero{padding:28px 0 24px}.cover .hero h1{font-size:clamp(29px,6.6vw,41px)}
+  .bulletin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;padding:3px 9px 8px 14px;margin-bottom:19px;border-radius:11px}
+  .bulletin strong{gap:7px;font-size:13px;white-space:nowrap}.position{font-size:12px;margin-right:5px}
+  .reel{grid-column:1/-1;grid-row:2}.reel a{gap:7px;font-size:13.5px;align-items:baseline}
+  .reel time{font-size:12px}.reel .icon{display:none}
+  .transport{grid-row:1;grid-column:2}.transport button{width:33px;height:33px}
+  .qbox h4{font-size:19px}.prose h3{font-size:23px}
+}
+@media(max-width:380px){.cover .hero h1{font-size:clamp(24px,7.1vw,27px)}}
+@media(prefers-reduced-motion:reduce){.bulletin.ready .reel a.shift{animation:none}}
+@media print{.transport{display:none}.bulletin,.bulletin.ready .reel{display:block}.bulletin.ready .reel a{visibility:visible;display:block}}
+</style>
+</head>
+<body id="top">
+<header><span class="brand"><svg viewBox="0 0 32 32" class="mark" aria-hidden="true"><path d="M1 22 16 14 31 22 16 30Z" fill="#A29BFF"/><path d="M1 16 16 8 31 16 16 24Z" fill="#7666FC" stroke="var(--bg)" stroke-width="1.2"/><path d="M1 10 16 2 31 10 16 18Z" fill="#5342EA" stroke="var(--bg)" stroke-width="1.2"/></svg>AI 与技术日报</span><div class="controls"><a class="archive-link" href="../" aria-label="日报归档"><svg viewBox="0 0 24 24" class="icon archive" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1.5"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg><span class="long">日报归档</span></a><div role="group" aria-label="外观" class="modes"><button type="button" data-mode="light" aria-label="浅色模式" title="浅色模式"><svg viewBox="0 0 24 24" class="icon light" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button><button type="button" data-mode="dark" aria-label="深色模式" title="深色模式"><svg viewBox="0 0 24 24" class="icon dark" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg></button><button type="button" data-mode="system" aria-label="跟随系统" title="跟随系统"><svg viewBox="0 0 24 24" class="icon system" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button></div></div></header>
+<div class="cover">
+<div class="hero">
+<div>
+  <div class="kicker"><strong>VOL. 016</strong><time datetime="2027-01-01">2027 年 01 月 01 日　星期五</time></div>
+  <h1>讲义能离线看，<br><em>改错后怎么办？</em></h1>
+  <p>地铁里信号断了，昨天打开过的练习题还能看。老师早上改了答案，旧网页却毫无提示。怎样既保住写到一半的解题过程，又让人及时看见勘误？</p>
+  <div class="actions">
+    <a class="jump" href="#s5">阅读专题 <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+    <span class="facts"><svg viewBox="0 0 24 24" class="icon clock" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>约 15 分钟阅读</span>
+  </div>
+</div>
+<figure class="art"><svg xmlns="http://www.w3.org/2000/svg" width="508" height="348" viewBox="0 0 508 348" fill="none" aria-hidden="true">
+<defs>
+  <linearGradient id="ink" x1="0" y1=".15" x2=".95" y2=".8"><stop stop-color="#B7BBFF"/><stop offset=".33" stop-color="#8784FF"/><stop offset=".66" stop-color="#665AF5"/><stop offset="1" stop-color="#4D3CEA"/></linearGradient>
+  <linearGradient id="side"><stop stop-color="#5047F5"/><stop offset=".46" stop-color="#4738DD"/><stop offset=".5" stop-color="#5943FE"/><stop offset=".55" stop-color="#2E1FBA"/><stop offset=".95" stop-color="#4033D0"/><stop offset="1" stop-color="#6958F9"/></linearGradient>
+  <linearGradient id="glass" x1=".1" y1=".2" x2=".88" y2=".7"><stop stop-color="#DDDFFF" stop-opacity=".72"/><stop offset=".57" stop-color="#BBB8FF" stop-opacity=".5"/><stop offset="1" stop-color="#DFE9FF" stop-opacity=".87"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#ABA8F6"/><stop offset=".46" stop-color="#D6D7FF"/><stop offset=".5" stop-color="#F8FBFF"/><stop offset=".56" stop-color="#ACA3FF"/><stop offset="1" stop-color="#9C9AF0"/></linearGradient>
+  <linearGradient id="shine" x2="1" y2=".15"><stop stop-color="white" stop-opacity=".9"/><stop offset=".43" stop-color="white" stop-opacity=".05"/><stop offset="1" stop-color="#DAD7FF" stop-opacity=".86"/></linearGradient>
+  <pattern id="micro" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9997E5"/></pattern>
+  <radialGradient id="fade"><stop offset=".2" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="soft"><rect width="508" height="348" fill="url(#fade)"/></mask>
+  <filter id="blur" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="13"/></filter>
+  <path id="plate" d="M-146 -10  -21 -78 Q0 -89 21 -78 L146 -10 Q166 1 146 12 L21 80 Q0 91 -21 80 L-146 12 Q-166 1 -146 -10Z"/>
+  <path id="rim" d="M-156 1Q-156 6 -146 12L-21 80Q0 91 21 80L146 12Q156 6 156 1V10Q156 16 146 21L21 89Q0 100 -21 89L-146 21Q-156 16 -156 10Z"/>
+  <g id="film">
+    <use href="#rim" fill="url(#edge)" stroke="#9893F0" stroke-width=".8"/>
+    <use href="#plate" fill="url(#glass)" stroke="#AAA9FF" stroke-width="1.2"/>
+    <use href="#plate" transform="scale(.985)" stroke="white" stroke-width="1.6" opacity=".86"/>
+    <path d="M-143 13 -22 79Q0 90 22 79L143 13" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <path id="tick" d="M-60 1 -25 23 58 -25" stroke-width="23" stroke-linejoin="round" stroke-linecap="round" transform="matrix(1 .04 0 1 0 -1)"/>
+</defs>
+<g mask="url(#soft)">
+  <rect width="508" height="348" fill="url(#micro)" opacity=".6"/>
+  <path d="M-4 82 488 350 M18 304 490 47 M12 209 407 -6 M49 348 496 105 M0 14 504 288 M0 151 365 350" stroke="#9992F8" stroke-width=".8" opacity=".74"/>
+</g>
+<g stroke="#8C83F7" stroke-width="1.4">
+  <path d="M63 106h10m-5-5v10M425 229h10m-5-5v10M389 49h8m-4-4v8M84 249h8m-4-4v8"/>
+  <circle cx="443" cy="138" r="3.5" fill="#B5B1FF"/><circle cx="54" cy="189" r="3" fill="#B5B1FF"/>
+</g>
+<g transform="translate(254 222)">
+  <use href="#plate" fill="#6258E8" opacity=".22" transform="translate(0 23) scale(.96)" filter="url(#blur)"/>
+  <use href="#film"/>
+  <use href="#plate" fill="#7265F6" filter="url(#blur)" transform="translate(0 -13) scale(.79)" opacity=".54"/>
+</g>
+<g transform="translate(254 161)">
+  <use href="#film"/>
+  <use href="#plate" fill="#5149F5" filter="url(#blur)" transform="translate(0 -8) scale(.77)" opacity=".58"/>
+</g>
+<g transform="translate(254 100)">
+  <use href="#rim" fill="url(#side)" transform="translate(0 -1) scale(1 1.09)"/>
+  <use href="#plate" transform="translate(0 6)" fill="url(#side)"/>
+  <use href="#plate" fill="url(#ink)" stroke="#8476F8"/>
+  <use href="#plate" transform="scale(.982)" stroke="url(#shine)" stroke-width="1.6"/>
+  <use href="#tick" transform="translate(0 8)" stroke="#3729B9" opacity=".64"/>
+  <use href="#tick" transform="translate(0 4)" stroke="#CECBFF"/>
+  <use href="#tick" stroke="white"/>
+</g>
+</svg></figure>
+</div></div>
+<aside class="bulletin" aria-label="模型动态" aria-roledescription="轮播"><strong><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>模型动态</strong><div class="reel">
+<a id="gempr" target="_blank" rel="noopener noreferrer" href="https://cloud.google.com/model-garden/pricing"><time datetime="2027-01-01">01.01</time><span>谷歌云 Gemini 3.6、3.7、3.8 Flash 全球标准价调整。每百万词元（模型处理内容的计量单位）输入从 0.75 涨到 1.50 美元，文本输出从 3.75 涨到 7.50 美元。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="gem" target="_blank" rel="noopener noreferrer" href="https://ai.google.dev/gemini-api/docs/pricing"><time datetime="2027-01-01">01.01</time><span>Gemini 3.8 Flash TTS 语音合成恢复标准价。按谷歌估算，每生成 10 秒语音的输出费从 0.00225 涨至 0.0045 美元，配音还要另算文本输入费。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="lingd1" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><time datetime="2027-01-01">01.01</time><span>蚂蚁数科公布 LingDT-Decision-Fast-1.1 多选能力。一次给出全部候选项，允许选多项或一项都不选，适合给同时涉及退货和物流的工单打标签。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="grok" target="_blank" rel="noopener noreferrer" href="https://spacexsi.com/news/grok-5"><time datetime="2026-12-31">12.31</time><span>SpaceX 开放 Grok 5 测试申请，面向编程、工程分析和知识工作。测试期开发接口价格打五折，需要申请加入。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="river" target="_blank" rel="noopener noreferrer" href="https://river.ai/river-1-base"><time datetime="2026-12-31">12.31</time><span>River AI 发布 River-1-Base 并开放模型权重。一次能读入约 100 万词元，供研究团队继续训练、测试长文档处理能力，属于基础模型。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="ling33" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/inclusionAI/Ling-3.3-flash-mxfp4"><time datetime="2026-12-30">12.30</time><span>跟进 12 月 27 日报道，蚂蚁开放 Ling-3.3-flash 的四位压缩版 MXFP4。部署团队可参考新配置，官方长文档示例仍用到四张 H200 显卡。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a id="llada" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview"><time datetime="2026-12-30">12.30</time><span>蚂蚁开源 LLaDA3.0-Air-Preview 图文预览版。它能同时起草多个词元再自行核对，读图时不必另配起草模型。官方尚未验证接近百万词元时的图文准确率。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div><div class="transport" hidden><span class="position"></span>
+<button type="button" data-prev aria-label="上一条" title="上一条"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" data-play aria-label="暂停轮播" title="暂停轮播"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+<button type="button" data-next aria-label="下一条" title="下一条"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div></aside>
+<nav aria-label="栏目导航"><div id="bar"></div><div class="nav-inner"><div class="nav"><a href="#s1">速览</a><a href="#s2">新闻</a><a href="#s3">文章</a><a href="#s4">开源与 Skill</a><a href="#s5">专题与思考</a><a href="#s6">知识点</a><a href="#s7">趋势</a><a href="#s8">社区</a></div><a id="toplink" hidden href="#top" aria-label="返回顶部">↑</a></div></nav>
+<main id="content">
+<section id="s1" aria-labelledby="h1">
+  <div class="section-title"><span class="idx">01</span><h2 id="h1">今日速览</h2><small>12 条新闻 · 3 篇文章 · 5 个项目</small></div>
+  <div class="quick">
+<a href="#codex"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 8h4v4H7zM15 8h2m-2 4h2M7 16h10"/></svg><b>隐私</b></span><span class="desc">OpenAI 确认 Codex 桌面端曾在关闭分析后上传代码改动，团队评估工具时要分开核对数据传输和训练用途。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#banyan"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 7v5l4 2"/></svg><b>数据</b></span><span class="desc">Hugging Face 让 AI 先找到统计指标的定义，再去发布机构取数，方便读者核查数字口径。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#perf"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z"/></svg><b>阅读</b></span><span class="desc">请 AI 优化程序前，先查同事刚合并的改动，能少做一遍还没上线的修复。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#pic"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><b>工具</b></span><span class="desc">用 picgrep 从成百张测试截图里挑出顶部出现报错的那几张，再交给编程助手分析。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#s5"><span class="topic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4ZM8 9h8m-8 4h5"/></svg><b>专题</b></span><span class="desc">让学生在地铁上继续做题，更新讲义时先保存草稿，再提示哪道题的答案改了。</span><svg class="icon ahead" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</section>
+<section id="s2" aria-labelledby="h2">
+  <div class="section-title"><span class="idx">02</span><h2 id="h2">近期动态新闻</h2><small>12 条 · 不含模型发布</small></div>
+  <p class="note">日期按原文标注，跨时区的回应另注北京时间。评论数为本期截稿时所见。每条下段说明实际影响。</p>
+  <div class="grid">
+<article id="codex"><div class="row"><span class="badge">开发隐私</span><span class="by">01.01 回应</span></div><h3>OpenAI 确认关闭分析后，Codex 仍曾上传代码改动</h3><p>12 月 31 日，研究者报告桌面应用在关闭使用分析后仍会发送本地代码的修改内容。北京时间 1 月 1 日，OpenAI 的 Tibo Sottiaux 回应称，团队已停用这项功能，并在服务器端丢弃相关事件。</p><p class="value">厂商称这些数据未被使用。研究者能观察到发送行为，无法仅凭客户端记录判断后续用途。审查编程助手时，要分别问清哪些内容会离开设备、保留多久、是否参与训练。</p><div class="links"><a class="source" href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener noreferrer">问题原帖</a><a class="source" href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener noreferrer">独立测试</a><a class="source" href="https://news.ycombinator.com/item?id=51136933" target="_blank" rel="noopener noreferrer">回应全文转引</a><a class="source" href="https://news.ycombinator.com/item?id=51133672" target="_blank" rel="noopener noreferrer">400条评论</a></div></article>
+<article id="llama"><div class="row"><span class="badge">本地推理</span><span class="by">12.31 发布</span></div><h3>llama.cpp 让内存放不下的计算模块可以从磁盘调入</h3><p>一些 AI 系统每写一小段话，只调用一部分专门处理某类问题的模块，行内称为“专家”。llama.cpp 1.3 增加了缓存层，允许从磁盘按需取用这些模块，还可以预热并自动分配缓存空间。</p><p class="value">硬件容量有限时，有机会跑起更大的任务。若输入类型变化快，经常要从磁盘调新模块，等待时间仍可能很长。评估时可以分别测首次启动和连续对话。</p><div class="links"><a class="source" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">发布说明</a><a class="source" href="https://github.com/ggml-org/llama.cpp/pull/33248" target="_blank" rel="noopener noreferrer">缓存设计</a></div></article>
+<article id="kimi"><div class="row"><span class="badge">AI 编程</span><span class="by">12.30 发布</span></div><h3>Kimi Code 把项目工具和通用工具分开管理</h3><p>同一台电脑上，两个项目可能要查不同的资料库。Kimi Code 桌面版新增扩展页，可分项目管理 MCP 服务。MCP 是让 AI 助手按统一方式连接外部工具的协议。</p><p class="value">项目内停用或删除某项服务会改写对应的配置文件。排查同事为什么少一个工具时，先看配置属于个人还是项目，再决定要不要重新安装。</p><div class="links"><a class="source" href="https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0" target="_blank" rel="noopener noreferrer">版本说明</a><a class="source" href="https://github.com/MoonshotAI/kimi-code/pull/6278" target="_blank" rel="noopener noreferrer">开发记录</a></div></article>
+<article id="banyan"><div class="row"><span class="badge">开放数据</span><span class="by">12.30 公布</span></div><h3>Hugging Face 推出能按指标找数据的 Banyan</h3><p>会自己查资料、调用工具的 AI 助手也叫 Agent。Hugging Face 公布资源发现规范 1.0 和配套目录 Banyan。目录收录超过 12.5 万个公开统计变量的说明，助手找到合适的指标后，再向原发布机构取数。</p><p class="value">比如比较两个地区的人口，先看指标统计常住人口还是某天在场的人，再核对年份。目录能帮人找到原表，能否放在一张图里比较仍要读定义。</p><div class="links"><a class="source" href="https://huggingface.co/blog/agentic-resource-discovery" target="_blank" rel="noopener noreferrer">技术公告</a><a class="source" href="https://huggingface.co/spaces/huggingface/banyan-search" target="_blank" rel="noopener noreferrer">检索入口</a></div></article>
+<article id="pixel"><div class="row"><span class="badge">产品取舍</span><span class="by">12.29 通知</span></div><h3>谷歌将从两代 Pixel 手机撤下拍摄指导</h3><p>谷歌向 9to5Google 表示，给取景和构图提建议的 Camera Coach 使用有限。公司已向用户发邮件，计划从 2027 年 1 月 31 日起在 Pixel 10 和 Pixel 11 系列的相机里移除它。</p><p class="value">用户仍可从相机帮助入口查看拍摄技巧。做类似产品时，除了统计有多少人点开指导，还值得看有多少人跟着拍完，以及下次拍摄时是否主动再用。</p><div class="links"><a class="source" href="https://9to5google.com/2026/12/29/pixel-10-11-camera-coach/" target="_blank" rel="noopener noreferrer">谷歌回应</a><a class="source" href="https://sspai.com/post/121983" target="_blank" rel="noopener noreferrer">少数派派早报</a></div></article>
+<article id="arc"><div class="row"><span class="badge">图形性能</span><span class="by">12.31 实测</span></div><h3>Phoronix 用同一张英特尔显卡复测一年的软件变化</h3><p>测试者给 Arc B580 重装 Ubuntu 25.10，又测试后续系统和新版图形驱动。换到开发中的 Linux 7.5 与 Mesa 26.3 后，各测试项目的成绩按比例综合，较起点高出约 55%。</p><p class="value">这个数字把内核、驱动等变化一起算进去了，各应用的收益也不同。若正考虑换显卡，先找自己常用程序的单项结果，并确认能否用上对应的软件版本。</p><div class="links"><a class="source" href="https://www.phoronix.com/review/intel-arc-battlemage-linux-2026" target="_blank" rel="noopener noreferrer">测试条件</a><a class="source" href="https://www.phoronix.com/review/intel-arc-battlemage-linux-2026/5" target="_blank" rel="noopener noreferrer">总表与结论</a></div></article>
+  </div>
+  <details id="more" class="fold">
+    <summary>继续阅读其余 6 条新闻 · 运维、安卓开发、显卡、编程语言和一场代码接力</summary>
+    <div class="grid">
+<article id="samsung"><div class="row"><span class="badge">自动化运维</span><span class="by">12.31 复盘</span></div><h3>三星账户团队让 AI 提方案，另用程序执行</h3><p>三星账户团队在亚马逊云科技博客介绍了处理线上故障的分工。AI 分析问题并提出变更，运维人员审核后，由负责安排任务的调度程序按批准的步骤执行。</p><p class="value">想多解决一类问题，团队可以给调度程序加一套验证过的操作。即使 AI 误读了故障报告，它自己也没有直接改动线上资源的权限。</p><div class="links"><a class="source" href="https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">团队复盘</a></div></article>
+<article id="aos"><div class="row"><span class="badge">安卓开发</span><span class="by">12.31 发布</span></div><h3>AOSStudio 让更多 ARM 电脑能直接开发安卓应用</h3><p>AOSStudio 用 Android Studio 的公开源码重新构建开发环境。新版提供适配 ARM 架构的 Windows 和 Linux 安装包，也支持使用精简系统库的 Alpine Linux。</p><p class="value">用这几类电脑开发时，可以少绕一层模拟环境。团队迁移前要核对依赖，原版的部分闭源功能，包括 AI 和 Google Play 集成，并未随包提供。</p><div class="links"><a class="source" href="https://github.com/aosstudio/studio/releases/tag/v2026.2.2-1" target="_blank" rel="noopener noreferrer">发布记录</a><a class="source" href="https://github.com/aosstudio/studio" target="_blank" rel="noopener noreferrer">系统要求</a><a class="source" href="https://www.v2ex.com/t/1269189" target="_blank" rel="noopener noreferrer">开发者说明</a></div></article>
+<article id="chip"><div class="row"><span class="badge">计算硬件</span><span class="by">12.29 发布</span></div><h3>摩尔线程推出配备 96 GB 显存的 MTT S180 显卡</h3><p>摩尔线程在 MUSA 大会上发布 MTT S180。除了用 96 GB 显存存放大批计算数据，这张卡还提供硬件光线追踪，用专门的电路计算光线在场景中的反射等效果。</p><p class="value">做三维渲染或在本机跑 AI 时，可先看原先要拆批的数据能否一次装下。显存大小不能直接换算成速度，还得确认常用软件有适配的驱动和计算库。</p><div class="links"><a class="source" href="https://www.ithome.com/1/048/936.htm" target="_blank" rel="noopener noreferrer">现场报道</a><a class="source" href="https://www.eetrend.com/content/2026-12/7883cefd-a049-44f2-a09f-3434a0daa9b7-100607028.html" target="_blank" rel="noopener noreferrer">规格对照</a></div></article>
+<article id="idroid"><div class="row"><span class="badge">移动兼容</span><span class="by">12.31 发布</span></div><h3>iDroid 降低了部分安卓手机运行苹果应用时的图形内存占用</h3><p>iDroid 0.15 调整了绘图时临时内存的使用方式。团队在三星 Galaxy Z Fold7 上打开几个菜单后，测得图形内存占用从旧版的 4.6 GB 降到 2.9 GB。</p><p class="value">这个结果只代表一款手机上的特定操作。若应用用着用着就被系统关掉，除了检查程序自身分配的内存，还应跟踪画面切换时暂存的图像。</p><div class="links"><a class="source" href="https://github.com/tiann/iDroid/releases/tag/v0.15.0" target="_blank" rel="noopener noreferrer">版本说明</a><a class="source" href="https://github.com/tiann/iDroid/pull/6026" target="_blank" rel="noopener noreferrer">代码改动</a></div></article>
+<article id="nim"><div class="row"><span class="badge">编程语言</span><span class="by">12.29 发布</span></div><h3>Nimony 发布首个稳定版，承诺第六代内保持编译兼容</h3><p>Nimony 6.0 的作者承诺，今天能通过编译的代码，在后续 6 系版本中仍能编译。项目还提供直接生成处理器指令的方式，可以省去调用 C 语言编译器这一步。</p><p class="value">准备长期维护新项目的团队有了升级依据。已有 Nim 2 项目仍要单独试迁移，兼容承诺并未覆盖旧语言的全部写法，也无法保证程序运行结果始终相同。</p><div class="links"><a class="source" href="https://nimony.org/version_6_0_0.html" target="_blank" rel="noopener noreferrer">作者公告</a><a class="source" href="https://news.ycombinator.com/item?id=51135159" target="_blank" rel="noopener noreferrer">开发者讨论</a></div></article>
+<article id="quine"><div class="row"><span class="badge">编程挑战</span><span class="by">01.01 公开</span></div><h3>Geoffrey Huntley 展示了 9,502 种编程语言的接力</h3><p>作者公布了一场由 AI 协助完成的代码接力。第一段程序运行后打印出另一种语言的程序，依次传下去。按作者演示，最后一段会逐字节还原起点的源码。</p><p class="value">这给评测设计者提供了一个好例子。终点可以自动和起点比对，成功条件很清楚。但完成这种输出任务，离用每种语言开发和维护应用还有距离。</p><div class="links"><a class="source" href="https://ghuntley.com/quine/" target="_blank" rel="noopener noreferrer">作者原文</a><a class="source" href="https://labs.ghuntley.com/art/quine/" target="_blank" rel="noopener noreferrer">交互演示</a><a class="source" href="https://news.ycombinator.com/item?id=51132740" target="_blank" rel="noopener noreferrer">讨论原帖</a></div></article>
+    </div>
+  </details>
+</section>
+<section id="s3" aria-labelledby="h3">
+  <div class="section-title"><span class="idx">03</span><h2 id="h3">优秀博客、帖子与文章</h2><small>3 篇精选</small></div>
+  <div class="grid trio">
+<article id="perf"><span class="by">Brendan Gregg · 个人博客 · 12.29</span><h3>让 AI 找性能瓶颈前，先告诉它同事在改什么</h3><p>Gregg 把过去一小时的处理器耗时记录交给编程助手，要求先列出可能省下的时间和代价。他很快发现，助手反复建议的优化，同事几小时前已经做完，只是新版还没上线。</p><p class="value">把三份材料并排看。先查采样时实际运行的版本，再找代码库里已合并的修复，最后让助手对剩下的候选项编号。选中一项后再动手，省去重复改写和评审。</p><div class="links"><a class="source" href="https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html" target="_blank" rel="noopener noreferrer">作者原文</a></div></article>
+<article id="team"><span class="by">M1n9X · Linux.do · 12.27</span><h3>把 AI 的提问攒到一起，为什么反而拖慢了交付？</h3><p>一个做企业管理软件的小团队同时开了多个编程助手。为了少被打断，他们试过只在固定时段回答问题。结果，关键业务规则一旦没敲定，后面一串工作都只能干等。</p><p class="value">记录每次提问耽误了谁、等了多久。按钮文案这类容易改的决定可以暂用默认值，影响整批订单结算的规则则要尽早分派给能拍板的人。</p><div class="links"><a class="source" href="https://linux.do/t/topic/3438378" target="_blank" rel="noopener noreferrer">团队复盘</a></div></article>
+<article id="anchors"><span class="by">Orson R. L. Peters · orlp.net · 12.31</span><h3>排序后数字都对了，两个相同的数还分得清吗？</h3><p>Peters 用动画演示 Anchorsort 怎样在原数组里完成稳定排序，也就是数值相同时仍保持原先的先后次序。演示把 128 个元素分成每组 8 个，用色块记下原位置，交换时就看得出谁越过了谁。</p><p class="value">试着给相同分数的学生标上交卷顺序，再检查排序结果。作者追求的是能用不到百行代码说清算法，选择生产用的排序方法还要另测速度。</p><div class="links"><a class="source" href="https://orlp.net/blog/anchorsort/" target="_blank" rel="noopener noreferrer">图解与代码</a></div></article>
+  </div>
+</section>
+<section id="s4" aria-labelledby="h4">
+  <div class="section-title"><span class="idx">04</span><h2 id="h4">开源工具与 Skill</h2><small>5 个项目</small></div>
+  <div class="tools">
+<article id="pic"><div><span class="badge">编程助手</span><h3>picgrep</h3><small>MIT · 255 星 · 12.31 UTC 提交 · 据文档</small></div><div><b>几百张回归测试截图，哪些在顶部报了错？</b><p>安装命令行程序和配套 Skill（教助手完成特定任务的说明书）。用 text:/Error 500/ @top 按文字和位置在本机筛图，再让助手看命中的文件，能减少逐张上传。小字可能漏识别，只有几张时直接看更快。</p><div class="links"><a class="source" href="https://github.com/sunmodza/picgrep/blob/9d15c8ad1cbafb1076511ab5023ecebb56aa4125/skills/picgrep/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a><a class="source" href="https://github.com/sunmodza/picgrep" target="_blank" rel="noopener noreferrer">项目仓库</a></div></div></article>
+<article id="buf"><div><span class="badge">接口检查</span><h3>Buf CLI</h3><small>Apache-2.0 · 约 1.16 万星 · 12.30 UTC 提交 · 据文档</small></div><div><b>服务升级后，旧客户端还能读懂数据吗？</b><p>如果双方用 Protocol Buffers 约定数据格式，安装 Buf 后用 buf breaking --against 指定旧版作比较。把整数改成字符串这类问题可在合并前拦下。金额从元改成分却未改类型，仍得靠业务测试。只用普通表单无需引入。</p><div class="links"><a class="source" href="https://github.com/bufbuild/buf" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="source" href="https://buf.build/docs/breaking/" target="_blank" rel="noopener noreferrer">兼容检查</a></div></div></article>
+<article id="act"><div><span class="badge">自动测试</span><h3>act</h3><small>MIT · 约 7.31 万星 · 11.27 UTC 提交 · 据文档</small></div><div><b>构建脚本改一行就要推上 GitHub 等结果？</b><p>装好 Docker 容器环境后，用 act 在本机执行 GitHub Actions 中的构建步骤，调试路径和依赖时能少等几轮。它会忽略部分权限和并发设置，排查这类故障应直接看托管环境的运行记录。</p><div class="links"><a class="source" href="https://github.com/nektos/act" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="source" href="https://nektosact.com/not_supported.html" target="_blank" rel="noopener noreferrer">已知限制</a></div></div></article>
+<article id="kload"><div><span class="badge">负载测试</span><h3>Grafana k6</h3><small>AGPL-3.0 · 约 3.27 万星 · 12.28 UTC 提交 · 据文档</small></div><div><b>接口在多人同时访问时，要怎样才算通过？</b><p>安装 k6，用 JavaScript 写请求，在自有测试环境中逐步增加并发。假设要求失败率低于 1%，可给 http_req_failed 设置 rate&lt;0.01，超标就让测试失败。普通接口脚本测不到页面绘制，查动画卡顿先用浏览器。</p><div class="links"><a class="source" href="https://github.com/grafana/k6" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="source" href="https://grafana.com/docs/k6/latest/using-k6/thresholds/" target="_blank" rel="noopener noreferrer">阈值示例</a></div></div></article>
+<article id="raxis"><div><span class="badge">学习反馈</span><h3>Raxis</h3><small>MIT · 46 星 · 12.04 UTC 提交 · 据文档</small></div><div><b>刚学机器学习，想看程序怎样倒推每个参数的影响？</b><p>用 Python 安装 raxis，照教程写一个小算式，对照 PyTorch 的结果，再读精简的 C++ 实现，跟踪自动求导如何把变化传回输入。免去在大工程里找入口。项目还在早期，已有训练任务继续用成熟框架更稳妥。</p><div class="links"><a class="source" href="https://github.com/pgmesa/raxis" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="source" href="https://blog.pgmesa.com/series/rebuilding-pytorch/" target="_blank" rel="noopener noreferrer">对照教程</a></div></div></article>
+  </div>
+</section>
+<section id="s5" aria-labelledby="h5">
+  <div class="section-title"><span class="idx">05</span><h2 id="h5">今日主题探讨与思考</h2><small>离线阅读 · 2 道思考题</small></div>
+  <div class="sheet"><article class="prose">
+    <h3>讲义能离线看，改错后怎么办？</h3>
+<p class="lead">假设你在地铁上做一道统计题。昨晚保存的讲义写着“抽样 30 人”，你算了半页。今天老师把题目改成了“抽样 300 人”。车到站时手机重新联网，网页该怎么做？</p>
+<h4>手机里可能有好几份讲义</h4>
+<p>直接刷新，写到一半的推导可能消失。悄悄换掉答案，题目里的 30 人又和解析里的 300 人对不上。对正在做题的人来说，眼下最要紧的是知道自己算的是哪一道题。</p>
+<p>12 月 31 日，开发者 edgeedge 在 V2EX 讨论了一个真实的选择。用 Hugo 预先生成文章网页之后，还值不值得为离线访问多维护一套更新规则？他在网站主题 ShyComet 里实现了这套功能，也列出了它带来的麻烦。</p>
+<p>浏览器本来就会按网站给出的期限保存网页副本，到期后可以向服务器确认有没有变化。网站还可以安装一段叫 Service Worker 的后台脚本。下次打开讲义，脚本能先接到请求，直接从自己管理的储存区拿出一份副本。断网还能看，靠的就是这条路。</p>
+<p>两处副本有各自的更新规则。老师就算要求浏览器每次都去核对版本，只要脚本直接交出旧副本，请求根本没走到核对那一步。</p>
+<h4>每隔 21 分钟检查一次，为什么可能隔天才看见？</h4>
+<p>ShyComet 的示例把两次内容检查的最短间隔设为 21 分钟。超过这段时间，还要有人打开另一个页面或重新进入，才会在后台检查。学生把标签页一直开到第二天，也可能没有触发这次检查。没访问过的章节，离线时也不一定有。</p>
+<p>若更新的是脚本本身，还有另一层等待。新版脚本通常要等旧版不再控制任何页面才接手。强制它立即接手，看似能早一点改错，却可能让旧页面用上只适配新页面的加载规则。单靠升级脚本，很难让同一套题的题干、图表和解析一起换版。</p>
+<h4>把“已保存”和“已核对”分开写</h4>
+<p>我的判断是，偶尔读一次的文章，提供一份标有日期、可下载的讲义就够了。读者每天通勤都要接着做题，才值得把离线保存做成网站功能。额外的开发时间，首先该花在让人看清手上这份资料的状态。</p>
+<p>学生点“保存本章”时，网站可以列出这一版必需的题目、插图和解析，全部存好再标记完成。草稿单独按题号和版本保存。断网时写明“已保存第 3 版，昨晚 9 点核对过”，别让一个绿色对勾同时代表能打开和内容最新。</p>
+<p>回到地铁场景。联网后先取勘误清单，提示“第 4 题样本数由 30 改为 300”。把新版下载完整，让学生选“保留原推导并对照新版”或“另开一份重算”。旧答案不再参与新版评分，原来的思路却还能拿来比较。</p>
+<p>上线前，我会在一台手机上试三次。下载中途断网，看网站会不会误报成功。写到一半发布勘误，看旧题与新答案会不会混在一起。最后清掉浏览器保存的网页资源，看网站能否识别缺页。设备空间紧张时，浏览器也可能清理站点数据，重要笔记还需要导出或同步的途径。</p>
+<div class="links"><a class="source" href="https://www.v2ex.com/t/1269110" target="_blank" rel="noopener noreferrer">开发者原帖</a><a class="source" href="https://shycomet.com/zh/p/offline-access/" target="_blank" rel="noopener noreferrer">主题文档</a><a class="source" href="https://web.dev/articles/service-worker-lifecycle" target="_blank" rel="noopener noreferrer">脚本更新机制</a><a class="source" href="https://developer.chrome.com/docs/workbox/handling-service-worker-updates" target="_blank" rel="noopener noreferrer">提示刷新</a><a class="source" href="https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria" target="_blank" rel="noopener noreferrer">存储清理</a></div>
+    <div class="qbox"><h4>换作你，会怎么处理？</h4><p class="note">点击问题，展开参考观点。</p>
+<details><summary>如果这次勘误会改变得分，应该打断正在答题的人吗？</summary><p>我会马上提示受影响的题号并暂停该题评分，先存草稿，让学生自己决定何时切换。只改错别字的更新可以留到翻页时再提示。</p></details>
+<details><summary>本章还有一段很大的讲解视频，没下载它，能说“已离线保存”吗？</summary><p>先看没有视频能不能独立做完题。若视频只是补充，可以写“题目和解析已保存，视频需联网”。若题目要从视频里读数，就得明确标出哪道题还不能离线完成。</p></details>
+    </div>
+  </article></div>
+</section>
+<section id="s6" aria-labelledby="h6">
+  <div class="section-title"><span class="idx">06</span><h2 id="h6">今日技术知识点</h2><small>系统性能 · 百分位数</small></div>
+  <div class="sheet"><article class="prose">
+    <h3>平均只等 0.3 秒，为什么有人要等 5 秒？</h3>
+<p class="lead">假设你点开相册，绝大多数照片立刻出现，偶尔却要等到以为按钮坏了。后台显示平均只需 0.3 秒。哪一边说错了？</p>
+<p>假设记录了 100 次请求，其中 96 次各用 0.1 秒，另 4 次各用 5.1 秒。总耗时是 30 秒，除以 100，平均值确实是 0.3 秒。平均数把少数很长的等待摊薄了。</p>
+<h4>把等待时间从短到长排好</h4>
+<p>第 95 百分位数常写作 P95，它描述排到约 95% 位置时的耗时。这里采用名次向上取整的算法。100 次请求里第 95 个只用 0.1 秒，第 99 个则用了 5.1 秒。只看 P95，同样会漏掉这四次慢请求。</p>
+<p>这是否意味着有 4% 的用户体验很差？还不能这么说。四次慢请求可能都来自一个人。若要估计多少人受影响，就按用户或一次完整浏览过程重新统计。</p>
+<p>实际排查时，先数同一时段有多少次打开照片超过 2 秒，再按网络、图片大小拆开看，并单列失败和超时请求。要算所有地区的 P99，应合并原始记录，或汇总使用相同耗时区间的计数后估算。直接平均各地的 P99，会丢掉每个地区有多少次请求、慢到什么程度的信息。</p>
+<div class="links"><a class="source" href="https://sre.google/sre-book/service-level-objectives/" target="_blank" rel="noopener noreferrer">谷歌运维手册</a><a class="source" href="https://prometheus.io/docs/practices/histograms/" target="_blank" rel="noopener noreferrer">Prometheus统计说明</a></div>
+  </article></div>
+</section>
+<section id="s7" aria-labelledby="h7">
+  <div class="section-title"><span class="idx">07</span><h2 id="h7">值得关注的趋势</h2><small>编辑观察</small></div>
+  <div class="grid">
+<article><h3>排查故障，AI 助手开始自己找证据</h3><p>Sentry 让助手检索错误、分析性能。Datadog 还让助手查询运行指标、日志和一次请求经过的各个服务。值班人员原来要在多个页面里复制材料，现在可以让助手按同一段时间查找线索。两个系统同时报警，仍可能只是巧合。</p><p class="value"><b>接着看</b>未来 90 天，对照各 20 次严重程度相近的故障，记录找到首条可复核证据的用时和引用错服务的次数。如果耗时没缩短或误引变多，就不能说这种做法减轻了排查负担。</p><div class="links"><a class="source" href="https://docs.sentry.io/product/sentry-mcp/" target="_blank" rel="noopener noreferrer">Sentry文档</a><a class="source" href="https://docs.datadoghq.com/bits_ai/mcp_server/" target="_blank" rel="noopener noreferrer">Datadog文档</a></div></article>
+<article><h3>代码合并前，团队开始把排在前面的改动一起测</h3><p>两个人分别改了接口和调用方，单独测试都能通过，合并后却可能出错。GitHub 的合并队列和 GitLab 的合并列车都会把排在前面的变更算进待测版本。提交密集的团队有机会提前发现冲突，代价是额外构建和等待。</p><p class="value"><b>接着看</b>在同一代码库对比启用前后各 8 周。看每百次合并后主分支测试失败的次数，再看从批准到合并的中位等待时间。若失败没减少、等待反而拉长，就不值得把所有项目都排进队列。</p><div class="links"><a class="source" href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" target="_blank" rel="noopener noreferrer">GitHub合并队列</a><a class="source" href="https://docs.gitlab.com/ci/pipelines/merge_trains/" target="_blank" rel="noopener noreferrer">GitLab合并列车</a></div></article>
+  </div>
+</section>
+<section id="s8" aria-labelledby="h8">
+  <div class="section-title"><span class="idx">08</span><h2 id="h8">社区声音</h2><small>V2EX 与 Hacker News · 1 月 1 日截读</small></div>
+  <div class="grid">
+<article class="think"><span class="by">V2EX · 12.31 · 18 条回复</span><h3>让 AI 做年度复盘，直言批评就更可信吗？</h3><div class="views"><p>ByteFade 请助手回看长期对话，直说自己的盲点。它说他过于打磨界面，对项目的商业价值想得太少。</p><p>楼主觉得批评戳中了痛处。第 12 楼的 susu717 更愿意让助手写一封开放的信，看看它注意到了什么。</p><p>第 2 楼的 luobinxiao 得到了另一种回答。助手明确说读不到长期记录，没法据此评价他的真实水平。</p></div><p class="value"><b>编辑看法</b>我的建议是拿一项判断去对账。翻出项目记录，看花在界面和用户访谈上的时间各有多少，再找一个反例。语气再犀利，也补不齐缺失的材料。</p><div class="links"><a class="source" href="https://www.v2ex.com/t/1268949" target="_blank" rel="noopener noreferrer">原帖及第2、12楼</a></div></article>
+<article class="think"><span class="by">Hacker News · 12.31 · 28 条评论</span><h3>纯文本表格应该按固定宽度排，还是用制表符分列？</h3><div class="views"><p>Artyom Bologov 写文章推荐用制表符分隔各列的 TSV 文件，方便和电子表格交换数据。评论区在意的是同一份文件给谁读。</p><p>hk1337 宁愿把每列宽度定死。Joker_vD 提出，可以让编辑器显示时把相邻行的列对齐，文件里仍然只存制表符。</p><p>uolmir 遇到过字段内的逗号被软件误当成分隔符，导出为 TSV 就顺利通过。这个例子也说明，选择受导入工具影响。</p></div><p class="value"><b>编辑看法</b>我会分开测试导入和阅读。拿包含逗号、制表符和换行的三条记录做一次导出再导入，确认没串列。人眼要对齐，再选表格视图。</p><div class="links"><a class="source" href="https://news.ycombinator.com/item?id=51104900" target="_blank" rel="noopener noreferrer">讨论原帖</a><a class="source" href="https://aartaka.me/plaintext-formats.html" target="_blank" rel="noopener noreferrer">作者文章</a><a class="source" href="https://news.ycombinator.com/item?id=51134518" target="_blank" rel="noopener noreferrer">固定列宽</a><a class="source" href="https://news.ycombinator.com/item?id=51136184" target="_blank" rel="noopener noreferrer">导出实例</a><a class="source" href="https://news.ycombinator.com/item?id=51136725" target="_blank" rel="noopener noreferrer">显示方案</a></div></article>
+  </div>
+</section>
+</main>
+<footer>
+  <a href="../">← 日报归档</a>
+  <a rel="prev" href="2026-12-31.html">上一期 · 照片都拷走了，相册还在吗？</a>
+  <span class="stamp"><time datetime="2027-01-01T05:14:00+08:00">第 016 期 · 2027.01.01</time><span>北京时间 05:14 生成</span></span>
+  <a href="#top">回到顶部 ↑</a>
+</footer>
+<script>
+(() => {
+  const strip = document.querySelector('.bulletin')
+  if (strip) {
+    const items = [...strip.querySelectorAll('.reel a')]
+    const controls = strip.querySelector('.transport')
+    const toggle = strip.querySelector('[data-play]')
+    const pos = strip.querySelector('.position')
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let index = 0, timer, auto = !reduced.matches, hovering = false
+    const playing = () => auto && !hovering && !document.hidden && !strip.contains(document.activeElement)
+    function schedule() {
+      clearTimeout(timer)
+      if (items.length > 1 && playing()) timer = setTimeout(() => show(index+1), 6500)
+    }
+    function show(n, shift=true) {
+      if (!items.length) return
+      index = (n + items.length) % items.length
+      items.forEach((a,i) => {
+        a.classList.toggle('current',i===index)
+        a.classList.toggle('shift',i===index && shift)
+        a.tabIndex = i===index ? 0 : -1
+        a.setAttribute('aria-hidden',String(i!==index))
+      })
+      pos.textContent = (index+1)+' / '+items.length
+      pos.setAttribute('aria-live',auto?'off':'polite')
+      const label = auto?'暂停轮播':'开始轮播'
+      toggle.title = label
+      toggle.setAttribute('aria-label',label)
+      toggle.querySelector('path').setAttribute('d',auto?'M8 5v14M16 5v14':'M7 4l12 8-12 8Z')
+      schedule()
+    }
+    strip.hidden = !items.length
+    controls.hidden = items.length < 2
+    strip.classList.add('ready')
+    show(0,false)
+    strip.querySelector('[data-prev]').onclick = () => { auto=false; show(index-1) }
+    strip.querySelector('[data-next]').onclick = () => { auto=false; show(index+1) }
+    toggle.onclick = () => {auto=!auto; show(index,false); if(auto)toggle.blur()}
+    strip.addEventListener('pointerenter',e=>{hovering=e.pointerType==='mouse'; schedule()})
+    strip.addEventListener('pointerleave',()=>{hovering=false; schedule()})
+    strip.addEventListener('focusin',schedule)
+    strip.addEventListener('focusout',()=>queueMicrotask(schedule))
+    document.addEventListener('visibilitychange',schedule)
+    reduced.addEventListener('change',e=>{if(e.matches){auto=false;show(index,false)}})
+  }
+  const nav = document.querySelector('.nav')
+  const buttons = [...nav.querySelectorAll('a')]
+  const sections = buttons.map(b=>document.getElementById(b.hash.slice(1)))
+  const back = document.getElementById('toplink')
+  const bar = document.getElementById('bar')
+  function update() {
+    const max = document.documentElement.scrollHeight - innerHeight
+    bar.style.width = (max>0?Math.max(0,Math.min(100,scrollY*100/max)):0)+'%'
+    back.hidden = nav.getBoundingClientRect().top > 7
+    let active = 0
+    sections.forEach((section,i)=>{ if(section && section.getBoundingClientRect().top <= 105) active=i })
+    if(scrollY >= max - 3) active = sections.length-1
+    buttons.forEach((b,i)=>{
+      if(i===active && !b.classList.contains('active')) nav.scrollLeft=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2
+      b.classList.toggle('active',i===active)
+      if(i===active)b.setAttribute('aria-current','location')
+      else b.removeAttribute('aria-current')
+    })
+  }
+  function reveal(){
+    const link=document.getElementById(location.hash.slice(1))
+    const group=link?.closest('details:not([open])')
+    if(group){group.open=true;link.scrollIntoView()}
+  }
+  addEventListener('scroll',update,{passive:true})
+  addEventListener('resize',()=>{
+    nav.querySelector('.active')?.classList.remove('active')
+    update()
+  })
+  addEventListener('hashchange',reveal)
+  document.addEventListener('toggle',update,true)
+  reveal()
+  update()
+  let forPrint=[]
+  addEventListener('beforeprint',()=>{forPrint=[...document.querySelectorAll('details:not([open])')];forPrint.forEach(d=>d.open=true)})
+  addEventListener('afterprint',()=>forPrint.forEach(d=>d.open=false))
+})()
+</script>
+</body>
+</html>
