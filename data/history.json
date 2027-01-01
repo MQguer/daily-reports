@@ -1,5 +1,151 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "AI 与技术日报 · 测试全过了，AI 真修好了吗？",
+    "models": [
+      {
+        "title": "Daniel O’Malley 展示 Uncraq 油画去裂纹模型。可用支持 WebGPU 图形计算的浏览器在设备上试用，适合比较修复效果。作者提醒，不同画作的裂纹形态会影响结果。",
+        "url": "https://omalled.com/projects/apps/uncraq/"
+      },
+      {
+        "title": "阿里云百炼上线 Qwen3.7 文本向量模型，可把多语言文本转换为 256 至 2,560 个数字，供跨语言搜索使用。北京区每百万词元（文本计量单位）标准输入价 0.5 元。",
+        "url": "https://help.aliyun.com/zh/model-studio/qwen3-7-text-embedding"
+      },
+      {
+        "title": "微软团队提交 TRELLIS.3 论文，展示了用同一模型生成、拆分和局部修改三维物体的方法。开发者可查阅代码，运行所需的预训练权重仍待批准发布。",
+        "url": "https://github.com/microsoft/TRELLIS.3"
+      },
+      {
+        "title": "蚂蚁团队公开 GroovaMusic 的 Producer 权重与推理代码，可研究怎样把风格描述和分段歌词合成为 48 千赫立体声。发布版本限非商业学术研究。",
+        "url": "https://huggingface.co/inclusionAI/GroovaMusic"
+      }
+    ],
+    "news": [
+      {
+        "title": "Anthropic 确认曾把聊天标题等信息误发给反欺诈服务商",
+        "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+      },
+      {
+        "title": "PHP 8.2 结束官方安全支持，8.4 进入安全维护期",
+        "url": "https://www.php.net/news/2026-10-21-1/php-8-2-35-released"
+      },
+      {
+        "title": "Windfall 让苹果芯片 Mac 用上部分外接显卡做计算",
+        "url": "https://github.com/geerlingguy/windfall"
+      },
+      {
+        "title": "Qwen Code 对越出项目目录的只读操作增加审批",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0"
+      },
+      {
+        "title": "37signals 查明公开代码中的密钥为何漏过检查",
+        "url": "https://37signals.com/notice/2026-12-30/post-mortem"
+      },
+      {
+        "title": "OpenClaw 删聊天前先列出关联的自动任务",
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2027.1.1-beta.1"
+      },
+      {
+        "title": "Starcloud 获准部署最多 8.8 万颗数据中心卫星",
+        "url": "https://www.geekwire.com/2026/fcc-authorizes-starcloud-88000-data-center-satellites/"
+      },
+      {
+        "title": "AMD 表示将延长对 AM4 平台的支持",
+        "url": "https://akiba-pc.watch.impress.co.jp/docs/sp/2168426.html"
+      },
+      {
+        "title": "Big Wide 让读者直接在订阅工具里回复文章",
+        "url": "https://news.ycombinator.com/item?id=51135410"
+      },
+      {
+        "title": "felix86 试着让多个线程共用翻译好的指令",
+        "url": "https://felix86.com/felix86-27-01/"
+      },
+      {
+        "title": "亚马逊云把客服分派的技能等级从 5 档扩到 11 档",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/"
+      },
+      {
+        "title": "互联网档案馆选出 50 份适合小屏阅读的电子书",
+        "url": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/"
+      }
+    ],
+    "articles": [
+      {
+        "title": "在同一台电脑上，怎么同时扮演两家店？",
+        "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/"
+      },
+      {
+        "title": "屏幕颜色都正常，为什么只有鼠标指针变黑？",
+        "url": "https://melissawen.github.io/blog/2026/12/31/weird-colors-fixed-2026"
+      },
+      {
+        "title": "漏记一张照片，怎样把笔记和底片重新对上号？",
+        "url": "https://sspai.com/post/120982"
+      }
+    ],
+    "tools": [
+      {
+        "title": "django-perf-review",
+        "url": "https://github.com/getsentry/skills/blob/main/skills/django-perf-review/SKILL.md",
+        "project": "django-perf-review"
+      },
+      {
+        "title": "Porthog",
+        "url": "https://github.com/sutharjay1/porthog",
+        "project": "Porthog"
+      },
+      {
+        "title": "Knip",
+        "url": "https://github.com/webpro-nl/knip",
+        "project": "Knip"
+      },
+      {
+        "title": "Exercism CLI",
+        "url": "https://github.com/exercism/cli",
+        "project": "Exercism CLI"
+      },
+      {
+        "title": "Xournal++",
+        "url": "https://github.com/xournalpp/xournalpp",
+        "project": "Xournal++"
+      }
+    ],
+    "topic": "测试全过了，AI 真修好了吗？",
+    "knowledge": "第二步还没做完，处理器怎么就去做第三步了？",
+    "trends": [
+      {
+        "title": "团队开始对照测试，给助手装技能到底值不值",
+        "sources": [
+          "https://github.com/NVIDIA/SkillEvaluator",
+          "https://developers.openai.com/blog/eval-skills",
+          "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices?3574be7b_page=6&46f68bc1_page=2&835f38dd_page=2"
+        ]
+      },
+      {
+        "title": "网页弹出的提示框，越来越能靠浏览器自己找位置",
+        "sources": [
+          "https://webkit.org/blog/17333/",
+          "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/147"
+        ]
+      }
+    ],
+    "questions": [
+      "如果很多人记不清书名里的空格，精确搜索也应该自动放宽吗？",
+      "如果团队只有一人，谁来想出那条能推翻修复的反例？"
+    ],
+    "community": [
+      {
+        "title": "独立游戏还没做好，要先花时间宣传吗？",
+        "url": "https://www.v2ex.com/t/1269335"
+      },
+      {
+        "title": "做软件变便宜了，原先没做的需求都会冒出来吗？",
+        "url": "https://news.ycombinator.com/item?id=51147917"
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "title": "AI 与技术日报 · 讲义能离线看，改错后怎么办？",
     "models": [
